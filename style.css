@@ -114,13 +114,214 @@ img {
   opacity: 0.92;
 }
 
+/* Scoreboard: MSHSAA results as a ticker under the masthead */
+.scoreboard {
+  display: flex;
+  align-items: stretch;
+  background: var(--royal-deep);
+  color: #fff;
+  border-bottom: 3px solid var(--gold);
+}
+
+.scoreboard-title {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: var(--gold);
+  color: var(--royal-deep);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.scoreboard-title a {
+  margin-top: 0.3rem;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--royal-deep);
+}
+
+.ticker {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+.ticker-rail {
+  display: flex;
+  width: max-content;
+  animation: ticker var(--ticker-duration, 120s) linear infinite;
+}
+
+.ticker:hover .ticker-rail {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  list-style: none;
+}
+
+.score-card a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  width: 14rem;
+  height: 100%;
+  padding: 0.6rem 1rem 0.55rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+.score-card a:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.score-team {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.score-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.score-line.winner {
+  color: #fff;
+  font-weight: 700;
+}
+
+.score-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.score-num {
+  flex: none;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.score-result {
+  display: inline-block;
+  min-width: 1.15rem;
+  margin-right: 0.25rem;
+  border-radius: 3px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.result-w {
+  background: var(--gold);
+  color: var(--royal-deep);
+}
+
+.result-l,
+.result-t {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.ticker-toggle {
+  flex: none;
+  align-self: center;
+  margin: 0 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: 700 0.7rem var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ticker-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Still ticker (few scores, paused, keyboard focus inside, or reduced motion): scroll by hand. */
+.scoreboard.is-static .ticker,
+.scoreboard.is-paused .ticker,
+.ticker:focus-within {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  mask-image: none;
+}
+
+.scoreboard.is-static .ticker-rail,
+.scoreboard.is-paused .ticker-rail,
+.ticker:focus-within .ticker-rail {
+  animation: none;
+}
+
+.scoreboard.is-paused .ticker-track[aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .ticker-rail {
+    animation: none;
+  }
+
+  .ticker-track[aria-hidden="true"],
+  .ticker-toggle {
+    display: none;
+  }
+}
+
 main {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem 3rem;
 }
 
-/* Dateline + scores */
+/* Dateline */
 .dateline {
   display: flex;
   justify-content: space-between;
@@ -133,64 +334,6 @@ main {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-.scores {
-  display: flex;
-  align-items: stretch;
-  border-bottom: 1px solid var(--rule);
-}
-
-.scores-label {
-  flex: none;
-  display: flex;
-  align-items: center;
-  padding: 0 0.9rem;
-  background: var(--royal);
-  color: #fff;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.2rem;
-  letter-spacing: 0.04em;
-}
-
-.scores ul {
-  display: flex;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.scores li + li {
-  border-left: 1px solid var(--rule);
-}
-
-.scores a {
-  display: block;
-  padding: 0.6rem 1rem;
-  white-space: nowrap;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.scores a:hover {
-  background: #fff;
-}
-
-.score-sport {
-  display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-}
-
-.scores time {
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 0.8rem;
-  margin-left: 0.35rem;
 }
 
 /* Story typography */
@@ -498,5 +641,45 @@ a:focus-visible {
 
   .side .headline {
     font-size: 1.05rem;
+  }
+
+  /* Title and Pause share a slim gold bar; the ticker gets the full width below. */
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .scoreboard-title {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 1.2rem;
+  }
+
+  .scoreboard-title a {
+    margin-top: 0;
+  }
+
+  .ticker {
+    grid-column: 1 / -1;
+  }
+
+  .ticker-toggle {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: stretch;
+    margin: 0;
+    padding: 0 0.8rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--gold);
+    color: var(--royal-deep);
+  }
+
+  .score-card a {
+    width: 12.5rem;
+    padding: 0.55rem 0.8rem 0.5rem;
   }
 }

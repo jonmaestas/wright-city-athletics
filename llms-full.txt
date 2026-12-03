@@ -2,12 +2,34 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 3, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and box scores from the St. Louis Post-Dispatch. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 3, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Recent scores
 
-- Girls Basketball: St. Charles West 50, Wright City 20 (Dec 2, 2026), https://www.stltoday.com/sports/high-school/girls-basketball/article_7138830a-261d-5073-bcd0-23139d9fd0f2.html
-- Boys Soccer: Veritas Christian 1, Wright City 0 (Nov 14, 2026), https://www.stltoday.com/sports/high-school/boys-soccer/article_88f0d719-99fb-5c2a-854b-f0545aff7a9b.html
+- Dec 2, 2026, Boys Basketball: Wright City 47, Missouri Military Academy 22 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 2, 2026, JV Boys Basketball: Wright City 43, Missouri Military Academy 35 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 2, 2026, 7th Grade Boys Basketball: Wright City 34, Orchard Farm 22 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Dec 2, 2026, 7th Grade Girls Basketball: Wright City 6, Orchard Farm 39 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Dec 2, 2026, 8th Grade Boys Basketball: Wright City 18, Orchard Farm 54 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Dec 2, 2026, 8th Grade Girls Basketball: Wright City 14, Orchard Farm 34 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Dec 1, 2026, Girls Basketball: Wright City 20, St. Charles West 50 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
+- Dec 1, 2026, 7th Grade Boys Basketball: Wright City 56, North Callaway 11 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Dec 1, 2026, 7th Grade Girls Basketball: Wright City 13, North Callaway 4 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Dec 1, 2026, 8th Grade Girls Basketball: Wright City 26, North Callaway 21 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Nov 24, 2026, Boys Basketball: Wright City 29, Hermann 56 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Nov 24, 2026, JV Boys Basketball: Wright City 41, Hermann 40 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Nov 24, 2026, 7th Grade Boys Basketball: Wright City 47, Winfield 20 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Nov 24, 2026, 7th Grade Girls Basketball: Wright City 13, Winfield 27 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Nov 24, 2026, 8th Grade Girls Basketball: Wright City 22, Winfield 46 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Nov 23, 2026, 7th Grade Boys Basketball: Wright City 61, Silex 11 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Nov 23, 2026, 8th Grade Boys Basketball: Wright City 52, Silex 54 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Nov 23, 2026, 8th Grade Girls Basketball: Wright City 24, Silex 44 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Nov 19, 2026, 8th Grade Boys Basketball: Wright City 10, North Point 44 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Nov 19, 2026, 8th Grade Girls Basketball: Wright City 14, North Point 48 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Nov 18, 2026, 7th Grade Boys Basketball: Wright City 31, Troy Middle 30 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Nov 18, 2026, 7th Grade Girls Basketball: Wright City 15, Troy Middle 37 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Nov 18, 2026, 8th Grade Boys Basketball: Wright City 57, Troy Middle 54 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Nov 18, 2026, 8th Grade Girls Basketball: Wright City 15, Troy Middle 8 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 
 ## Stories (27, newest first)
 
