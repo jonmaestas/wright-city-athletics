@@ -35,8 +35,41 @@ img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+}
+
+/* Photos: every slot is a 5:4 frame (FRAME_RATIO in scripts/build-stories.mjs). */
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
   background: #e8e5de;
+}
+
+.photo img {
+  position: relative;
+}
+
+.photo-fill img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Whole photo, letterboxed over a blurred, darkened copy of itself. */
+.photo-fit {
+  background: #1d2433;
+}
+
+.photo-fit::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  background: var(--photo) center / cover;
+  filter: blur(22px) brightness(0.7);
+}
+
+.photo-fit img {
+  object-fit: contain;
 }
 
 /* Masthead (hero) */
@@ -214,9 +247,6 @@ main {
 }
 
 .lead-photo {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
   margin-bottom: 1rem;
 }
 
@@ -249,12 +279,6 @@ main {
   border-bottom: 0;
 }
 
-.side-photo {
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
 .side .headline {
   font-size: 1.2rem;
 }
@@ -269,9 +293,6 @@ main {
 }
 
 .grid-photo {
-  display: block;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
   margin-bottom: 0.8rem;
 }
 
@@ -325,58 +346,60 @@ main {
 
 /* Social links */
 .follow {
-  padding: 2rem 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.follow-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .social {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .social a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
-  height: 100%;
-  padding: 0.9rem 1rem;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
   background: #fff;
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
   text-decoration: none;
 }
 
 .social a:hover {
   border-color: var(--royal);
+  color: var(--royal);
 }
 
 .icon {
   flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0.5rem;
-  border-radius: 8px;
-  fill: #fff;
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
 }
 
-.icon-x {
-  background: #000;
-}
-
-.icon-fb {
-  background: #1877f2;
-}
-
-.social strong {
-  display: block;
-  line-height: 1.2;
-}
-
-.social small {
-  display: block;
-  color: var(--muted);
-  font-size: 0.85rem;
+/* Icon definitions referenced by <use>; must stay rendered (not display: none) but take no space. */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 /* Info links */
@@ -449,10 +472,6 @@ a:focus-visible {
 
   .side-story:not(:has(.side-photo)) {
     grid-template-columns: 1fr;
-  }
-
-  .side-photo {
-    aspect-ratio: 1;
   }
 
   .grid {

@@ -21,6 +21,11 @@ const MAX_SKIPPED_IDS = 400;
 // The Record answers 429 to bursts; stay slow and stop for the run on the first refusal.
 const WCR_CONCURRENCY = 2;
 const WCR_DELAY_MS = 750;
+// Every photo slot is a 5:4 box (the Record's usual crop). Photos within 10% of that fill the box;
+// anything else is shown whole instead of being cut off.
+const FRAME_RATIO = 5 / 4;
+const FILL_TOLERANCE = 0.1;
+const IMAGE_CONCURRENCY = 4;
 
 const WCR = "https://www.warrencountyrecord.com";
 const WCR_LISTINGS = [`${WCR}/sports/`, `${WCR}/sports/?page=2`];
@@ -33,9 +38,10 @@ const GOOGLE_NEWS =
 const STLTODAY = "https://www.stltoday.com/search/?f=rss&q=%22Wright+City%22&s=start_time&sd=desc&l=50";
 
 const WRIGHT_CITY = /wright city/i;
-// Wright City, Oklahoma shares the name; matchup/listing pages (MaxPreps, SI) are not stories.
-const NOT_OURS = /oklahoma|\bOK\b|battiest|ossaa/i;
-const MATCHUP = /\s(@|vs\.?)\s|^box:/i;
+// Wright City, Oklahoma and Liberty Christian Academy (a private school in Wright City) share the name;
+// matchup, schedule, and roster pages (MaxPreps, SI) are listings, not stories.
+const NOT_OURS = /oklahoma|\bOK\b|battiest|ossaa|liberty christian/i;
+const NOT_A_STORY = /\s(@|vs\.?)\s|^box:|^(schedule|roster|stats|standings)\b/i;
 // Google News matches any article mentioning Wright City; keep only headlines about a game, team, or sport.
 const SPORTY =
   /\b(wins?|loss|lose[sd]?|defeats?|beats?|tops?|routs?|rall(y|ies)|scores?|victory|playoffs?|district|conference|title|season|coach(es)?|wildcats|turnovers|signs|commits)\b/i;
@@ -45,7 +51,7 @@ function isGoogleStory(title) {
   return (
     WRIGHT_CITY.test(title) &&
     !NOT_OURS.test(title) &&
-    !MATCHUP.test(title) &&
+    !NOT_A_STORY.test(title) &&
     (detectSport(title) !== null || SPORTY.test(title))
   );
 }
@@ -110,6 +116,33 @@ async function get(url) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Reads pixel dimensions from the first 128 KB of a JPEG or PNG; null for other formats.
+async function imageSize(url) {
+  const res = await fetch(url, { headers: { "user-agent": UA, range: "bytes=0-131071" } });
+  if (!res.ok) throw new HttpError(res.status, url);
+  const b = new Uint8Array(await res.arrayBuffer());
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    return { width: v.getUint32(16), height: v.getUint32(20) };
+  }
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 8 < b.length) {
+    if (b[i] !== 0xff) return null;
+    const marker = b[i + 1];
+    if (marker === 0xff) {
+      i++; // fill byte
+      continue;
+    }
+    // SOF0-SOF15 carry the frame size; C4 (DHT), C8 (JPG), CC (DAC) share the range but do not.
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { height: (b[i + 5] << 8) | b[i + 6], width: (b[i + 7] << 8) | b[i + 8] };
+    }
+    i += 2 + ((b[i + 2] << 8) | b[i + 3]);
+  }
+  return null;
+}
+
 async function mapLimit(items, limit, fn) {
   const out = new Array(items.length);
   let next = 0;
@@ -156,7 +189,7 @@ async function collectWcr(cache) {
       const html = await get(url);
       const title = meta(html, "og:title").replace(/\s*-\s*Warren County Record$/, "");
       const dek = meta(html, "og:description");
-      if (!WRIGHT_CITY.test(`${title} ${dek}`)) return { skip: id };
+      if (!WRIGHT_CITY.test(`${title} ${dek}`) || NOT_OURS.test(title)) return { skip: id };
       const published = html.match(/"datePublished":\s*"([^"]+)"/)?.[1];
       return {
         story: {
@@ -265,7 +298,15 @@ function kicker(s) {
 
 function img(s, cls) {
   if (!s.image) return "";
-  return `<a class="${cls}" href="${escapeHtml(s.url)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(s.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`;
+  // Close to the frame: fill it, trimming a little (biased to the top, where faces are).
+  // Otherwise (portraits, panoramas, unknown size): show the whole photo over a blurred copy of itself.
+  const ratio = s.imageWidth && s.imageHeight ? s.imageWidth / s.imageHeight : null;
+  const fill = ratio !== null && Math.abs(ratio / FRAME_RATIO - 1) <= FILL_TOLERANCE;
+  const size = ratio ? ` width="${s.imageWidth}" height="${s.imageHeight}"` : "";
+  const backdrop = fill
+    ? ""
+    : ` style="--photo: url(&quot;${escapeHtml(s.image.replace(/["\\\n]/g, encodeURIComponent))}&quot;)"`;
+  return `<a class="photo ${fill ? "photo-fill" : "photo-fit"} ${cls}" href="${escapeHtml(s.url)}" rel="noopener" tabindex="-1" aria-hidden="true"${backdrop}><img src="${escapeHtml(s.image)}"${size} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`;
 }
 
 const headline = (s, tag) =>
@@ -354,8 +395,24 @@ async function settle(label, promise, fallback) {
   }
 }
 
+async function addImageSizes(stories) {
+  // Measure each photo once. A null size (unreadable format) is final; a fetch error retries next run.
+  const pending = stories.filter((s) => s.image && s.imageWidth === undefined);
+  await mapLimit(pending, IMAGE_CONCURRENCY, async (s) => {
+    try {
+      const size = await imageSize(s.image);
+      s.imageWidth = size?.width ?? null;
+      s.imageHeight = size?.height ?? null;
+    } catch (err) {
+      console.warn(`image size: ${err.message}`);
+    }
+  });
+}
+
 async function main() {
   const cache = JSON.parse(await readFile(DATA_FILE, "utf8").catch(() => '{"stories":[],"scores":[],"skipped":[]}'));
+  // Snapshot before merging: merged stories are the cached objects, and measuring photos mutates them.
+  const before = JSON.stringify([cache.stories, cache.scores]);
 
   const [wcr, gn, scores] = await Promise.all([
     settle("wcr", collectWcr(cache), { stories: [], skipped: [] }),
@@ -368,27 +425,28 @@ async function main() {
     scores: mergeScores(cache.scores, scores),
     skipped: [...new Set([...cache.skipped, ...wcr.skipped])].slice(-MAX_SKIPPED_IDS),
   };
+  await addImageSizes(next.stories);
 
-  const changed = JSON.stringify([next.stories, next.scores]) !== JSON.stringify([cache.stories, cache.scores]);
-  if (!changed) {
-    if (next.skipped.length !== cache.skipped.length) {
-      await writeFile(DATA_FILE, `${JSON.stringify({ ...cache, skipped: next.skipped }, null, 2)}\n`);
-    }
-    console.log("No new stories or scores.");
-    return;
+  const changed = JSON.stringify([next.stories, next.scores]) !== before;
+  const updated = changed || !cache.updated ? new Date().toISOString() : cache.updated;
+  if (changed || JSON.stringify(next.skipped) !== JSON.stringify(cache.skipped)) {
+    await writeFile(DATA_FILE, `${JSON.stringify({ updated, ...next }, null, 2)}\n`);
   }
 
-  next.updated = new Date().toISOString();
-  await writeFile(DATA_FILE, `${JSON.stringify({ updated: next.updated, ...next }, null, 2)}\n`);
-
+  // Always re-render so layout changes ship without waiting for a new story; write only on a diff.
   const index = await readFile(INDEX_FILE, "utf8");
   const start = index.indexOf("<!-- front:start");
   const endMarker = "<!-- front:end -->";
   const end = index.indexOf(endMarker);
   if (start === -1 || end === -1) throw new Error("index.html is missing the <!-- front:start/end --> markers");
-  await writeFile(INDEX_FILE, index.slice(0, start) + renderFront(next) + index.slice(end + endMarker.length));
+  const rendered = index.slice(0, start) + renderFront({ ...next, updated }) + index.slice(end + endMarker.length);
+  if (rendered !== index) await writeFile(INDEX_FILE, rendered);
 
-  console.log(`Stories: ${next.stories.length} (+${wcr.stories.length} WCR, ${gn.length} other); scores: ${next.scores.length}`);
+  console.log(
+    changed
+      ? `Stories: ${next.stories.length} (+${wcr.stories.length} WCR, ${gn.length} other); scores: ${next.scores.length}`
+      : "No new stories or scores.",
+  );
 }
 
 await main();

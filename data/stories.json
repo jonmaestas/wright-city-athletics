@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T21:31:12.567Z",
+  "updated": "2026-12-03T22:08:15.828Z",
   "stories": [
     {
       "id": "wcr:217822",
@@ -10,7 +10,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-12-03T10:55:00.000Z",
-      "sport": "Volleyball"
+      "sport": "Volleyball",
+      "imageWidth": 1216,
+      "imageHeight": 1499
     },
     {
       "id": "gn:missouri military academy turnovers 41 22 loss to wright city begins season",
@@ -32,7 +34,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-12-01T10:55:00.000Z",
-      "sport": "Wrestling"
+      "sport": "Wrestling",
+      "imageWidth": 1500,
+      "imageHeight": 1246
     },
     {
       "id": "wcr:217217",
@@ -43,7 +47,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-11-30T10:55:00.000Z",
-      "sport": "Girls Basketball"
+      "sport": "Girls Basketball",
+      "imageWidth": 1499,
+      "imageHeight": 1277
     },
     {
       "id": "wcr:217216",
@@ -54,7 +60,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-11-28T11:00:00.000Z",
-      "sport": "Boys Basketball"
+      "sport": "Boys Basketball",
+      "imageWidth": 1500,
+      "imageHeight": 1276
     },
     {
       "id": "wcr:217215",
@@ -65,7 +73,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-11-25T11:05:00.000Z",
-      "sport": "Wrestling"
+      "sport": "Wrestling",
+      "imageWidth": 1500,
+      "imageHeight": 1442
     },
     {
       "id": "wcr:216593",
@@ -76,17 +86,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-11-22T11:10:00.000Z",
-      "sport": "Softball"
-    },
-    {
-      "id": "gn:schedule liberty christian academy eagles wright city mo basketball 26 27",
-      "title": "Schedule - Liberty Christian Academy Eagles (Wright City, MO) Basketball 26-27",
-      "dek": null,
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcVJfSzhCdHVnZlFDRTdSYnM1YnVOZDVsMmo0NXo1NFZlc2EtZmNnWTJCVkxlX0ozVXRaS1dDSWVBN01mczRHLUdJQW9yVExta1pfV1BKVFgtd19sWTNMOWhjTDVWdnFrOUpzTDJrNVVVMzZGYlU0NGE0N3JpVWZ0azhYUjNRYTgyRjNrZFRuWlllN054MHZFSg?oc=5",
-      "image": null,
-      "source": "MaxPreps",
-      "published": "2026-11-21T05:22:14.000Z",
-      "sport": "Basketball"
+      "sport": "Softball",
+      "imageWidth": 1500,
+      "imageHeight": 1266
     },
     {
       "id": "wcr:216595",
@@ -97,7 +99,9 @@
       "source": "Warren County Record",
       "author": "Jim Faasen",
       "published": "2026-11-20T10:50:00.000Z",
-      "sport": "Softball"
+      "sport": "Softball",
+      "imageWidth": 998,
+      "imageHeight": 1500
     },
     {
       "id": "wcr:215897",
@@ -107,7 +111,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261110-150921-1fe-Riggs2%20%281%29.jpg",
       "source": "Warren County Record",
       "published": "2026-11-12T11:05:00.000Z",
-      "sport": null
+      "sport": null,
+      "imageWidth": 1500,
+      "imageHeight": 1303
     },
     {
       "id": "wcr:215177",
@@ -117,7 +123,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261104-172122-b22-WCvFulton12%20%281%29.jpg",
       "source": "Warren County Record",
       "published": "2026-11-10T11:00:00.000Z",
-      "sport": "Football"
+      "sport": "Football",
+      "imageWidth": 1468,
+      "imageHeight": 1500
     },
     {
       "id": "wcr:215176",
@@ -127,7 +135,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261104-172120-1d3-Wright%20City%20vs.%20Veritas%20Soccer5%20%281%29.jpg",
       "source": "Warren County Record",
       "published": "2026-11-06T21:00:00.000Z",
-      "sport": "Soccer"
+      "sport": "Soccer",
+      "imageWidth": 1460,
+      "imageHeight": 1500
     },
     {
       "id": "wcr:215174",
@@ -137,7 +147,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261104-171422-03e-Riggs.jpeg",
       "source": "Warren County Record",
       "published": "2026-11-05T21:00:00.000Z",
-      "sport": null
+      "sport": null,
+      "imageWidth": 1500,
+      "imageHeight": 1443
     },
     {
       "id": "wcr:214357",
@@ -147,7 +159,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261028-150539-26d-WCDistFinal22%20%281%29.jpg",
       "source": "Warren County Record",
       "published": "2026-11-02T11:00:00.000Z",
-      "sport": null
+      "sport": null,
+      "imageWidth": 1500,
+      "imageHeight": 1236
     },
     {
       "id": "wcr:214809",
@@ -157,7 +171,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20260905-082201-639-Studio%20Westplex%20Logo.png.jpg",
       "source": "Warren County Record",
       "published": "2026-11-01T16:43:00.000Z",
-      "sport": null
+      "sport": null,
+      "imageWidth": 999,
+      "imageHeight": 487
     },
     {
       "id": "wcr:214719",
@@ -167,7 +183,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261031-074201-537-RodriguezTD.jpg",
       "source": "Warren County Record",
       "published": "2026-10-31T12:43:00.000Z",
-      "sport": "Football"
+      "sport": "Football",
+      "imageWidth": 1500,
+      "imageHeight": 1239
     },
     {
       "id": "wcr:214499",
@@ -177,7 +195,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261029-183515-daa-WarvWCSoccer12.jpg",
       "source": "Warren County Record",
       "published": "2026-10-29T21:00:00.000Z",
-      "sport": "Boys Soccer"
+      "sport": "Boys Soccer",
+      "imageWidth": 1351,
+      "imageHeight": 1500
     },
     {
       "id": "wcr:214354",
@@ -187,7 +207,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261028-150608-dfb-Nutestate%20%281%29.jpg",
       "source": "Warren County Record",
       "published": "2026-10-29T10:05:00.000Z",
-      "sport": "Golf"
+      "sport": "Golf",
+      "imageWidth": 1500,
+      "imageHeight": 952
     },
     {
       "id": "wcr:214353",
@@ -197,7 +219,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261028-150532-6ab-WCVB1.jpg",
       "source": "Warren County Record",
       "published": "2026-10-29T10:00:00.000Z",
-      "sport": "Volleyball"
+      "sport": "Volleyball",
+      "imageWidth": 1470,
+      "imageHeight": 1500
     },
     {
       "id": "wcr:214355",
@@ -207,7 +231,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261028-150518-32e-WCvMT12.jpg",
       "source": "Warren County Record",
       "published": "2026-10-28T22:00:00.000Z",
-      "sport": "Football"
+      "sport": "Football",
+      "imageWidth": 1360,
+      "imageHeight": 844
     },
     {
       "id": "wcr:214329",
@@ -217,7 +243,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20210726-160342-football%20on%20field.jpg",
       "source": "Warren County Record",
       "published": "2026-10-28T12:51:00.000Z",
-      "sport": "Football"
+      "sport": "Football",
+      "imageWidth": 1500,
+      "imageHeight": 844
     },
     {
       "id": "wcr:213934",
@@ -227,7 +255,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261024-100605-a91-WCvMT4.jpg",
       "source": "Warren County Record",
       "published": "2026-10-24T15:08:12.000Z",
-      "sport": "Football"
+      "sport": "Football",
+      "imageWidth": 1296,
+      "imageHeight": 923
     },
     {
       "id": "wcr:213829",
@@ -237,7 +267,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261023-065321-7e2-Riggs%20EMO.jpg",
       "source": "Warren County Record",
       "published": "2026-10-23T11:54:38.000Z",
-      "sport": "Cross Country"
+      "sport": "Cross Country",
+      "imageWidth": 1500,
+      "imageHeight": 1000
     },
     {
       "id": "wcr:213583",
@@ -247,7 +279,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261021-135411-a36-WCvMT17%20%281%29.jpg",
       "source": "Warren County Record",
       "published": "2026-10-23T10:05:00.000Z",
-      "sport": "Football"
+      "sport": "Football",
+      "imageWidth": 1067,
+      "imageHeight": 1024
     },
     {
       "id": "wcr:213707",
@@ -257,7 +291,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261022-092116-0e4-WCDistFinal18.jpg",
       "source": "Warren County Record",
       "published": "2026-10-22T14:22:00.000Z",
-      "sport": "Softball"
+      "sport": "Softball",
+      "imageWidth": 1500,
+      "imageHeight": 1374
     },
     {
       "id": "wcr:213582",
@@ -267,7 +303,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261021-135412-ac1-WCHSVBChamps.jpg",
       "source": "Warren County Record",
       "published": "2026-10-22T10:05:00.000Z",
-      "sport": "Volleyball"
+      "sport": "Volleyball",
+      "imageWidth": 1500,
+      "imageHeight": 1111
     },
     {
       "id": "wcr:213563",
@@ -277,7 +315,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261021-075902-e13-WarSDSB7.jpg",
       "source": "Warren County Record",
       "published": "2026-10-21T13:39:00.000Z",
-      "sport": "Golf"
+      "sport": "Golf",
+      "imageWidth": 1500,
+      "imageHeight": 1056
     },
     {
       "id": "gn:welch runs wild as bobcats rebound with win over wright city",
@@ -335,6 +375,7 @@
     "wcr:213849",
     "wcr:213584",
     "wcr:213581",
-    "wcr:213562"
+    "wcr:213562",
+    "wcr:218019"
   ]
 }
