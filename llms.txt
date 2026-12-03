@@ -35,4 +35,8 @@ A community-run news page, not the official district site. Updated Dec 3, 2026. 
 - [District Athletics Page](https://www.wrightcity.k12.mo.us/athletics): official schedules and athletics information
 - [MaxPreps: Scores & Rosters](https://www.maxpreps.com/mo/wright-city/wright-city-wildcats): scores, schedules, and rosters
 - [Warren County Record Sports](https://www.warrencountyrecord.com/sports/): local sports coverage
-- [Youth Sports: wrightcitysports.org](https://wrightcitysports.org/): Wright City youth sports (separate site)
+
+## Youth & community
+
+- [Sports Closet](https://www.facebook.com/WCsportscloset/): youth sports gear at 300 W N 2nd St, Wright City, MO 63390 (updates on Facebook)
+- [Coach's Playbook](https://coach.wrightcitysports.org/): tips, drills, practice plans, and guidance for youth coaches

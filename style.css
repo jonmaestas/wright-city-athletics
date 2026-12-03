@@ -432,6 +432,14 @@ main {
   border-left-color: var(--gold);
 }
 
+.links small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
@@ -447,6 +455,10 @@ a:focus-visible {
 
 .site-footer a {
   color: var(--gold);
+}
+
+.site-footer .sponsor {
+  margin-top: 0.75rem;
 }
 
 /* Responsive */

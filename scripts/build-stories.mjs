@@ -19,7 +19,7 @@ const SITE_SUMMARY =
   "News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.";
 const DISTRICT_ATHLETICS = "https://www.wrightcity.k12.mo.us/athletics";
 
-// Rendered into the page (Follow the Wildcats, Schedules & Info) and into the llms files.
+// Rendered into the page (Follow the Wildcats, Schedules & Info, Youth & Community) and into the llms files.
 const ACCOUNTS = [
   { label: "@WCR2Athletics", platform: "x", url: "https://x.com/WCR2Athletics", about: "Wright City R-II Activities & Athletics Department on X" },
   { label: "@WrightCityFB", platform: "x", url: "https://x.com/WrightCityFB", about: "Wright City High School football on X" },
@@ -31,7 +31,11 @@ const INFO_LINKS = [
   { label: "District Athletics Page", url: DISTRICT_ATHLETICS, about: "official schedules and athletics information" },
   { label: "MaxPreps: Scores & Rosters", url: "https://www.maxpreps.com/mo/wright-city/wright-city-wildcats", about: "scores, schedules, and rosters" },
   { label: "Warren County Record Sports", url: "https://www.warrencountyrecord.com/sports/", about: "local sports coverage" },
-  { label: "Youth Sports: wrightcitysports.org", url: "https://wrightcitysports.org/", about: "Wright City youth sports (separate site)" },
+];
+// Carried over from wrightcitysports.org, which now redirects here.
+const COMMUNITY_LINKS = [
+  { label: "Sports Closet", detail: "Gear at 300 W N 2nd St, Wright City", url: "https://www.facebook.com/WCsportscloset/", about: "youth sports gear at 300 W N 2nd St, Wright City, MO 63390 (updates on Facebook)" },
+  { label: "Coach's Playbook", detail: "Tips, drills, and practice plans", url: "https://coach.wrightcitysports.org/", about: "tips, drills, practice plans, and guidance for youth coaches" },
 ];
 
 // stltoday rate-limits (429) non-browser user agents.
@@ -409,7 +413,8 @@ function renderContent({ stories, scores, updated }) {
   ${grid.length ? `<section class="grid" aria-label="Latest stories">${gridHtml}</section>` : ""}
   ${more.length ? `<section class="more" aria-labelledby="more-title"><h2 id="more-title" class="section-title">More Headlines</h2><ul>${moreHtml}</ul></section>` : ""}
   ${renderFollow()}
-  ${renderInfoLinks()}
+  ${renderLinks("links-title", "Schedules & Info", INFO_LINKS)}
+  ${renderLinks("community-title", "Youth & Community", COMMUNITY_LINKS)}
   <!-- content:end -->`;
 }
 
@@ -426,10 +431,13 @@ function renderFollow() {
   </section>`;
 }
 
-function renderInfoLinks() {
-  const items = INFO_LINKS.map((l) => `<li><a href="${escapeHtml(l.url)}" rel="noopener">${escapeHtml(l.label)}</a></li>`);
-  return `<section class="links" aria-labelledby="links-title">
-    <h2 id="links-title" class="section-title">Schedules &amp; Info</h2>
+function renderLinks(id, title, links) {
+  const items = links.map(
+    (l) =>
+      `<li><a href="${escapeHtml(l.url)}" rel="noopener">${escapeHtml(l.label)}${l.detail ? `<small>${escapeHtml(l.detail)}</small>` : ""}</a></li>`,
+  );
+  return `<section class="links" aria-labelledby="${id}">
+    <h2 id="${id}" class="section-title">${escapeHtml(title)}</h2>
     <ul>${items.join("")}</ul>
   </section>`;
 }
@@ -451,7 +459,11 @@ function llmsIntro(updated) {
 }
 
 function llmsDirectory() {
-  return ["## Team accounts", "", ...mdLinks(ACCOUNTS), "", "## Schedules & info", "", ...mdLinks(INFO_LINKS), ""];
+  return [
+    "## Team accounts", "", ...mdLinks(ACCOUNTS), "",
+    "## Schedules & info", "", ...mdLinks(INFO_LINKS), "",
+    "## Youth & community", "", ...mdLinks(COMMUNITY_LINKS), "",
+  ];
 }
 
 function renderLlms({ stories, updated }) {
