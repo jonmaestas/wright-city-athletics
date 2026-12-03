@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wright City Wildcats Athletics - Middle &amp; High School</title>
+  <meta name="description"
+    content="Latest posts from Wright City R-II middle and high school athletics, Wildcats football, the Athletic Boosters, and the district, in one place.">
+  <link rel="canonical" href="https://wrightcityathletics.org/">
+  <meta property="og:title" content="Wright City Wildcats Athletics">
+  <meta property="og:description" content="Middle and high school athletics posts from around Wright City R-II, in one place.">
+  <meta property="og:url" content="https://wrightcityathletics.org/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#00348F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="feed.js?v=1" defer></script>
+</head>
+
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Wright City R-II &middot; Middle &amp; High School</p>
+      <h1 class="wordmark">Wildcats <span>Athletics</span></h1>
+      <p class="tagline">Scores, schedules, and news from every Wildcat account, in one place.</p>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Filter feeds">
+    <button type="button" class="chip" data-group="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-group="athletics" aria-pressed="false">Athletics Dept</button>
+    <button type="button" class="chip" data-group="football" aria-pressed="false">Football</button>
+    <button type="button" class="chip" data-group="boosters" aria-pressed="false">Boosters</button>
+    <button type="button" class="chip" data-group="district" aria-pressed="false">District</button>
+  </nav>
+
+  <main>
+    <section id="feeds" class="feeds" aria-live="polite">
+      <noscript>
+        <p class="notice">Turn on JavaScript to load the latest posts.</p>
+      </noscript>
+    </section>
+
+    <section class="links" aria-labelledby="links-title">
+      <h2 id="links-title">Schedules &amp; Info</h2>
+      <ul>
+        <li><a href="https://www.wrightcity.k12.mo.us/athletics" rel="noopener">District Athletics Page</a></li>
+        <li><a href="https://www.maxpreps.com/mo/wright-city/wright-city-wildcats" rel="noopener">MaxPreps:
+            Scores &amp; Rosters</a></li>
+        <li><a href="https://wrightcitysports.org/" rel="noopener">Youth Sports: wrightcitysports.org</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Posts are embedded from their original accounts and belong to their authors. For official information,
+      visit <a href="https://www.wrightcity.k12.mo.us/athletics" rel="noopener">wrightcity.k12.mo.us</a>.</p>
+  </footer>
+
+  <template id="feed-card">
+    <article class="card">
+      <header class="card-head">
+        <span class="badge"></span>
+        <div class="card-title">
+          <h3></h3>
+          <p class="about"></p>
+        </div>
+        <a class="open" rel="noopener" target="_blank"></a>
+      </header>
+      <div class="embed"></div>
+    </article>
+  </template>
+</body>
+
+</html>
