@@ -2,8 +2,8 @@
 // Collects Wright City R-II athletics stories and game results into data/stories.json, then generates the
 // site from them: the scoreboard and page body of index.html (between the <!-- scoreboard:start/end --> and
 // <!-- content:start/end --> markers), llms.txt, llms-full.txt, and sitemap.xml. Sources: Warren County
-// Record sports section (rich: photo + summary), Google News RSS (other outlets), MSHSAA schedules (scores
-// for every high school and junior high team). No dependencies; Node 20+.
+// Record sports section (rich: photo + summary), Google News RSS (other outlets), MSHSAA schedules (results
+// and upcoming games for every high school and junior high team). No dependencies; Node 20+.
 
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -44,7 +44,10 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15
 const TZ = "America/Chicago";
 const MAX_STORIES = 60;
 const MAX_STORY_AGE_DAYS = 365;
-// Scoreboard: the newest results from the last 30 days; with fewer than TICKER_MIN it sits still.
+// Scoreboard: games in the next week, then the newest results from the last 30 days. With fewer than
+// TICKER_MIN cards it sits still.
+const MAX_UPCOMING = 16;
+const UPCOMING_DAYS = 7;
 const MAX_SCORES = 24;
 const MAX_SCORE_AGE_DAYS = 30;
 const TICKER_MIN = 6;
@@ -67,7 +70,7 @@ const GOOGLE_NEWS =
   ) +
   "&hl=en-US&gl=US&ceid=US:en";
 
-// MSHSAA lists every Wright City result: varsity, JV, and freshman, plus the junior high (7th/8th grade)
+// MSHSAA lists every Wright City game: varsity, JV, and freshman, plus the junior high (7th/8th grade)
 // teams, which play under the high school's listing. `alg` is MSHSAA's activity id; only sports scored
 // as games are listed (no meets). In-season activities (a game within two weeks either way) are fetched
 // every run, the rest once a day in the run that starts 06:00-07:59 UTC (overnight in Missouri).
@@ -309,7 +312,8 @@ async function collectGoogleNews() {
 const mshsaaUrl = (alg) => `${MSHSAA}/MySchool/Schedule.aspx?s=${MSHSAA_SCHOOL}&alg=${alg}`;
 const cellText = (html = "") => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 
-// One activity's season: its results (Wright City's score first) and its first and last game dates.
+// One activity's season: results (Wright City's score first), games not played yet, and the first and
+// last game dates. A tournament is one row with a date range ("1/4-9", "1/30-2/3").
 function parseMshsaaSchedule(page, { alg, team, school }) {
   const html = page.replace(/\s+/g, " ");
   const season = Number(
@@ -323,47 +327,64 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
   );
   const rows = [...html.matchAll(/<tr id="[^"]*_trItem" data-level="(\d+)" class="([^"]*)">(.*?)<\/tr>/g)];
   if (rows.length !== (html.match(/_trItem"/g) ?? []).length) throw new Error(`MSHSAA ${alg}: unreadable schedule rows`);
+  // The season selector names the fall year; January through June games fall in the next year.
+  const day = (month, d) => `${Number(month) >= 7 ? season : season + 1}-${month.padStart(2, "0")}-${d.padStart(2, "0")}`;
 
   const dates = [];
-  const games = [];
+  const results = [];
+  const unplayed = [];
   for (const [, level, cls, row] of rows) {
     const cell = (name) => cellText(row.match(new RegExp(`_td${name}"[^>]*>(.*?)</td>`))?.[1]);
-    const monthDay = cellText(row.match(/class="gamedate[^"]*">(.*?)<\/td>/)?.[1]).match(/(\d{1,2})\/(\d{1,2})/);
-    if (!monthDay) continue; // date not set yet
-    // The season selector names the fall year; January through June games fall in the next year.
-    const [, month, day] = monthDay;
-    const date = `${Number(month) >= 7 ? season : season + 1}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-    dates.push(date);
+    const when = cellText(row.match(/class="gamedate[^"]*">(.*?)<\/td>/)?.[1]).match(
+      /(\d{1,2})\/(\d{1,2})(?:-(?:(\d{1,2})\/)?(\d{1,2}))?/,
+    );
+    if (!when) continue; // date not set yet
+    const [, month, startDay, endMonth = month, endDay] = when;
+    const date = day(month, startDay);
+    const end = endDay ? day(endMonth, endDay) : null;
+    dates.push(date, end ?? date);
 
-    const result = cell("Outcome").match(/^[WLT]\b/)?.[0];
-    const score = cell("ScoreTime").match(/^(\d+) - (\d+)$/);
-    if (!result || !score) continue; // not played yet, or a tournament heading
-    const [wc, opp] = [Number(score[1]), Number(score[2])];
-    if (result !== (wc > opp ? "W" : wc < opp ? "L" : "T"))
-      throw new Error(`MSHSAA ${alg}: ${result} ${wc}-${opp} on ${date} does not list Wright City's score first`);
     const levelName = levels.get(level);
     if (!levelName) throw new Error(`MSHSAA ${alg}: unknown level ${level}`);
+    const tournament = /\btournament\b/.test(cls);
     // "at Hermann (3-0)", "⤷ Clinton (5-20)", "Winfield with Immaculate (Old Monroe)" -> the opponent's name.
-    const opponent = cell("Opponent")
-      .replace(/^⤷\s*/, "")
-      .replace(/^at\s+/, "")
-      .replace(/\s*\([\d-]+\)$/, "")
-      .replace(/\s+with\s+.*$/, "");
-    games.push({
-      id: `mshsaa:${alg}:${level}:${date}:${opponent}`,
+    // A tournament row names the event instead.
+    const name = cell("Opponent").replace(/^⤷\s*/, "");
+    const opponent = tournament
+      ? name
+      : name
+          .replace(/^at\s+/, "")
+          .replace(/\s*\([\d-]+\)$/, "")
+          .replace(/\s+with\s+.*$/, "");
+    const game = {
       team: [LEVEL_PREFIX[levelName] ?? levelName, team].filter(Boolean).join(" "),
       school,
       date,
       opponent,
       site: /\btournamentGame\b/.test(cls) ? "neutral" : /\baway\b/.test(cls) ? "away" : /\bhome\b/.test(cls) ? "home" : "neutral",
-      wc,
-      opp,
-      result,
       url: mshsaaUrl(alg),
-    });
+    };
+
+    const result = cell("Outcome").match(/^[WLT]\b/)?.[0];
+    const score = cell("ScoreTime").match(/^(\d+) - (\d+)$/);
+    if (result && score) {
+      const [wc, opp] = [Number(score[1]), Number(score[2])];
+      if (result !== (wc > opp ? "W" : wc < opp ? "L" : "T"))
+        throw new Error(`MSHSAA ${alg}: ${result} ${wc}-${opp} on ${date} does not list Wright City's score first`);
+      results.push({ ...game, wc, opp, result });
+    } else {
+      // Not played yet, or played with no score entered; the scoreboard drops those once their date passes.
+      const time = cell("ScoreTime").match(/^\d{1,2}:\d{2} [ap]m$/i)?.[0].toUpperCase() ?? null;
+      unplayed.push({ ...game, tournament, end, time });
+    }
   }
   dates.sort();
-  return { first: dates[0] ?? null, last: dates.at(-1) ?? null, games: games.sort((a, b) => b.date.localeCompare(a.date)) };
+  return {
+    first: dates[0] ?? null,
+    last: dates.at(-1) ?? null,
+    results: results.sort((a, b) => b.date.localeCompare(a.date)),
+    unplayed: unplayed.sort((a, b) => a.date.localeCompare(b.date)),
+  };
 }
 
 async function collectMshsaa(cache) {
@@ -404,7 +425,7 @@ function mergeStories(existing, incoming) {
 function recentScores(mshsaa) {
   const cutoff = addDays(isoDate(new Date()), -MAX_SCORE_AGE_DAYS);
   return Object.values(mshsaa)
-    .flatMap((season) => season.games)
+    .flatMap((season) => season.results)
     .filter((g) => g.date >= cutoff)
     .sort(
       (a, b) =>
@@ -414,6 +435,29 @@ function recentScores(mshsaa) {
         a.opponent.localeCompare(b.opponent),
     )
     .slice(0, MAX_SCORES);
+}
+
+const clockMinutes = (time) => {
+  const m = time?.match(/^(\d{1,2}):(\d{2}) ([AP])M$/);
+  return m ? ((Number(m[1]) % 12) + (m[3] === "P" ? 12 : 0)) * 60 + Number(m[2]) : 24 * 60;
+};
+
+// Games and tournaments starting today through the next week, soonest first. A tournament already under
+// way is left out: postseason brackets run for weeks and stay listed after Wright City is eliminated.
+function upcomingGames(mshsaa) {
+  const today = isoDate(new Date());
+  const until = addDays(today, UPCOMING_DAYS);
+  return Object.values(mshsaa)
+    .flatMap((season) => season.unplayed)
+    .filter((g) => g.date >= today && g.date <= until)
+    .sort(
+      (a, b) =>
+        a.date.localeCompare(b.date) ||
+        clockMinutes(a.time) - clockMinutes(b.time) ||
+        a.school.localeCompare(b.school) ||
+        a.team.localeCompare(b.team),
+    )
+    .slice(0, MAX_UPCOMING);
 }
 
 // ---------- render ----------
@@ -508,28 +552,57 @@ function renderContent({ stories, updated }) {
   <!-- content:end -->`;
 }
 
+const SITE_PREFIX = { home: "vs ", away: "@ ", neutral: "" };
+const cardLink = (g, duplicate) => `<a href="${escapeHtml(g.url)}" rel="noopener"${duplicate ? ' tabindex="-1"' : ""}>`;
+
 function scoreCard(g, duplicate) {
-  const prefix = { home: "vs ", away: "@ ", neutral: "" }[g.site];
-  return `<li class="score-card"><a href="${escapeHtml(g.url)}" rel="noopener"${duplicate ? ' tabindex="-1"' : ""}>
+  return `<li class="score-card">${cardLink(g, duplicate)}
         <span class="score-team">${escapeHtml(g.team)}</span>
         <span class="score-line${g.result === "W" ? " winner" : ""}"><span class="score-name">Wright City</span><span class="score-num">${g.wc}</span></span>
-        <span class="score-line${g.result === "L" ? " winner" : ""}"><span class="score-name">${prefix}${escapeHtml(g.opponent)}</span><span class="score-num">${g.opp}</span></span>
+        <span class="score-line${g.result === "L" ? " winner" : ""}"><span class="score-name">${SITE_PREFIX[g.site]}${escapeHtml(g.opponent)}</span><span class="score-num">${g.opp}</span></span>
         <span class="score-meta"><span class="score-result result-${g.result.toLowerCase()}">${g.result}</span> Final &middot; <time datetime="${g.date}">${shortDay(g.date)}</time></span>
       </a></li>`;
 }
 
+function dayLabel(day, today) {
+  if (day === today) return "Today";
+  if (day === addDays(today, 1)) return "Tomorrow";
+  return fmtDate(`${day}T12:00:00Z`, { weekday: "short", month: "short", day: "numeric" });
+}
+
+function upcomingCard(g, today, duplicate) {
+  // A game: "Today · 7:00 PM". A tournament: "Dec 14–17" or "Dec 30–Jan 2".
+  const when = g.end
+    ? `${shortDay(g.date)}–${g.end.slice(0, 7) === g.date.slice(0, 7) ? Number(g.end.slice(8)) : shortDay(g.end)}`
+    : [dayLabel(g.date, today), g.time].filter(Boolean).join(" · ");
+  return `<li class="score-card upcoming${g.date === today ? " is-today" : ""}">${cardLink(g, duplicate)}
+        <span class="score-team">${escapeHtml(g.team)}</span>
+        <span class="score-line"><span class="score-name">Wright City</span></span>
+        <span class="score-line"><span class="score-name">${g.tournament ? "" : SITE_PREFIX[g.site]}${escapeHtml(g.opponent)}</span></span>
+        <span class="score-meta"><time datetime="${g.date}">${escapeHtml(when)}</time></span>
+      </a></li>`;
+}
+
 // A ticker: the cards run twice in a row and the rail slides by one copy per loop. Few cards sit still.
-function renderScoreboard(scores) {
+function renderScoreboard({ scores, upcoming }) {
   const open = "<!-- scoreboard:start (generated by scripts/build-stories.mjs; do not edit by hand) -->";
   const close = "<!-- scoreboard:end -->";
-  if (!scores.length) return `${open}\n  ${close}`;
-  const moving = scores.length >= TICKER_MIN;
-  const cards = (duplicate) => scores.map((g) => scoreCard(g, duplicate)).join("");
+  const count = upcoming.length + scores.length;
+  if (!count) return `${open}\n  ${close}`;
+  const today = isoDate(new Date());
+  const moving = count >= TICKER_MIN;
+  const cards = (duplicate) =>
+    [
+      upcoming.length && `<li class="ticker-label">Upcoming</li>${upcoming.map((g) => upcomingCard(g, today, duplicate)).join("")}`,
+      scores.length && `<li class="ticker-label">Finals</li>${scores.map((g) => scoreCard(g, duplicate)).join("")}`,
+    ]
+      .filter(Boolean)
+      .join("");
   return `${open}
   <section class="scoreboard${moving ? "" : " is-static"}" aria-labelledby="scoreboard-title">
-    <h2 id="scoreboard-title" class="scoreboard-title">Scores <a href="${MSHSAA}/MySchool/?s=${MSHSAA_SCHOOL}" rel="noopener">via MSHSAA</a></h2>
+    <h2 id="scoreboard-title" class="scoreboard-title">Scoreboard <a href="${MSHSAA}/MySchool/?s=${MSHSAA_SCHOOL}" rel="noopener">via MSHSAA</a></h2>
     <div class="ticker">
-      <div class="ticker-rail" style="--ticker-duration: ${scores.length * 5}s">
+      <div class="ticker-rail" style="--ticker-duration: ${count * 5}s">
         <ul class="ticker-track">${cards(false)}</ul>${moving ? `\n        <ul class="ticker-track" aria-hidden="true">${cards(true)}</ul>` : ""}
       </div>
     </div>${moving ? `\n    <button class="ticker-toggle" type="button">Pause</button>` : ""}
@@ -573,7 +646,7 @@ function llmsIntro(updated) {
     "",
     `> ${SITE_SUMMARY}`,
     "",
-    `A community-run news page, not the official district site. Updated ${fullDate(updated)}. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: ${DISTRICT_ATHLETICS}`,
+    `A community-run news page, not the official district site. Updated ${fullDate(updated)}. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: ${DISTRICT_ATHLETICS}`,
   ];
 }
 
@@ -605,11 +678,18 @@ function renderLlms({ stories, updated }) {
   ].join("\n");
 }
 
-function renderLlmsFull({ stories, scores, updated }) {
+function renderLlmsFull({ stories, scores, upcoming, updated }) {
+  const day = (d) => fullDate(`${d}T12:00:00Z`);
+  const upcomingLines = upcoming.length
+    ? upcoming.map((g) => {
+        const when = g.end ? `${day(g.date)} to ${day(g.end)}` : [day(g.date), g.time].filter(Boolean).join(" ");
+        const what = g.tournament ? `${g.opponent} (tournament)` : `Wright City ${SITE_PREFIX[g.site] || "vs "}${g.opponent}`;
+        return `- ${when}, ${g.team}: ${what}. ${g.url}`;
+      })
+    : [`- No games scheduled in the next ${UPCOMING_DAYS} days.`];
   const scoreLines = scores.length
     ? scores.map(
-        (g) =>
-          `- ${fullDate(`${g.date}T12:00:00Z`)}, ${g.team}: Wright City ${g.wc}, ${g.opponent} ${g.opp} (${g.result}, ${g.site}). ${g.url}`,
+        (g) => `- ${day(g.date)}, ${g.team}: Wright City ${g.wc}, ${g.opponent} ${g.opp} (${g.result}, ${g.site}). ${g.url}`,
       )
     : ["- No MSHSAA results in the last 30 days."];
   const storyBlocks = stories.flatMap((s) => [
@@ -623,6 +703,10 @@ function renderLlmsFull({ stories, scores, updated }) {
   ]);
   return [
     ...llmsIntro(updated),
+    "",
+    `## Upcoming games (next ${UPCOMING_DAYS} days)`,
+    "",
+    ...upcomingLines,
     "",
     "## Recent scores",
     "",
@@ -697,15 +781,13 @@ async function addImageSizes(stories) {
 
 async function main() {
   const cache = JSON.parse(await readFile(DATA_FILE, "utf8").catch(() => '{"stories":[],"mshsaa":{},"skipped":[]}'));
-  // Data files from before the MSHSAA scoreboard have no `mshsaa` section yet.
-  const mshsaaCache = cache.mshsaa ?? {};
   // Snapshot before merging: merged stories are the cached objects, and measuring photos mutates them.
-  const before = JSON.stringify([cache.stories, mshsaaCache]);
+  const before = JSON.stringify([cache.stories, cache.mshsaa]);
 
   const [wcr, gn, mshsaa] = await Promise.all([
     settle("wcr", collectWcr(cache), { stories: [], skipped: [] }),
     settle("google news", collectGoogleNews(), []),
-    settle("mshsaa", collectMshsaa(mshsaaCache), mshsaaCache),
+    settle("mshsaa", collectMshsaa(cache.mshsaa), cache.mshsaa),
   ]);
 
   const next = {
@@ -717,14 +799,14 @@ async function main() {
 
   const changed = JSON.stringify([next.stories, next.mshsaa]) !== before;
   const updated = changed || !cache.updated ? new Date().toISOString() : cache.updated;
-  if (changed || JSON.stringify(next.skipped) !== JSON.stringify(cache.skipped) || !cache.mshsaa) {
+  if (changed || JSON.stringify(next.skipped) !== JSON.stringify(cache.skipped)) {
     await writeFile(DATA_FILE, `${JSON.stringify({ updated, ...next }, null, 2)}\n`);
   }
 
   // Always regenerate so layout changes ship without waiting for a new story; files are written only on a diff.
-  const site = { ...next, scores: recentScores(next.mshsaa), updated };
+  const site = { ...next, scores: recentScores(next.mshsaa), upcoming: upcomingGames(next.mshsaa), updated };
   let index = await readFile(INDEX_FILE, "utf8");
-  index = replaceBlock(index, "scoreboard", renderScoreboard(site.scores));
+  index = replaceBlock(index, "scoreboard", renderScoreboard(site));
   index = replaceBlock(index, "content", renderContent(site));
   await writeIfChanged(INDEX_FILE, index);
   await writeIfChanged(LLMS_FILE, renderLlms(site));
@@ -733,7 +815,7 @@ async function main() {
 
   console.log(
     changed
-      ? `Stories: ${next.stories.length} (+${wcr.stories.length} WCR, ${gn.length} other); scores shown: ${site.scores.length}`
+      ? `Stories: ${next.stories.length} (+${wcr.stories.length} WCR, ${gn.length} other); scoreboard: ${site.upcoming.length} upcoming, ${site.scores.length} finals`
       : "No new stories or scores.",
   );
 }
