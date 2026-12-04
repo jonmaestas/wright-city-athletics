@@ -44,8 +44,12 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15
 const TZ = "America/Chicago";
 const MAX_STORIES = 60;
 const MAX_STORY_AGE_DAYS = 365;
-// Scoreboard: games in the next week, then the newest results from the last 30 days. With fewer than
-// TICKER_MIN cards it sits still.
+// Scoreboard: one ticker per school. Each shows games in the next week, then the newest results from the
+// last 30 days; a ticker with fewer than TICKER_MIN cards sits still.
+const SCHOOLS = [
+  { id: "HS", name: "High School" },
+  { id: "MS", name: "Middle School" },
+];
 const MAX_UPCOMING = 16;
 const UPCOMING_DAYS = 7;
 const MAX_SCORES = 24;
@@ -96,8 +100,9 @@ const MSHSAA_ACTIVITIES = [
   { alg: 64, team: "Boys Wrestling", school: "HS" },
   { alg: 79, team: "Girls Wrestling", school: "HS" },
 ];
-// Level names as MSHSAA shows them; any other level (Freshman, 8th Grade, ...) is used as is.
-const LEVEL_PREFIX = { Varsity: "", "Junior Varsity": "JV", "Junior High": "Middle School" };
+// Level names as MSHSAA shows them; any other level (Freshman, 8th Grade, ...) is used as is. "Junior High"
+// is a combined 7th/8th grade team, which the Middle School ticker already names.
+const LEVEL_PREFIX = { Varsity: "", "Junior Varsity": "JV", "Junior High": "" };
 
 const WRIGHT_CITY = /wright city/i;
 // Wright City, Oklahoma and Liberty Christian Academy (a private school in Wright City) share the name;
@@ -371,7 +376,7 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
       const [wc, opp] = [Number(score[1]), Number(score[2])];
       if (result !== (wc > opp ? "W" : wc < opp ? "L" : "T"))
         throw new Error(`MSHSAA ${alg}: ${result} ${wc}-${opp} on ${date} does not list Wright City's score first`);
-      results.push({ ...game, wc, opp, result });
+      results.push({ ...game, wc, opp, result, inTournament: /\btournamentGame\b/.test(cls) });
     } else {
       // Not played yet, or played with no score entered; the scoreboard drops those once their date passes.
       const time = cell("ScoreTime").match(/^\d{1,2}:\d{2} [ap]m$/i)?.[0].toUpperCase() ?? null;
@@ -379,10 +384,18 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
     }
   }
   dates.sort();
+  // A dual meet inside a tournament (senior night, a quad) can be listed twice: as its own game and under
+  // the tournament, with the same score. Keep the regular entry; it knows home or away. Two regular games
+  // with the same score (a doubleheader) both stay.
+  const key = (g) => `${g.team}|${g.date}|${g.opponent}|${g.wc}-${g.opp}`;
+  const regular = new Set(results.filter((g) => !g.inTournament).map(key));
   return {
     first: dates[0] ?? null,
     last: dates.at(-1) ?? null,
-    results: results.sort((a, b) => b.date.localeCompare(a.date)),
+    results: results
+      .filter((g) => !g.inTournament || !regular.has(key(g)))
+      .map(({ inTournament, ...g }) => g)
+      .sort((a, b) => b.date.localeCompare(a.date)),
     unplayed: unplayed.sort((a, b) => a.date.localeCompare(b.date)),
   };
 }
@@ -422,18 +435,12 @@ function mergeStories(existing, incoming) {
     .slice(0, MAX_STORIES);
 }
 
-function recentScores(mshsaa) {
+function recentScores(mshsaa, school) {
   const cutoff = addDays(isoDate(new Date()), -MAX_SCORE_AGE_DAYS);
   return Object.values(mshsaa)
     .flatMap((season) => season.results)
-    .filter((g) => g.date >= cutoff)
-    .sort(
-      (a, b) =>
-        b.date.localeCompare(a.date) ||
-        a.school.localeCompare(b.school) ||
-        a.team.localeCompare(b.team) ||
-        a.opponent.localeCompare(b.opponent),
-    )
+    .filter((g) => g.school === school && g.date >= cutoff)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.team.localeCompare(b.team) || a.opponent.localeCompare(b.opponent))
     .slice(0, MAX_SCORES);
 }
 
@@ -444,21 +451,29 @@ const clockMinutes = (time) => {
 
 // Games and tournaments starting today through the next week, soonest first. A tournament already under
 // way is left out: postseason brackets run for weeks and stay listed after Wright City is eliminated.
-function upcomingGames(mshsaa) {
+// Today's game also goes once a result for it exists, even if the score went in under a tournament row.
+function upcomingGames(mshsaa, school) {
   const today = isoDate(new Date());
   const until = addDays(today, UPCOMING_DAYS);
-  return Object.values(mshsaa)
+  const seasons = Object.values(mshsaa);
+  const played = new Set(
+    seasons.flatMap((s) => s.results).flatMap((g) => [`${g.school}|${g.team}|${g.date}`, `${g.school}|${g.team}|${g.date}|${g.opponent}`]),
+  );
+  return seasons
     .flatMap((season) => season.unplayed)
-    .filter((g) => g.date >= today && g.date <= until)
-    .sort(
-      (a, b) =>
-        a.date.localeCompare(b.date) ||
-        clockMinutes(a.time) - clockMinutes(b.time) ||
-        a.school.localeCompare(b.school) ||
-        a.team.localeCompare(b.team),
+    .filter(
+      (g) =>
+        g.school === school &&
+        g.date >= today &&
+        g.date <= until &&
+        !played.has(`${g.school}|${g.team}|${g.date}${g.tournament ? "" : `|${g.opponent}`}`),
     )
+    .sort((a, b) => a.date.localeCompare(b.date) || clockMinutes(a.time) - clockMinutes(b.time) || a.team.localeCompare(b.team))
     .slice(0, MAX_UPCOMING);
 }
+
+const scoreboardFor = (mshsaa) =>
+  SCHOOLS.map(({ id, name }) => ({ name, upcoming: upcomingGames(mshsaa, id), scores: recentScores(mshsaa, id) }));
 
 // ---------- render ----------
 
@@ -584,12 +599,11 @@ function upcomingCard(g, today, duplicate) {
 }
 
 // A ticker: the cards run twice in a row and the rail slides by one copy per loop. Few cards sit still.
-function renderScoreboard({ scores, upcoming }) {
-  const open = "<!-- scoreboard:start (generated by scripts/build-stories.mjs; do not edit by hand) -->";
-  const close = "<!-- scoreboard:end -->";
+function tickerRow({ name, upcoming, scores }, today) {
   const count = upcoming.length + scores.length;
-  if (!count) return `${open}\n  ${close}`;
-  const today = isoDate(new Date());
+  const label = `<h3 class="ticker-school">${name}</h3>`;
+  if (!count)
+    return `<div class="ticker-row is-static">${label}<p class="ticker-empty">No games in the last ${MAX_SCORE_AGE_DAYS} days or the next ${UPCOMING_DAYS}.</p></div>`;
   const moving = count >= TICKER_MIN;
   const cards = (duplicate) =>
     [
@@ -598,13 +612,28 @@ function renderScoreboard({ scores, upcoming }) {
     ]
       .filter(Boolean)
       .join("");
+  return `<div class="ticker-row${moving ? "" : " is-static"}">
+        ${label}
+        <div class="ticker">
+          <div class="ticker-rail" style="--ticker-duration: ${count * 5}s">
+            <ul class="ticker-track">${cards(false)}</ul>${moving ? `\n            <ul class="ticker-track" aria-hidden="true">${cards(true)}</ul>` : ""}
+          </div>
+        </div>
+      </div>`;
+}
+
+function renderScoreboard({ scoreboard }) {
+  const open = "<!-- scoreboard:start (generated by scripts/build-stories.mjs; do not edit by hand) -->";
+  const close = "<!-- scoreboard:end -->";
+  const counts = scoreboard.map((s) => s.upcoming.length + s.scores.length);
+  if (counts.every((n) => !n)) return `${open}\n  ${close}`;
+  const today = isoDate(new Date());
+  const moving = counts.some((n) => n >= TICKER_MIN);
   return `${open}
-  <section class="scoreboard${moving ? "" : " is-static"}" aria-labelledby="scoreboard-title">
+  <section class="scoreboard" aria-labelledby="scoreboard-title">
     <h2 id="scoreboard-title" class="scoreboard-title">Scoreboard <a href="${MSHSAA}/MySchool/?s=${MSHSAA_SCHOOL}" rel="noopener">via MSHSAA</a></h2>
-    <div class="ticker">
-      <div class="ticker-rail" style="--ticker-duration: ${count * 5}s">
-        <ul class="ticker-track">${cards(false)}</ul>${moving ? `\n        <ul class="ticker-track" aria-hidden="true">${cards(true)}</ul>` : ""}
-      </div>
+    <div class="ticker-rows">
+      ${scoreboard.map((s) => tickerRow(s, today)).join("\n      ")}
     </div>${moving ? `\n    <button class="ticker-toggle" type="button">Pause</button>` : ""}
   </section>
   ${close}`;
@@ -678,20 +707,17 @@ function renderLlms({ stories, updated }) {
   ].join("\n");
 }
 
-function renderLlmsFull({ stories, scores, upcoming, updated }) {
+function renderLlmsFull({ stories, scoreboard, updated }) {
   const day = (d) => fullDate(`${d}T12:00:00Z`);
-  const upcomingLines = upcoming.length
-    ? upcoming.map((g) => {
-        const when = g.end ? `${day(g.date)} to ${day(g.end)}` : [day(g.date), g.time].filter(Boolean).join(" ");
-        const what = g.tournament ? `${g.opponent} (tournament)` : `Wright City ${SITE_PREFIX[g.site] || "vs "}${g.opponent}`;
-        return `- ${when}, ${g.team}: ${what}. ${g.url}`;
-      })
-    : [`- No games scheduled in the next ${UPCOMING_DAYS} days.`];
-  const scoreLines = scores.length
-    ? scores.map(
-        (g) => `- ${day(g.date)}, ${g.team}: Wright City ${g.wc}, ${g.opponent} ${g.opp} (${g.result}, ${g.site}). ${g.url}`,
-      )
-    : ["- No MSHSAA results in the last 30 days."];
+  const upcomingLine = (g) => {
+    const when = g.end ? `${day(g.date)} to ${day(g.end)}` : [day(g.date), g.time].filter(Boolean).join(" ");
+    const what = g.tournament ? `${g.opponent} (tournament)` : `Wright City ${SITE_PREFIX[g.site] || "vs "}${g.opponent}`;
+    return `- ${when}, ${g.team}: ${what}. ${g.url}`;
+  };
+  const scoreLine = (g) =>
+    `- ${day(g.date)}, ${g.team}: Wright City ${g.wc}, ${g.opponent} ${g.opp} (${g.result}, ${g.site}). ${g.url}`;
+  const bySchool = (list, line, none) =>
+    scoreboard.flatMap((s) => [`### ${s.name}`, "", ...(s[list].length ? s[list].map(line) : [none]), ""]);
   const storyBlocks = stories.flatMap((s) => [
     `### ${s.title}`,
     "",
@@ -706,11 +732,10 @@ function renderLlmsFull({ stories, scores, upcoming, updated }) {
     "",
     `## Upcoming games (next ${UPCOMING_DAYS} days)`,
     "",
-    ...upcomingLines,
-    "",
+    ...bySchool("upcoming", upcomingLine, `- No games scheduled in the next ${UPCOMING_DAYS} days.`),
     "## Recent scores",
     "",
-    ...scoreLines,
+    ...bySchool("scores", scoreLine, `- No MSHSAA results in the last ${MAX_SCORE_AGE_DAYS} days.`),
     "",
     `## Stories (${stories.length}, newest first)`,
     "",
@@ -804,7 +829,7 @@ async function main() {
   }
 
   // Always regenerate so layout changes ship without waiting for a new story; files are written only on a diff.
-  const site = { ...next, scores: recentScores(next.mshsaa), upcoming: upcomingGames(next.mshsaa), updated };
+  const site = { ...next, scoreboard: scoreboardFor(next.mshsaa), updated };
   let index = await readFile(INDEX_FILE, "utf8");
   index = replaceBlock(index, "scoreboard", renderScoreboard(site));
   index = replaceBlock(index, "content", renderContent(site));
@@ -815,7 +840,7 @@ async function main() {
 
   console.log(
     changed
-      ? `Stories: ${next.stories.length} (+${wcr.stories.length} WCR, ${gn.length} other); scoreboard: ${site.upcoming.length} upcoming, ${site.scores.length} finals`
+      ? `Stories: ${next.stories.length} (+${wcr.stories.length} WCR, ${gn.length} other); scoreboard: ${site.scoreboard.map((s) => `${s.name} ${s.upcoming.length} upcoming, ${s.scores.length} finals`).join("; ")}`
       : "No new stories or scores.",
   );
 }

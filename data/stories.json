@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T23:59:14.551Z",
+  "updated": "2026-12-04T03:23:16.917Z",
   "stories": [
     {
       "id": "wcr:217822",
@@ -2827,7 +2827,7 @@
       ],
       "unplayed": [
         {
-          "team": "Middle School Football",
+          "team": "Football",
           "school": "MS",
           "date": "2026-09-08",
           "opponent": "Louisiana",
@@ -2871,7 +2871,7 @@
           "time": null
         },
         {
-          "team": "Middle School Football",
+          "team": "Football",
           "school": "MS",
           "date": "2026-09-29",
           "opponent": "Bowling Green",
@@ -2915,7 +2915,7 @@
           "time": null
         },
         {
-          "team": "Middle School Football",
+          "team": "Football",
           "school": "MS",
           "date": "2026-10-13",
           "opponent": "Winfield",
@@ -4508,7 +4508,7 @@
       ],
       "unplayed": [
         {
-          "team": "Middle School Softball",
+          "team": "Softball",
           "school": "MS",
           "date": "2026-09-09",
           "opponent": "Montgomery County",
@@ -4585,7 +4585,7 @@
           "time": null
         },
         {
-          "team": "Middle School Softball",
+          "team": "Softball",
           "school": "MS",
           "date": "2026-09-19",
           "opponent": "NCMS Tournament",
@@ -4618,7 +4618,7 @@
           "time": null
         },
         {
-          "team": "Middle School Softball",
+          "team": "Softball",
           "school": "MS",
           "date": "2026-10-05",
           "opponent": "Wellsville-Middletown",
@@ -4629,7 +4629,7 @@
           "time": null
         },
         {
-          "team": "Middle School Softball",
+          "team": "Softball",
           "school": "MS",
           "date": "2026-10-07",
           "opponent": "Warrenton",
@@ -5402,7 +5402,7 @@
           "result": "W"
         },
         {
-          "team": "Middle School Volleyball",
+          "team": "Volleyball",
           "school": "MS",
           "date": "2026-09-22",
           "opponent": "Liberty Christian Academy JH",
@@ -5584,7 +5584,41 @@
     "64": {
       "first": "2026-11-28",
       "last": "2027-02-27",
-      "results": [],
+      "results": [
+        {
+          "team": "Boys Wrestling",
+          "school": "HS",
+          "date": "2026-12-03",
+          "opponent": "South Callaway",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64",
+          "wc": 42,
+          "opp": 21,
+          "result": "W"
+        },
+        {
+          "team": "Boys Wrestling",
+          "school": "HS",
+          "date": "2026-12-03",
+          "opponent": "Winfield",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64",
+          "wc": 30,
+          "opp": 45,
+          "result": "L"
+        },
+        {
+          "team": "Boys Wrestling",
+          "school": "HS",
+          "date": "2026-12-03",
+          "opponent": "Missouri Military Academy",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64",
+          "wc": 27,
+          "opp": 47,
+          "result": "L"
+        }
+      ],
       "unplayed": [
         {
           "team": "JV Boys Wrestling",
@@ -5899,7 +5933,30 @@
     "79": {
       "first": "2026-11-21",
       "last": "2027-02-20",
-      "results": [],
+      "results": [
+        {
+          "team": "Girls Wrestling",
+          "school": "HS",
+          "date": "2026-12-03",
+          "opponent": "Winfield",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79",
+          "wc": 36,
+          "opp": 24,
+          "result": "W"
+        },
+        {
+          "team": "Girls Wrestling",
+          "school": "HS",
+          "date": "2026-12-03",
+          "opponent": "South Callaway",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79",
+          "wc": 42,
+          "opp": 18,
+          "result": "W"
+        }
+      ],
       "unplayed": [
         {
           "team": "Girls Wrestling",
@@ -5933,17 +5990,6 @@
           "tournament": true,
           "end": null,
           "time": null
-        },
-        {
-          "team": "Girls Wrestling",
-          "school": "HS",
-          "date": "2026-12-03",
-          "opponent": "Winfield",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79",
-          "tournament": false,
-          "end": null,
-          "time": "5:00 PM"
         },
         {
           "team": "Girls Wrestling",

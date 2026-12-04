@@ -114,13 +114,53 @@ img {
   opacity: 0.92;
 }
 
-/* Scoreboard: MSHSAA results as a ticker under the masthead */
+/* Scoreboard: MSHSAA results as one ticker per school under the masthead */
 .scoreboard {
   display: flex;
   align-items: stretch;
   background: var(--royal-deep);
   color: #fff;
   border-bottom: 3px solid var(--gold);
+}
+
+.ticker-rows {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticker-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.ticker-row + .ticker-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ticker-school {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  padding: 0 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.ticker-empty {
+  align-self: center;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .scoreboard-title {
@@ -308,7 +348,7 @@ img {
 }
 
 /* Still ticker (few scores, paused, keyboard focus inside, or reduced motion): scroll by hand. */
-.scoreboard.is-static .ticker,
+.ticker-row.is-static .ticker,
 .scoreboard.is-paused .ticker,
 .ticker:focus-within {
   overflow-x: auto;
@@ -316,7 +356,7 @@ img {
   mask-image: none;
 }
 
-.scoreboard.is-static .ticker-rail,
+.ticker-row.is-static .ticker-rail,
 .scoreboard.is-paused .ticker-rail,
 .ticker:focus-within .ticker-rail {
   animation: none;
@@ -689,8 +729,14 @@ a:focus-visible {
     margin-top: 0;
   }
 
-  .ticker {
+  .ticker-rows {
     grid-column: 1 / -1;
+  }
+
+  .ticker-school {
+    width: 3.6rem;
+    padding: 0 0.35rem;
+    font-size: 0.9rem;
   }
 
   .ticker-toggle {
