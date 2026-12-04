@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-04T03:23:16.917Z",
+  "updated": "2026-12-04T11:07:27.223Z",
   "stories": [
+    {
+      "id": "wcr:218021",
+      "title": "Performance gym project at Wright City High School heads into home stretch",
+      "dek": "Construction progress on the new performance gymnasium at Wright City High School is evident inside and out.",
+      "url": "https://www.warrencountyrecord.com/stories/performance-gym-project-at-wright-city-high-school-heads-into-home-stretch,218021",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261203-084608-8a2-r2%20gym%20outside%20sign%20120326.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-04T10:50:00.000Z",
+      "sport": null,
+      "imageWidth": 1281,
+      "imageHeight": 1500
+    },
     {
       "id": "wcr:217822",
       "title": "Wright City trio earns all-EMO honors",
@@ -5684,7 +5696,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": null
         },
         {
           "team": "Boys Wrestling",
@@ -6189,6 +6201,8 @@
     "wcr:213584",
     "wcr:213581",
     "wcr:213562",
-    "wcr:218019"
+    "wcr:218019",
+    "wcr:217824",
+    "wcr:218022"
   ]
 }
