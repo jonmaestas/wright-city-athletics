@@ -25,9 +25,9 @@ A community-run news page, not the official district site. Updated Dec 4, 2026. 
 - Dec 7, 2026 6:00 PM, 8th Grade Girls Basketball: Wright City @ Wellsville-Middletown. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 7, 2026 7:00 PM, 8th Grade Boys Basketball: Wright City @ Wellsville-Middletown. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 8, 2026 5:00 PM, 7th Grade Boys Basketball: Wright City @ Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
-- Dec 8, 2026 5:00 PM, 7th Grade Girls Basketball: Wright City vs Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Dec 8, 2026 6:00 PM, 7th Grade Girls Basketball: Wright City vs Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 8, 2026 6:15 PM, 8th Grade Boys Basketball: Wright City @ Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
-- Dec 8, 2026 6:15 PM, 8th Grade Girls Basketball: Wright City vs Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Dec 8, 2026 7:15 PM, 8th Grade Girls Basketball: Wright City vs Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 10, 2026 5:00 PM, 7th Grade Girls Basketball: Wright City vs Elsberry. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 10, 2026 6:00 PM, 7th Grade Boys Basketball: Wright City @ Elsberry. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 10, 2026 6:00 PM, 8th Grade Girls Basketball: Wright City vs Elsberry. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8

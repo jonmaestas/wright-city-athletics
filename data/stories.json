@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T21:00:53.206Z",
+  "updated": "2026-12-05T03:41:42.670Z",
   "stories": [
     {
       "id": "wcr:218020",
@@ -2568,7 +2568,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
           "tournament": false,
           "end": null,
-          "time": "6:15 PM"
+          "time": "7:15 PM"
         },
         {
           "team": "7th Grade Girls Basketball",
@@ -2579,7 +2579,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": "6:00 PM"
         },
         {
           "team": "7th Grade Girls Basketball",
@@ -6167,6 +6167,17 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79",
           "tournament": true,
           "end": null,
+          "time": null
+        },
+        {
+          "team": "Girls Wrestling",
+          "school": "HS",
+          "date": "2027-02-05",
+          "opponent": "Class 1 District 2 Tournament",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79",
+          "tournament": true,
+          "end": "2027-02-06",
           "time": null
         },
         {
