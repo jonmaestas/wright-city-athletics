@@ -1,18 +1,6 @@
 {
-  "updated": "2026-12-05T03:41:42.670Z",
+  "updated": "2026-12-06T05:38:31.906Z",
   "stories": [
-    {
-      "id": "wcr:218020",
-      "title": "Contracts approved for Wright City skatepark",
-      "dek": "Plans that have been years in the making for a new skatepark in Wright City will finally come to fruition after aldermen approved construction contracts last week for the project to be completed by the end of next summer.",
-      "url": "https://www.warrencountyrecord.com/stories/untitled,218020",
-      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261203-084547-125-skatepark2%20120326.jpg",
-      "source": "Warren County Record",
-      "published": "2026-12-04T11:10:00.000Z",
-      "sport": null,
-      "imageWidth": 1500,
-      "imageHeight": 1125
-    },
     {
       "id": "wcr:218021",
       "title": "Performance gym project at Wright City High School heads into home stretch",
@@ -6228,5 +6216,10 @@
     "wcr:217824",
     "wcr:218022",
     "wcr:217821"
-  ]
+  ],
+  "health": {
+    "wcr": {
+      "failingSince": "2026-12-06T05:38:31.905Z"
+    }
+  }
 }

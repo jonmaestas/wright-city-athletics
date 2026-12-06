@@ -2,7 +2,7 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 4, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 5, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Upcoming games (next 7 days)
 
@@ -78,14 +78,7 @@ A community-run news page, not the official district site. Updated Dec 4, 2026. 
 - Nov 13, 2026, 7th Grade Boys Basketball: Wright City 55, Clopton 16 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 
 
-## Stories (29, newest first)
-
-### Contracts approved for Wright City skatepark
-
-- Published: Dec 4, 2026 by Warren County Record
-- Link: https://www.warrencountyrecord.com/stories/untitled,218020
-
-Plans that have been years in the making for a new skatepark in Wright City will finally come to fruition after aldermen approved construction contracts last week for the project to be completed by the end of next summer.
+## Stories (28, newest first)
 
 ### Performance gym project at Wright City High School heads into home stretch
 
