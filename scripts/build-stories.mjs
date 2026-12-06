@@ -413,7 +413,7 @@ async function collectMshsaa(cache) {
       if (fetched++) await sleep(MSHSAA_DELAY_MS);
       next[activity.alg] = parseMshsaaSchedule(await get(mshsaaUrl(activity.alg), MSHSAA_UA), activity);
     } catch (err) {
-      if (report(`mshsaa ${activity.alg}`, err)) break; // rate limit or outage: the rest wait for the next run
+      if (report("mshsaa", err, `${activity.school} ${activity.team}`)) break; // refused or down: the rest wait for the next run
     }
   }
   return next;
@@ -757,24 +757,46 @@ function renderSitemap({ updated }) {
 
 // ---------- main ----------
 
-// Rate limits, server errors, and network blips are expected and retried next run. Anything else
-// (a parse failure, a moved or redesigned page) fails the run so GitHub emails the repo owner;
-// whatever the other sources returned is still published. Returns whether the error is transient.
-function report(label, err) {
-  const transient =
-    (err instanceof HttpError && (err.status === 429 || err.status >= 500)) || err.message === "fetch failed";
-  console.log(`::${transient ? "warning" : "error"}::${label}: ${err.message}`);
-  if (!transient) process.exitCode = 1;
-  return transient;
+// Sources fail now and then: the Record's bot protection refuses GitHub's servers (403/429) for a few
+// hours, a site has an outage, or a page gets redesigned. Each failure is a warning; the source is retried
+// next run and the other sources still publish. Only a source that has been failing for a day fails the
+// run, which makes GitHub email the repo owner, and at most once a day while it stays broken.
+const ALERT_AFTER_MS = 24 * 3600e3;
+const failures = new Map(); // source -> first error message this run
+
+// Returns whether the source refused or was unreachable, so its remaining requests should wait a run.
+function report(source, err, detail) {
+  console.log(`::warning::${detail ? `${source} ${detail}` : source}: ${err.message}`);
+  if (!failures.has(source)) failures.set(source, err.message);
+  const status = err instanceof HttpError ? err.status : 0;
+  return status === 403 || status === 429 || status >= 500 || err.message === "fetch failed";
 }
 
-async function settle(label, promise, fallback) {
+async function settle(source, promise, fallback) {
   try {
     return await promise;
   } catch (err) {
-    report(label, err);
+    report(source, err);
     return fallback;
   }
+}
+
+// Persisted as data/stories.json "health": { [source]: { failingSince, alertedAt? } } for each source
+// failing as of this run; a source that succeeds (or is not fetched) drops out.
+function trackHealth(previous = {}, now = Date.now()) {
+  const age = (iso) => now - Date.parse(iso);
+  const health = {};
+  for (const [source, message] of failures) {
+    const failingSince = previous[source]?.failingSince ?? new Date(now).toISOString();
+    let alertedAt = previous[source]?.alertedAt;
+    if (age(failingSince) >= ALERT_AFTER_MS && (!alertedAt || age(alertedAt) >= ALERT_AFTER_MS)) {
+      console.log(`::error::${source} has been failing since ${failingSince}; latest error: ${message}`);
+      process.exitCode = 1;
+      alertedAt = new Date(now).toISOString();
+    }
+    health[source] = alertedAt ? { failingSince, alertedAt } : { failingSince };
+  }
+  return health;
 }
 
 function replaceBlock(html, name, block) {
@@ -822,10 +844,14 @@ async function main() {
   };
   await addImageSizes(next.stories);
 
+  const health = trackHealth(cache.health);
   const changed = JSON.stringify([next.stories, next.mshsaa]) !== before;
   const updated = changed || !cache.updated ? new Date().toISOString() : cache.updated;
-  if (changed || JSON.stringify(next.skipped) !== JSON.stringify(cache.skipped)) {
-    await writeFile(DATA_FILE, `${JSON.stringify({ updated, ...next }, null, 2)}\n`);
+  const bookkeepingChanged =
+    JSON.stringify(next.skipped) !== JSON.stringify(cache.skipped) ||
+    JSON.stringify(health) !== JSON.stringify(cache.health ?? {});
+  if (changed || bookkeepingChanged) {
+    await writeFile(DATA_FILE, `${JSON.stringify({ updated, ...next, health }, null, 2)}\n`);
   }
 
   // Always regenerate so layout changes ship without waiting for a new story; files are written only on a diff.

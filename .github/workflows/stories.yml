@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # A source that breaks (not just a rate limit) fails the run at the end, after publishing
-      # whatever the other sources returned.
+      # Exits 1 only when a source has been failing for a day (see trackHealth in the script); the
+      # last step then fails the run after publishing whatever the other sources returned.
       - id: build
         run: node scripts/build-stories.mjs
         continue-on-error: true
@@ -46,6 +46,6 @@ jobs:
             exit 0
           fi
           git push
-      - name: Fail if a source broke
+      - name: Fail if a source has been down for a day
         if: steps.build.outcome == 'failure'
         run: exit 1
