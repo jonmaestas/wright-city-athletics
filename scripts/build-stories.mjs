@@ -109,18 +109,26 @@ const WRIGHT_CITY = /wright city/i;
 // matchup, schedule, and roster pages (MaxPreps, SI) are listings, not stories.
 const NOT_OURS = /oklahoma|\bOK\b|battiest|ossaa|liberty christian/i;
 const NOT_A_STORY = /\s(@|vs\.?)\s|^box:|^(schedule|roster|stats|standings)\b/i;
-// Google News matches any article mentioning Wright City; keep only headlines about a game, team, or sport.
+// Mentioning Wright City is not enough: Google News matches any article, and the Record's sports section
+// also carries city business. A story must look like sports (a sport named, game/season words, or school
+// athletics facilities) and not be municipal business, which belongs to the city, not the R-II district.
 const SPORTY =
-  /\b(wins?|loss|lose[sd]?|defeats?|beats?|tops?|routs?|rall(y|ies)|scores?|victory|playoffs?|district|conference|title|season|coach(es)?|wildcats|turnovers|signs|commits)\b/i;
+  /\b(wins?|loss|lose[sd]?|defeats?|beats?|tops?|routs?|rall(y|ies)|scores?|victory|playoffs?|district|conference|title|season|coach(es)?|wildcats|turnovers|signs|commits|championships?|tournament|postgame|varsity|medal|athlet(e|es|ic|ics)|gym(nasium)?|stadium|field ?house|weight room|locker room)\b/i;
+const CITY_BUSINESS =
+  /\b(aldermen|alderman|city council|city hall|skate ?park|parks? (and|&) rec(reation)?|parks? department|park board|ordinance|zoning)\b/i;
+
+function isSchoolSports(title, dek = "") {
+  const text = `${title} ${dek ?? ""}`;
+  return !CITY_BUSINESS.test(text) && (detectSport(title, dek) !== null || SPORTY.test(text));
+}
 
 // Applied to fresh items and re-applied to cached ones, so tightening a rule purges old misses.
 function isGoogleStory(title) {
-  return (
-    WRIGHT_CITY.test(title) &&
-    !NOT_OURS.test(title) &&
-    !NOT_A_STORY.test(title) &&
-    (detectSport(title) !== null || SPORTY.test(title))
-  );
+  return WRIGHT_CITY.test(title) && !NOT_OURS.test(title) && !NOT_A_STORY.test(title) && isSchoolSports(title);
+}
+
+function isRecordStory(title, dek) {
+  return WRIGHT_CITY.test(`${title} ${dek ?? ""}`) && !NOT_OURS.test(title) && isSchoolSports(title, dek);
 }
 
 const SPORTS = [
@@ -262,7 +270,7 @@ async function collectWcr(cache) {
       const html = await get(url);
       const title = meta(html, "og:title").replace(/\s*-\s*Warren County Record$/, "");
       const dek = meta(html, "og:description");
-      if (!WRIGHT_CITY.test(`${title} ${dek}`) || NOT_OURS.test(title)) return { skip: id };
+      if (!isRecordStory(title, dek)) return { skip: id };
       const published = html.match(/"datePublished":\s*"([^"]+)"/)?.[1];
       return {
         story: {
@@ -430,7 +438,7 @@ function mergeStories(existing, incoming) {
     if (!byKey.has(key)) byKey.set(key, s);
   }
   return [...byKey.values()]
-    .filter((s) => Date.parse(s.published) >= cutoff && (!s.id.startsWith("gn:") || isGoogleStory(s.title)))
+    .filter((s) => Date.parse(s.published) >= cutoff && (s.id.startsWith("gn:") ? isGoogleStory(s.title) : isRecordStory(s.title, s.dek)))
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
     .slice(0, MAX_STORIES);
 }
