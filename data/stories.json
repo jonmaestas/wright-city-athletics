@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-08T05:13:32.756Z",
+  "updated": "2026-12-08T18:50:16.453Z",
   "stories": [
+    {
+      "id": "wcr:217820",
+      "title": "Wright City's Benji Rodriguez earns all-EMO spots on offense, defense",
+      "dek": "The Wright City senior defensive back/running back recently earned all-conference selections for his play at both positions.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-citys-benji-rodriguez-earns-all-emo-spots-on-offense-defense,217820",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261201-153751-99b-RodriguezTD%20%281%29.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-08T10:55:00.000Z",
+      "sport": null,
+      "imageWidth": 1499,
+      "imageHeight": 1234
+    },
     {
       "id": "wcr:218021",
       "title": "Performance gym project at Wright City High School heads into home stretch",
@@ -1432,7 +1444,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": "6:30 PM"
         },
         {
           "team": "Boys Basketball",
@@ -1498,6 +1510,17 @@
         {
           "team": "Girls Basketball",
           "school": "HS",
+          "date": "2026-12-07",
+          "opponent": "Liberty (Wentzville)",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 18,
+          "opp": 58,
+          "result": "L"
+        },
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
           "date": "2026-12-01",
           "opponent": "St. Charles West",
           "site": "away",
@@ -1529,17 +1552,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-07",
-          "opponent": "Liberty (Wentzville)",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
-          "time": "6:00 PM"
         },
         {
           "team": "Girls Basketball",
@@ -2001,6 +2013,17 @@
         {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
+          "date": "2026-12-07",
+          "opponent": "Wellsville-Middletown",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 46,
+          "opp": 6,
+          "result": "W"
+        },
+        {
+          "team": "8th Grade Boys Basketball",
+          "school": "MS",
           "date": "2026-12-02",
           "opponent": "Orchard Farm",
           "site": "home",
@@ -2220,17 +2243,6 @@
         }
       ],
       "unplayed": [
-        {
-          "team": "8th Grade Boys Basketball",
-          "school": "MS",
-          "date": "2026-12-07",
-          "opponent": "Wellsville-Middletown",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": "7:00 PM"
-        },
         {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
@@ -6224,7 +6236,10 @@
     "wcr:217917",
     "wcr:218354",
     "wcr:218353",
-    "wcr:218351"
+    "wcr:218351",
+    "wcr:218350",
+    "wcr:217918",
+    "wcr:218356"
   ],
   "health": {}
 }

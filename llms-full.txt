@@ -2,13 +2,12 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 7, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 8, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Upcoming games (next 7 days)
 
 ### High School
 
-- Dec 7, 2026 6:00 PM, Girls Basketball: Wright City @ Liberty (Wentzville). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 8, 2026 5:00 PM, JV Boys Basketball: Wright City vs Bowling Green. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 8, 2026 6:15 PM, Girls Basketball: Wright City vs Bowling Green. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 9, 2026 5:00 PM, Freshman Boys Wrestling: Wright City @ Veritas Christian Academy. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
@@ -20,10 +19,12 @@ A community-run news page, not the official district site. Updated Dec 7, 2026. 
 - Dec 12, 2026, Boys Wrestling: Orchard Farm Varsity Boys Tournament (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Dec 14, 2026 6:00 PM, JV Girls Basketball: Wright City @ Liberty (Wentzville). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 14, 2026 to Dec 18, 2026, Girls Basketball: Orchard Farm Varsity Tournament (3 Games) (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
+- Dec 15, 2026 6:00 PM, Freshman Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 15, 2026 6:00 PM, JV Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 15, 2026 7:30 PM, Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 
 ### Middle School
 
-- Dec 7, 2026 7:00 PM, 8th Grade Boys Basketball: Wright City @ Wellsville-Middletown. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 8, 2026 5:00 PM, 7th Grade Boys Basketball: Wright City @ Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 8, 2026 6:00 PM, 7th Grade Girls Basketball: Wright City vs Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 8, 2026 6:15 PM, 8th Grade Boys Basketball: Wright City @ Louisiana. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
@@ -35,11 +36,14 @@ A community-run news page, not the official district site. Updated Dec 7, 2026. 
 - Dec 11, 2026 5:00 PM, 8th Grade Girls Basketball: Wright City vs Holt. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 11, 2026 6:15 PM, 8th Grade Boys Basketball: Wright City vs Holt. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 14, 2026 to Dec 17, 2026, 8th Grade Boys Basketball: Troy Middle 8th Grade Boys Tourney (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Dec 15, 2026 6:00 PM, 7th Grade Girls Basketball: Wright City @ Van-Far JH. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
+- Dec 15, 2026 7:00 PM, 7th Grade Boys Basketball: Wright City @ Van-Far JH. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 
 ## Recent scores
 
 ### High School
 
+- Dec 7, 2026, Girls Basketball: Wright City 18, Liberty (Wentzville) 58 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 3, 2026, Boys Wrestling: Wright City 27, Missouri Military Academy 47 (L, neutral). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Dec 3, 2026, Boys Wrestling: Wright City 42, South Callaway 21 (W, neutral). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Dec 3, 2026, Boys Wrestling: Wright City 30, Winfield 45 (L, neutral). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
@@ -53,6 +57,7 @@ A community-run news page, not the official district site. Updated Dec 7, 2026. 
 
 ### Middle School
 
+- Dec 7, 2026, 8th Grade Boys Basketball: Wright City 46, Wellsville-Middletown 6 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 7, 2026, 8th Grade Girls Basketball: Wright City 16, Wellsville-Middletown 12 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 2, 2026, 7th Grade Boys Basketball: Wright City 34, Orchard Farm 22 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 2, 2026, 7th Grade Girls Basketball: Wright City 6, Orchard Farm 39 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
@@ -76,10 +81,16 @@ A community-run news page, not the official district site. Updated Dec 7, 2026. 
 - Nov 18, 2026, 8th Grade Boys Basketball: Wright City 57, Troy Middle 54 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Nov 18, 2026, 8th Grade Girls Basketball: Wright City 15, Troy Middle 8 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Nov 16, 2026, 7th Grade Boys Basketball: Wright City 27, Warrenton 22 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
-- Nov 16, 2026, 7th Grade Girls Basketball: Wright City 22, Warrenton 29 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 
 
-## Stories (28, newest first)
+## Stories (29, newest first)
+
+### Wright City's Benji Rodriguez earns all-EMO spots on offense, defense
+
+- Published: Dec 8, 2026 by Warren County Record
+- Link: https://www.warrencountyrecord.com/stories/wright-citys-benji-rodriguez-earns-all-emo-spots-on-offense-defense,217820
+
+The Wright City senior defensive back/running back recently earned all-conference selections for his play at both positions.
 
 ### Performance gym project at Wright City High School heads into home stretch
 
