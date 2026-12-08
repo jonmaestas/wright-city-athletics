@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T05:38:31.906Z",
+  "updated": "2026-12-08T05:13:32.756Z",
   "stories": [
     {
       "id": "wcr:218021",
@@ -2021,6 +2021,17 @@
           "result": "W"
         },
         {
+          "team": "8th Grade Boys Basketball",
+          "school": "MS",
+          "date": "2026-12-01",
+          "opponent": "North Callaway",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 28,
+          "opp": 67,
+          "result": "L"
+        },
+        {
           "team": "7th Grade Boys Basketball",
           "school": "MS",
           "date": "2026-12-01",
@@ -2030,6 +2041,17 @@
           "wc": 56,
           "opp": 11,
           "result": "W"
+        },
+        {
+          "team": "8th Grade Boys Basketball",
+          "school": "MS",
+          "date": "2026-11-24",
+          "opponent": "Winfield",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 28,
+          "opp": 46,
+          "result": "L"
         },
         {
           "team": "7th Grade Boys Basketball",
@@ -2201,28 +2223,6 @@
         {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
-          "date": "2026-11-24",
-          "opponent": "Winfield",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "8th Grade Boys Basketball",
-          "school": "MS",
-          "date": "2026-12-01",
-          "opponent": "North Callaway",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "8th Grade Boys Basketball",
-          "school": "MS",
           "date": "2026-12-07",
           "opponent": "Wellsville-Middletown",
           "site": "away",
@@ -2314,6 +2314,17 @@
       "first": "2026-11-05",
       "last": "2026-12-15",
       "results": [
+        {
+          "team": "8th Grade Girls Basketball",
+          "school": "MS",
+          "date": "2026-12-07",
+          "opponent": "Wellsville-Middletown",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
+          "wc": 16,
+          "opp": 12,
+          "result": "W"
+        },
         {
           "team": "8th Grade Girls Basketball",
           "school": "MS",
@@ -2535,17 +2546,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "8th Grade Girls Basketball",
-          "school": "MS",
-          "date": "2026-12-07",
-          "opponent": "Wellsville-Middletown",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
-          "tournament": false,
-          "end": null,
-          "time": "6:00 PM"
         },
         {
           "team": "8th Grade Girls Basketball",
@@ -6221,7 +6221,10 @@
     "wcr:218020",
     "wcr:217823",
     "wcr:218347",
-    "wcr:217917"
+    "wcr:217917",
+    "wcr:218354",
+    "wcr:218353",
+    "wcr:218351"
   ],
   "health": {}
 }
