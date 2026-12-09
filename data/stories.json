@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T18:50:16.453Z",
+  "updated": "2026-12-09T04:55:11.282Z",
   "stories": [
     {
       "id": "wcr:217820",
@@ -1510,6 +1510,17 @@
         {
           "team": "Girls Basketball",
           "school": "HS",
+          "date": "2026-12-08",
+          "opponent": "Bowling Green",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 26,
+          "opp": 34,
+          "result": "L"
+        },
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
           "date": "2026-12-07",
           "opponent": "Liberty (Wentzville)",
           "site": "away",
@@ -1552,17 +1563,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-08",
-          "opponent": "Bowling Green",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
-          "time": "6:15 PM"
         },
         {
           "team": "Girls Basketball",
@@ -1903,7 +1903,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": "6:30 PM"
         },
         {
           "team": "Girls Basketball",
@@ -2329,6 +2329,17 @@
         {
           "team": "8th Grade Girls Basketball",
           "school": "MS",
+          "date": "2026-12-08",
+          "opponent": "Louisiana",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
+          "wc": 23,
+          "opp": 25,
+          "result": "L"
+        },
+        {
+          "team": "8th Grade Girls Basketball",
+          "school": "MS",
           "date": "2026-12-07",
           "opponent": "Wellsville-Middletown",
           "site": "away",
@@ -2558,17 +2569,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "8th Grade Girls Basketball",
-          "school": "MS",
-          "date": "2026-12-08",
-          "opponent": "Louisiana",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
-          "tournament": false,
-          "end": null,
-          "time": "7:15 PM"
         },
         {
           "team": "7th Grade Girls Basketball",
@@ -6239,7 +6239,9 @@
     "wcr:218351",
     "wcr:218350",
     "wcr:217918",
-    "wcr:218356"
+    "wcr:218356",
+    "wcr:218493",
+    "wcr:218355"
   ],
   "health": {}
 }
