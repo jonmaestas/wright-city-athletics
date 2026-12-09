@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T04:55:11.282Z",
+  "updated": "2026-12-09T21:25:36.152Z",
   "stories": [
     {
       "id": "wcr:217820",
@@ -983,6 +983,17 @@
       "last": "2027-02-24",
       "results": [
         {
+          "team": "JV Boys Basketball",
+          "school": "HS",
+          "date": "2026-12-08",
+          "opponent": "Bowling Green",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "wc": 26,
+          "opp": 49,
+          "result": "L"
+        },
+        {
           "team": "Boys Basketball",
           "school": "HS",
           "date": "2026-12-02",
@@ -1049,17 +1060,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "JV Boys Basketball",
-          "school": "HS",
-          "date": "2026-12-08",
-          "opponent": "Bowling Green",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
-          "tournament": false,
-          "end": null,
-          "time": "5:00 PM"
         },
         {
           "team": "Boys Basketball",
@@ -2013,6 +2013,28 @@
         {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
+          "date": "2026-12-08",
+          "opponent": "Louisiana",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 39,
+          "opp": 32,
+          "result": "W"
+        },
+        {
+          "team": "7th Grade Boys Basketball",
+          "school": "MS",
+          "date": "2026-12-08",
+          "opponent": "Louisiana",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 55,
+          "opp": 19,
+          "result": "W"
+        },
+        {
+          "team": "8th Grade Boys Basketball",
+          "school": "MS",
           "date": "2026-12-07",
           "opponent": "Wellsville-Middletown",
           "site": "away",
@@ -2243,28 +2265,6 @@
         }
       ],
       "unplayed": [
-        {
-          "team": "8th Grade Boys Basketball",
-          "school": "MS",
-          "date": "2026-12-08",
-          "opponent": "Louisiana",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": "6:15 PM"
-        },
-        {
-          "team": "7th Grade Boys Basketball",
-          "school": "MS",
-          "date": "2026-12-08",
-          "opponent": "Louisiana",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": "5:00 PM"
-        },
         {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
@@ -2579,7 +2579,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
           "tournament": false,
           "end": null,
-          "time": "6:00 PM"
+          "time": null
         },
         {
           "team": "7th Grade Girls Basketball",
@@ -6241,7 +6241,11 @@
     "wcr:217918",
     "wcr:218356",
     "wcr:218493",
-    "wcr:218355"
+    "wcr:218355",
+    "wcr:218584",
+    "wcr:218606",
+    "wcr:218582",
+    "wcr:218357"
   ],
   "health": {}
 }
