@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T21:25:36.152Z",
+  "updated": "2026-12-10T10:32:40.616Z",
   "stories": [
     {
       "id": "wcr:217820",
@@ -1508,6 +1508,17 @@
       "last": "2027-02-23",
       "results": [
         {
+          "team": "Freshman Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-09",
+          "opponent": "Troy Buchanan",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 24,
+          "opp": 40,
+          "result": "L"
+        },
+        {
           "team": "Girls Basketball",
           "school": "HS",
           "date": "2026-12-08",
@@ -1573,18 +1584,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": false,
           "end": null,
-          "time": "6:30 PM"
-        },
-        {
-          "team": "Freshman Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-09",
-          "opponent": "Troy Buchanan",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
-          "time": "5:00 PM"
+          "time": null
         },
         {
           "team": "JV Girls Basketball",
@@ -5741,7 +5741,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": null
         },
         {
           "team": "Boys Wrestling",
@@ -6245,7 +6245,10 @@
     "wcr:218584",
     "wcr:218606",
     "wcr:218582",
-    "wcr:218357"
+    "wcr:218357",
+    "wcr:218612",
+    "wcr:218485",
+    "wcr:218585"
   ],
   "health": {}
 }
