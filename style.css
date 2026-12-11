@@ -382,7 +382,7 @@ main {
 
 /* Team by team: each team's last result and next game, one table per school */
 .glance {
-  padding: 1.5rem 0 1.75rem;
+  padding: 1.75rem 0;
   border-bottom: 1px solid var(--rule);
 }
 

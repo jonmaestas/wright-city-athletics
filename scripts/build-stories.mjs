@@ -595,12 +595,12 @@ function renderContent({ stories, scoreboard, updated }) {
     <span>Wright City R-II Athletics</span>
     <span>Updated <time datetime="${updated}">${fmtDate(updated, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}</time></span>
   </div>
-  ${renderGlance(scoreboard)}
   <section class="front" aria-label="Top stories">
     ${leadHtml}
     ${side.length ? `<aside class="side" aria-label="More top stories">${sideHtml}</aside>` : ""}
   </section>
   ${grid.length ? `<section class="grid" aria-label="Latest stories">${gridHtml}</section>` : ""}
+  ${renderGlance(scoreboard)}
   ${more.length ? `<section class="more" aria-labelledby="more-title"><h2 id="more-title" class="section-title">More Headlines</h2><ul>${moreHtml}</ul></section>` : ""}
   ${renderFollow()}
   ${renderLinks("links-title", "Schedules & Info", INFO_LINKS)}

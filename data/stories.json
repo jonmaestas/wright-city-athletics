@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T05:59:36.191Z",
+  "updated": "2026-12-11T18:58:06.010Z",
   "stories": [
     {
       "id": "wcr:218699",
@@ -2342,7 +2342,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
           "tournament": false,
           "end": null,
-          "time": "7:15 PM"
+          "time": null
         },
         {
           "team": "8th Grade Boys Basketball",
@@ -2383,6 +2383,17 @@
       "first": "2026-11-05",
       "last": "2026-12-15",
       "results": [
+        {
+          "team": "8th Grade Girls Basketball",
+          "school": "MS",
+          "date": "2026-12-10",
+          "opponent": "Elsberry",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
+          "wc": 13,
+          "opp": 41,
+          "result": "L"
+        },
         {
           "team": "8th Grade Girls Basketball",
           "school": "MS",
@@ -2647,18 +2658,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
-        },
-        {
-          "team": "8th Grade Girls Basketball",
-          "school": "MS",
-          "date": "2026-12-10",
-          "opponent": "Elsberry",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
-          "tournament": false,
-          "end": null,
-          "time": "6:00 PM"
+          "time": null
         },
         {
           "team": "8th Grade Girls Basketball",
@@ -6308,7 +6308,11 @@
     "wcr:218585",
     "wcr:218489",
     "wcr:218715",
-    "wcr:218613"
+    "wcr:218613",
+    "wcr:218488",
+    "wcr:218490",
+    "wcr:218609",
+    "wcr:218608"
   ],
   "health": {}
 }

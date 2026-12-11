@@ -2,7 +2,7 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 10, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 11, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Upcoming games (next 7 days)
 
@@ -20,12 +20,13 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 - Dec 17, 2026 4:00 PM, Freshman Boys Basketball: Wright City vs North Point. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 17, 2026 5:00 PM, JV Boys Basketball: Wright City vs North Point. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 17, 2026 6:30 PM, Boys Basketball: Wright City vs North Point. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 18, 2026 4:00 PM, Freshman Girls Basketball: Wright City vs Warrenton. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
+- Dec 18, 2026 5:00 PM, JV Boys Basketball: Wright City vs Warrenton. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 18, 2026 6:30 PM, Boys Basketball: Wright City vs Warrenton. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 18, 2026, Girls Wrestling: FZE Tournament (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79
 
 ### Middle School
 
-- Dec 10, 2026 5:00 PM, 7th Grade Girls Basketball: Wright City vs Elsberry. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
-- Dec 10, 2026 6:00 PM, 8th Grade Girls Basketball: Wright City vs Elsberry. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
-- Dec 10, 2026 7:15 PM, 8th Grade Boys Basketball: Wright City @ Elsberry. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 11, 2026 5:00 PM, 8th Grade Girls Basketball: Wright City vs Holt. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 11, 2026 6:15 PM, 8th Grade Boys Basketball: Wright City vs Holt. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 14, 2026 to Dec 17, 2026, 8th Grade Boys Basketball: Troy Middle 8th Grade Boys Tourney (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
@@ -56,6 +57,7 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 ### Middle School
 
 - Dec 10, 2026, 7th Grade Boys Basketball: Wright City 47, Elsberry 14 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
+- Dec 10, 2026, 8th Grade Girls Basketball: Wright City 13, Elsberry 41 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 8, 2026, 7th Grade Boys Basketball: Wright City 55, Louisiana 19 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 8, 2026, 8th Grade Boys Basketball: Wright City 39, Louisiana 32 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 8, 2026, 8th Grade Girls Basketball: Wright City 23, Louisiana 25 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
@@ -78,7 +80,6 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 - Nov 23, 2026, 8th Grade Girls Basketball: Wright City 24, Silex 44 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Nov 19, 2026, 8th Grade Boys Basketball: Wright City 10, North Point 44 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Nov 19, 2026, 8th Grade Girls Basketball: Wright City 14, North Point 48 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
-- Nov 18, 2026, 7th Grade Boys Basketball: Wright City 31, Troy Middle 30 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 
 
 ## Stories (31, newest first)
