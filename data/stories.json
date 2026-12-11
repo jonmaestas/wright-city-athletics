@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T02:18:04.037Z",
+  "updated": "2026-12-11T05:59:36.191Z",
   "stories": [
     {
       "id": "wcr:218699",
@@ -2068,6 +2068,17 @@
       "last": "2026-12-17",
       "results": [
         {
+          "team": "7th Grade Boys Basketball",
+          "school": "MS",
+          "date": "2026-12-10",
+          "opponent": "Elsberry",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 47,
+          "opp": 14,
+          "result": "W"
+        },
+        {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
           "date": "2026-12-08",
@@ -2332,17 +2343,6 @@
           "tournament": false,
           "end": null,
           "time": "7:15 PM"
-        },
-        {
-          "team": "7th Grade Boys Basketball",
-          "school": "MS",
-          "date": "2026-12-10",
-          "opponent": "Elsberry",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": "6:00 PM"
         },
         {
           "team": "8th Grade Boys Basketball",
@@ -6310,9 +6310,5 @@
     "wcr:218715",
     "wcr:218613"
   ],
-  "health": {
-    "wcr": {
-      "failingSince": "2026-12-11T02:22:15.287Z"
-    }
-  }
+  "health": {}
 }
