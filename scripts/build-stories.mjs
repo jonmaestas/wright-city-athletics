@@ -45,7 +45,7 @@ const TZ = "America/Chicago";
 const MAX_STORIES = 60;
 const MAX_STORY_AGE_DAYS = 365;
 // Scoreboard: one ticker per school. Each shows games in the next week, then the newest results from the
-// last 30 days; a ticker with fewer than TICKER_MIN cards sits still.
+// last 30 days; a ticker with fewer than TICKER_MIN games sits still.
 const SCHOOLS = [
   { id: "HS", name: "High School" },
   { id: "MS", name: "Middle School" },
@@ -55,6 +55,11 @@ const UPCOMING_DAYS = 7;
 const MAX_SCORES = 24;
 const MAX_SCORE_AGE_DAYS = 30;
 const TICKER_MIN = 6;
+// Team by team: every team with a result in the last MAX_SCORE_AGE_DAYS days or a game in the next
+// GLANCE_NEXT_DAYS, with its latest result and next game. A few next games ride along so the page can
+// skip the ones that pass before the following run.
+const GLANCE_NEXT_DAYS = 14;
+const GLANCE_NEXT_GAMES = 3;
 const MAX_SKIPPED_IDS = 400;
 // The Record answers 429 to bursts; stay slow and stop for the run on the first refusal.
 const WCR_CONCURRENCY = 2;
@@ -103,6 +108,8 @@ const MSHSAA_ACTIVITIES = [
 // Level names as MSHSAA shows them; any other level (Freshman, 8th Grade, ...) is used as is. "Junior High"
 // is a combined 7th/8th grade team, which the Middle School ticker already names.
 const LEVEL_PREFIX = { Varsity: "", "Junior Varsity": "JV", "Junior High": "" };
+// Team order within a sport: varsity (or the combined junior high team) first, then down the levels.
+const LEVEL_ORDER = ["", "JV", "Freshman", "8th Grade", "7th Grade"];
 
 const WRIGHT_CITY = /wright city/i;
 // Wright City, Oklahoma and Liberty Christian Academy (a private school in Wright City) share the name;
@@ -457,31 +464,56 @@ const clockMinutes = (time) => {
   return m ? ((Number(m[1]) % 12) + (m[3] === "P" ? 12 : 0)) * 60 + Number(m[2]) : 24 * 60;
 };
 
-// Games and tournaments starting today through the next week, soonest first. A tournament already under
-// way is left out: postseason brackets run for weeks and stay listed after Wright City is eliminated.
-// Today's game also goes once a result for it exists, even if the score went in under a tournament row.
-function upcomingGames(mshsaa, school) {
+// Unplayed games from today on, soonest first. A tournament already under way is left out: postseason
+// brackets run for weeks and stay listed after Wright City is eliminated. Today's game also goes once a
+// result for it exists, even if the score went in under a tournament row.
+function futureGames(mshsaa) {
   const today = isoDate(new Date());
-  const until = addDays(today, UPCOMING_DAYS);
   const seasons = Object.values(mshsaa);
   const played = new Set(
     seasons.flatMap((s) => s.results).flatMap((g) => [`${g.school}|${g.team}|${g.date}`, `${g.school}|${g.team}|${g.date}|${g.opponent}`]),
   );
   return seasons
     .flatMap((season) => season.unplayed)
-    .filter(
-      (g) =>
-        g.school === school &&
-        g.date >= today &&
-        g.date <= until &&
-        !played.has(`${g.school}|${g.team}|${g.date}${g.tournament ? "" : `|${g.opponent}`}`),
-    )
-    .sort((a, b) => a.date.localeCompare(b.date) || clockMinutes(a.time) - clockMinutes(b.time) || a.team.localeCompare(b.team))
-    .slice(0, MAX_UPCOMING);
+    .filter((g) => g.date >= today && !played.has(`${g.school}|${g.team}|${g.date}${g.tournament ? "" : `|${g.opponent}`}`))
+    .sort((a, b) => a.date.localeCompare(b.date) || clockMinutes(a.time) - clockMinutes(b.time) || a.team.localeCompare(b.team));
 }
 
-const scoreboardFor = (mshsaa) =>
-  SCHOOLS.map(({ id, name }) => ({ name, upcoming: upcomingGames(mshsaa, id), scores: recentScores(mshsaa, id) }));
+// Each team's latest result and next games, in MSHSAA_ACTIVITIES order, varsity first within a sport.
+function teamGlance(mshsaa, future, school) {
+  const today = isoDate(new Date());
+  const since = addDays(today, -MAX_SCORE_AGE_DAYS);
+  const soon = addDays(today, GLANCE_NEXT_DAYS);
+  const rank = (team, sport) => {
+    const i = LEVEL_ORDER.indexOf(team.slice(0, -sport.length).trim());
+    return i < 0 ? LEVEL_ORDER.length : i;
+  };
+  return MSHSAA_ACTIVITIES.filter((a) => a.school === school && mshsaa[a.alg]).flatMap(({ alg, team: sport }) => {
+    const url = mshsaaUrl(alg);
+    const { results } = mshsaa[alg];
+    const next = future.filter((g) => g.url === url);
+    return [...new Set([...results, ...next].map((g) => g.team))]
+      .map((team) => ({
+        team,
+        url,
+        last: results.find((g) => g.team === team) ?? null,
+        next: next.filter((g) => g.team === team).slice(0, GLANCE_NEXT_GAMES),
+      }))
+      .filter((t) => (t.last && t.last.date >= since) || (t.next.length && t.next[0].date <= soon))
+      .sort((a, b) => rank(a.team, sport) - rank(b.team, sport));
+  });
+}
+
+function scoreboardFor(mshsaa) {
+  const future = futureGames(mshsaa);
+  const until = addDays(isoDate(new Date()), UPCOMING_DAYS);
+  return SCHOOLS.map(({ id, name }) => ({
+    name,
+    upcoming: future.filter((g) => g.school === id && g.date <= until).slice(0, MAX_UPCOMING),
+    scores: recentScores(mshsaa, id),
+    teams: teamGlance(mshsaa, future, id),
+  }));
+}
 
 // ---------- render ----------
 
@@ -513,7 +545,7 @@ function img(s, cls) {
 const headline = (s, tag) =>
   `<${tag} class="headline"><a href="${escapeHtml(s.url)}" rel="noopener">${escapeHtml(s.title)}</a></${tag}>`;
 
-function renderContent({ stories, updated }) {
+function renderContent({ stories, scoreboard, updated }) {
   // Lead: newest story with a photo; sidebar: next three of any kind; photo grid: next six with photos;
   // everything else, newest first, as a text headline list.
   const lead = stories.find((s) => s.image) ?? stories[0];
@@ -563,6 +595,7 @@ function renderContent({ stories, updated }) {
     <span>Wright City R-II Athletics</span>
     <span>Updated <time datetime="${updated}">${fmtDate(updated, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}</time></span>
   </div>
+  ${renderGlance(scoreboard)}
   <section class="front" aria-label="Top stories">
     ${leadHtml}
     ${side.length ? `<aside class="side" aria-label="More top stories">${sideHtml}</aside>` : ""}
@@ -575,56 +608,47 @@ function renderContent({ stories, updated }) {
   <!-- content:end -->`;
 }
 
-const SITE_PREFIX = { home: "vs ", away: "@ ", neutral: "" };
+// "@ Hermann" away, "vs Hermann" at home or on a neutral floor; a tournament row names the event.
+const versus = (g) => `${g.tournament ? "" : g.site === "away" ? "@ " : "vs "}${g.opponent}`;
+const resultBadge = (g) =>
+  `<span class="result result-${g.result.toLowerCase()}">${g.result}</span><span class="score">${g.wc}–${g.opp}</span>`;
 const cardLink = (g, duplicate) => `<a href="${escapeHtml(g.url)}" rel="noopener"${duplicate ? ' tabindex="-1"' : ""}>`;
 
-function scoreCard(g, duplicate) {
-  return `<li class="score-card">${cardLink(g, duplicate)}
-        <span class="score-team">${escapeHtml(g.team)}</span>
-        <span class="score-line${g.result === "W" ? " winner" : ""}"><span class="score-name">Wright City</span><span class="score-num">${g.wc}</span></span>
-        <span class="score-line${g.result === "L" ? " winner" : ""}"><span class="score-name">${SITE_PREFIX[g.site]}${escapeHtml(g.opponent)}</span><span class="score-num">${g.opp}</span></span>
-        <span class="score-meta"><span class="score-result result-${g.result.toLowerCase()}">${g.result}</span> Final &middot; <time datetime="${g.date}">${shortDay(g.date)}</time></span>
-      </a></li>`;
-}
-
-function dayLabel(day, today) {
-  if (day === today) return "Today";
-  if (day === addDays(today, 1)) return "Tomorrow";
-  return fmtDate(`${day}T12:00:00Z`, { weekday: "short", month: "short", day: "numeric" });
-}
-
-function upcomingCard(g, today, duplicate) {
-  // A game: "Today · 7:00 PM". A tournament: "Dec 14–17" or "Dec 30–Jan 2".
-  const when = g.end
+// A game: "Fri, Dec 11 · 7:00 PM". A tournament: "Dec 14–17" or "Dec 30–Jan 2". Builds can be hours apart,
+// so the page script renames today's and tomorrow's `.day` and drops past games (their `data-day` wrapper).
+function gameTime(g, cls) {
+  const label = g.end
     ? `${shortDay(g.date)}–${g.end.slice(0, 7) === g.date.slice(0, 7) ? Number(g.end.slice(8)) : shortDay(g.end)}`
-    : [dayLabel(g.date, today), g.time].filter(Boolean).join(" · ");
-  return `<li class="score-card upcoming${g.date === today ? " is-today" : ""}">${cardLink(g, duplicate)}
-        <span class="score-team">${escapeHtml(g.team)}</span>
-        <span class="score-line"><span class="score-name">Wright City</span></span>
-        <span class="score-line"><span class="score-name">${g.tournament ? "" : SITE_PREFIX[g.site]}${escapeHtml(g.opponent)}</span></span>
-        <span class="score-meta"><time datetime="${g.date}">${escapeHtml(when)}</time></span>
-      </a></li>`;
+    : `<span class="day">${fmtDate(`${g.date}T12:00:00Z`, { weekday: "short", month: "short", day: "numeric" })}</span>${g.time ? ` &middot; ${g.time}` : ""}`;
+  return `<time class="${cls}" datetime="${g.date}">${label}</time>`;
 }
 
-// A ticker: the cards run twice in a row and the rail slides by one copy per loop. Few cards sit still.
-function tickerRow({ name, upcoming, scores }, today) {
+const finalTick = (g, duplicate) =>
+  `<li class="tick">${cardLink(g, duplicate)}<span class="tick-team">${escapeHtml(g.team)}</span>${resultBadge(g)}<span class="tick-opp">${escapeHtml(versus(g))}</span><time class="tick-when" datetime="${g.date}">${shortDay(g.date)}</time></a></li>`;
+
+const upcomingTick = (g, duplicate) =>
+  `<li class="tick upcoming" data-day="${g.date}">${cardLink(g, duplicate)}<span class="tick-team">${escapeHtml(g.team)}</span><span class="tick-opp">${escapeHtml(versus(g))}</span>${gameTime(g, "tick-when")}</a></li>`;
+
+// A ticker: the games run twice in a row and the rail slides by one copy per loop. Few games sit still.
+function tickerRow({ name, upcoming, scores }) {
   const count = upcoming.length + scores.length;
   const label = `<h3 class="ticker-school">${name}</h3>`;
   if (!count)
     return `<div class="ticker-row is-static">${label}<p class="ticker-empty">No games in the last ${MAX_SCORE_AGE_DAYS} days or the next ${UPCOMING_DAYS}.</p></div>`;
   const moving = count >= TICKER_MIN;
-  const cards = (duplicate) =>
+  const ticks = (duplicate) =>
     [
-      upcoming.length && `<li class="ticker-label">Upcoming</li>${upcoming.map((g) => upcomingCard(g, today, duplicate)).join("")}`,
-      scores.length && `<li class="ticker-label">Finals</li>${scores.map((g) => scoreCard(g, duplicate)).join("")}`,
-    ]
-      .filter(Boolean)
-      .join("");
+      ...(upcoming.length ? ['<li class="ticker-label is-upcoming">Upcoming</li>', ...upcoming.map((g) => upcomingTick(g, duplicate))] : []),
+      ...(scores.length ? ['<li class="ticker-label">Finals</li>', ...scores.map((g) => finalTick(g, duplicate))] : []),
+    ].join("\n              ");
+  // The page script gives every ticker the same pace from its width; this duration is the no-script fallback.
   return `<div class="ticker-row${moving ? "" : " is-static"}">
         ${label}
         <div class="ticker">
-          <div class="ticker-rail" style="--ticker-duration: ${count * 5}s">
-            <ul class="ticker-track">${cards(false)}</ul>${moving ? `\n            <ul class="ticker-track" aria-hidden="true">${cards(true)}</ul>` : ""}
+          <div class="ticker-rail" style="--ticker-duration: ${count * 7}s">
+            <ul class="ticker-track">
+              ${ticks(false)}
+            </ul>${moving ? `\n            <ul class="ticker-track" aria-hidden="true">\n              ${ticks(true)}\n            </ul>` : ""}
           </div>
         </div>
       </div>`;
@@ -635,16 +659,50 @@ function renderScoreboard({ scoreboard }) {
   const close = "<!-- scoreboard:end -->";
   const counts = scoreboard.map((s) => s.upcoming.length + s.scores.length);
   if (counts.every((n) => !n)) return `${open}\n  ${close}`;
-  const today = isoDate(new Date());
   const moving = counts.some((n) => n >= TICKER_MIN);
   return `${open}
   <section class="scoreboard" aria-labelledby="scoreboard-title">
     <h2 id="scoreboard-title" class="scoreboard-title">Scoreboard <a href="${MSHSAA}/MySchool/?s=${MSHSAA_SCHOOL}" rel="noopener">via MSHSAA</a></h2>
     <div class="ticker-rows">
-      ${scoreboard.map((s) => tickerRow(s, today)).join("\n      ")}
+      ${scoreboard.map((s) => tickerRow(s)).join("\n      ")}
     </div>${moving ? `\n    <button class="ticker-toggle" type="button">Pause</button>` : ""}
   </section>
   ${close}`;
+}
+
+// Team by team: a table per school, a row per team with its last result and next game. Each row carries up
+// to GLANCE_NEXT_GAMES next games; CSS shows the first one the page script kept.
+function glanceTable({ name, teams }) {
+  const rows = teams.map((t) => {
+    const last = t.last
+      ? `<span class="glance-line">${resultBadge(t.last)} <time datetime="${t.last.date}">${shortDay(t.last.date)}</time></span><span class="glance-opp">${escapeHtml(versus(t.last))}</span>`
+      : `<span class="glance-none">No results yet</span>`;
+    const next = [
+      ...t.next.map(
+        (g) => `<span class="glance-game" data-day="${g.date}">${gameTime(g, "glance-line")}<span class="glance-opp">${escapeHtml(versus(g))}</span></span>`,
+      ),
+      `<span class="glance-none">None scheduled</span>`,
+    ].join("");
+    return `<tr><th scope="row"><a href="${escapeHtml(t.url)}" rel="noopener">${escapeHtml(t.team)}</a></th><td>${last}</td><td class="glance-next">${next}</td></tr>`;
+  });
+  return `<table class="glance-table">
+        <caption>${name}</caption>
+        <thead><tr><th scope="col">Team</th><th scope="col">Last game</th><th scope="col">Next game</th></tr></thead>
+        <tbody>
+          ${rows.join("\n          ")}
+        </tbody>
+      </table>`;
+}
+
+function renderGlance(scoreboard) {
+  const schools = scoreboard.filter((s) => s.teams.length);
+  if (!schools.length) return "";
+  return `<section class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title" class="section-title">Team by Team</h2>
+    <div class="glance-schools">
+      ${schools.map(glanceTable).join("\n      ")}
+    </div>
+  </section>`;
 }
 
 const ICONS = { x: ["icon-x", "X"], facebook: ["icon-fb", "Facebook"] };
@@ -719,7 +777,7 @@ function renderLlmsFull({ stories, scoreboard, updated }) {
   const day = (d) => fullDate(`${d}T12:00:00Z`);
   const upcomingLine = (g) => {
     const when = g.end ? `${day(g.date)} to ${day(g.end)}` : [day(g.date), g.time].filter(Boolean).join(" ");
-    const what = g.tournament ? `${g.opponent} (tournament)` : `Wright City ${SITE_PREFIX[g.site] || "vs "}${g.opponent}`;
+    const what = g.tournament ? `${g.opponent} (tournament)` : `Wright City ${versus(g)}`;
     return `- ${when}, ${g.team}: ${what}. ${g.url}`;
   };
   const scoreLine = (g) =>

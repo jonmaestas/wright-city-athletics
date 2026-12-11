@@ -12,9 +12,9 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 - Dec 11, 2026 7:00 PM, Boys Basketball: Wright City @ New Haven. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 11, 2026, Girls Wrestling: Orchard Farm Varsity Girls Tournament (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79
 - Dec 12, 2026, Boys Wrestling: Orchard Farm Varsity Boys Tournament (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
-- Dec 14, 2026 6:00 PM, JV Girls Basketball: Wright City @ Liberty (Wentzville). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 14, 2026 to Dec 18, 2026, Girls Basketball: Orchard Farm Varsity Tournament (3 Games) (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
-- Dec 15, 2026 6:00 PM, Freshman Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 14, 2026, Girls Basketball: Wright City vs Orchard Farm. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
+- Dec 15, 2026 5:00 PM, Freshman Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 15, 2026 6:00 PM, JV Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 15, 2026 7:30 PM, Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 17, 2026 4:00 PM, Freshman Boys Basketball: Wright City vs North Point. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
@@ -38,6 +38,7 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 ### High School
 
 - Dec 9, 2026, Freshman Girls Basketball: Wright City 24, Troy Buchanan 40 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
+- Dec 9, 2026, Girls Basketball: Wright City 63, Valley Park 29 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 8, 2026, Girls Basketball: Wright City 26, Bowling Green 34 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 8, 2026, JV Boys Basketball: Wright City 26, Bowling Green 49 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 7, 2026, Girls Basketball: Wright City 18, Liberty (Wentzville) 58 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
@@ -49,6 +50,7 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 - Dec 2, 2026, Boys Basketball: Wright City 47, Missouri Military Academy 22 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 2, 2026, JV Boys Basketball: Wright City 43, Missouri Military Academy 35 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 1, 2026, Girls Basketball: Wright City 20, St. Charles West 50 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
+- Dec 1, 2026, JV Girls Basketball: Wright City 19, St. Charles West 39 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Nov 24, 2026, Boys Basketball: Wright City 29, Hermann 56 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Nov 24, 2026, JV Boys Basketball: Wright City 41, Hermann 40 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 
@@ -80,7 +82,22 @@ A community-run news page, not the official district site. Updated Dec 10, 2026.
 - Nov 18, 2026, 7th Grade Girls Basketball: Wright City 15, Troy Middle 37 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 
 
-## Stories (29, newest first)
+## Stories (31, newest first)
+
+### Olivia Wilson’s offensive explosion leads Wright City to first win
+
+- Published: Dec 10, 2026 by Warren County Record
+- Link: https://www.warrencountyrecord.com/stories/olivia-wilsons-offensive-explosion-leads-wright-city-to-first-win,218699
+
+The Wright City senior forward was a one-woman wrecking crew in leading the Wildcats to the team’s first win of the season – a 63-29 win over visiting Valley Park.
+
+### Wright City girls struggle to find scoring touch
+
+- Sport: Girls Basketball
+- Published: Dec 10, 2026 by Warren County Record
+- Link: https://www.warrencountyrecord.com/stories/wright-city-girls-struggle-to-find-scoring-touch,218487
+
+Through two games this season, the Wright City girls’ basketball team has faced two truths.
 
 ### Wright City's Benji Rodriguez earns all-EMO spots on offense, defense
 

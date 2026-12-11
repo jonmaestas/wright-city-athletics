@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-10T10:32:40.616Z",
+  "updated": "2026-12-11T02:18:04.037Z",
   "stories": [
+    {
+      "id": "wcr:218699",
+      "title": "Olivia Wilson’s offensive explosion leads Wright City to first win",
+      "dek": "The Wright City senior forward was a one-woman wrecking crew in leading the Wildcats to the team’s first win of the season – a 63-29 win over visiting Valley Park.",
+      "url": "https://www.warrencountyrecord.com/stories/olivia-wilsons-offensive-explosion-leads-wright-city-to-first-win,218699",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261210-115705-024-WC11.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-10T17:57:59.000Z",
+      "sport": null,
+      "imageWidth": 854,
+      "imageHeight": 1500
+    },
+    {
+      "id": "wcr:218487",
+      "title": "Wright City girls struggle to find scoring touch",
+      "dek": "Through two games this season, the Wright City girls’ basketball team has faced two truths.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-girls-struggle-to-find-scoring-touch,218487",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261208-140337-314-WCvLibGBB1%20%282%29.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-10T10:45:00.000Z",
+      "sport": "Girls Basketball",
+      "imageWidth": 873,
+      "imageHeight": 1500
+    },
     {
       "id": "wcr:217820",
       "title": "Wright City's Benji Rodriguez earns all-EMO spots on offense, defense",
@@ -980,7 +1004,7 @@
     },
     "5": {
       "first": "2026-11-16",
-      "last": "2027-02-24",
+      "last": "2027-03-18",
       "results": [
         {
           "team": "JV Boys Basketball",
@@ -1114,7 +1138,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "6:00 PM"
+          "time": "5:00 PM"
         },
         {
           "team": "Boys Basketball",
@@ -1500,13 +1524,35 @@
           "tournament": false,
           "end": null,
           "time": "5:00 PM"
+        },
+        {
+          "team": "Boys Basketball",
+          "school": "HS",
+          "date": "2027-03-08",
+          "opponent": "Class 4 State Tournament",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "tournament": true,
+          "end": "2027-03-18",
+          "time": null
         }
       ]
     },
     "6": {
       "first": "2026-11-18",
-      "last": "2027-02-23",
+      "last": "2027-03-20",
       "results": [
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-09",
+          "opponent": "Valley Park",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 63,
+          "opp": 29,
+          "result": "W"
+        },
         {
           "team": "Freshman Girls Basketball",
           "school": "HS",
@@ -1550,6 +1596,17 @@
           "wc": 20,
           "opp": 50,
           "result": "L"
+        },
+        {
+          "team": "JV Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-01",
+          "opponent": "St. Charles West",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 19,
+          "opp": 39,
+          "result": "L"
         }
       ],
       "unplayed": [
@@ -1565,39 +1622,6 @@
           "time": null
         },
         {
-          "team": "JV Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-01",
-          "opponent": "St. Charles West",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-09",
-          "opponent": "Valley Park",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "JV Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-14",
-          "opponent": "Liberty (Wentzville)",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
-          "time": "6:00 PM"
-        },
-        {
           "team": "Girls Basketball",
           "school": "HS",
           "date": "2026-12-14",
@@ -1606,6 +1630,17 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": true,
           "end": "2026-12-18",
+          "time": null
+        },
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-14",
+          "opponent": "Orchard Farm",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "tournament": false,
+          "end": null,
           "time": null
         },
         {
@@ -1928,6 +1963,17 @@
           "time": "4:00 PM"
         },
         {
+          "team": "JV Girls Basketball",
+          "school": "HS",
+          "date": "2027-02-15",
+          "opponent": "Liberty (Wentzville)",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "tournament": false,
+          "end": null,
+          "time": "5:00 PM"
+        },
+        {
           "team": "Girls Basketball",
           "school": "HS",
           "date": "2027-02-16",
@@ -2003,6 +2049,17 @@
           "tournament": false,
           "end": null,
           "time": "5:00 PM"
+        },
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
+          "date": "2027-03-09",
+          "opponent": "Class 4 State Tournament",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "tournament": true,
+          "end": "2027-03-20",
+          "time": null
         }
       ]
     },
@@ -6248,7 +6305,10 @@
     "wcr:218357",
     "wcr:218612",
     "wcr:218485",
-    "wcr:218585"
+    "wcr:218585",
+    "wcr:218489",
+    "wcr:218715",
+    "wcr:218613"
   ],
   "health": {}
 }

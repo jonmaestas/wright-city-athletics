@@ -114,13 +114,38 @@ img {
   opacity: 0.92;
 }
 
-/* Scoreboard: MSHSAA results as one ticker per school under the masthead */
+/* Scoreboard: MSHSAA games as one slim ticker per school under the masthead */
 .scoreboard {
   display: flex;
   align-items: stretch;
   background: var(--royal-deep);
   color: #fff;
   border-bottom: 3px solid var(--gold);
+}
+
+.scoreboard-title {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.4rem 0.9rem;
+  background: var(--gold);
+  color: var(--royal-deep);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.scoreboard-title a {
+  margin-top: 0.25rem;
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--royal-deep);
 }
 
 .ticker-rows {
@@ -133,64 +158,38 @@ img {
 .ticker-row {
   display: flex;
   align-items: stretch;
+  min-height: 2.5rem;
 }
 
 .ticker-row + .ticker-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .ticker-school {
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 5rem;
-  padding: 0 0.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  width: 8.25rem;
+  padding: 0 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
   font-family: var(--display);
   font-weight: 400;
   font-size: 1.05rem;
   letter-spacing: 0.05em;
   line-height: 1.05;
-  text-align: center;
 }
 
 .ticker-empty {
   align-self: center;
-  padding: 0.75rem 1rem;
+  padding: 0 1rem;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.7);
-}
-
-.scoreboard-title {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0.5rem 1rem;
-  background: var(--gold);
-  color: var(--royal-deep);
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.6rem;
-  letter-spacing: 0.05em;
-  line-height: 1;
-}
-
-.scoreboard-title a {
-  margin-top: 0.3rem;
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--royal-deep);
 }
 
 .ticker {
   flex: 1;
   min-width: 0;
+  display: flex;
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
 }
@@ -216,77 +215,68 @@ img {
   list-style: none;
 }
 
-.score-card a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.2rem;
-  width: 14rem;
+/* One game per line: team, result and score (or nothing yet), opponent, date */
+.tick a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   height: 100%;
-  padding: 0.6rem 1rem 0.55rem;
+  padding: 0 1.1rem;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+  font-size: 0.9rem;
+  white-space: nowrap;
   text-decoration: none;
 }
 
-.score-card a:hover {
+.tick a:hover {
   background: rgba(255, 255, 255, 0.07);
 }
 
-.score-team {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 0.68rem;
+.tick-team {
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
-.score-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-
-.score-line.winner {
-  color: #fff;
-  font-weight: 700;
-}
-
-.score-name {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.score-num {
-  flex: none;
+.tick .score {
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   line-height: 1;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
 }
 
-.score-meta {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+.tick-opp {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
 }
 
-.score-result {
+.tick-when {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.tick.is-today .tick-when {
+  color: var(--gold);
+}
+
+/* W/L/T badge, in the ticker and the team table */
+.result {
   display: inline-block;
-  min-width: 1.15rem;
-  margin-right: 0.25rem;
+  min-width: 1.35em;
   border-radius: 3px;
-  text-align: center;
+  font-size: 0.72rem;
   font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .result-w {
@@ -300,29 +290,16 @@ img {
   color: #fff;
 }
 
-/* Upcoming games: no score yet, so both names read in white; today's games get a gold time. */
-.score-card.upcoming .score-line {
-  color: #fff;
-}
-
-.score-card.upcoming .score-meta {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.score-card.is-today .score-meta {
-  color: var(--gold);
-}
-
 /* "Upcoming" and "Finals" dividers inside the ticker */
 .ticker-label {
   display: flex;
   align-items: center;
-  padding: 0 0.9rem;
+  padding: 0 0.8rem;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
   color: var(--gold);
   font-family: var(--display);
-  font-size: 1.15rem;
+  font-size: 1rem;
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -401,6 +378,107 @@ main {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* Team by team: each team's last result and next game, one table per school */
+.glance {
+  padding: 1.5rem 0 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.glance-schools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.glance-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.glance-table caption {
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+.glance-table thead th {
+  padding: 0.45rem 0.75rem 0.3rem 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+
+.glance-table thead th:first-child {
+  width: 32%;
+}
+
+.glance-table tbody th,
+.glance-table td {
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.glance-table tbody th a {
+  color: var(--royal);
+  text-decoration: none;
+}
+
+.glance-table tbody th a:hover {
+  text-decoration: underline;
+}
+
+.glance-line,
+.glance-opp,
+.glance-game {
+  display: block;
+}
+
+.glance-line {
+  font-weight: 700;
+}
+
+.glance-line .score {
+  margin-left: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.glance-line time {
+  margin-left: 0.3rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.glance-none {
+  color: var(--muted);
+}
+
+/* A row carries its next few games; show the first one still ahead. */
+.glance-next > :not(:first-child) {
+  display: none;
+}
+
+.glance-game.is-today .glance-line {
+  color: var(--gold-ink);
+}
+
+.glance .result-l,
+.glance .result-t {
+  background: #e8e5de;
+  color: var(--ink);
 }
 
 /* Story typography */
@@ -734,9 +812,9 @@ a:focus-visible {
   }
 
   .ticker-school {
-    width: 3.6rem;
-    padding: 0 0.35rem;
-    font-size: 0.9rem;
+    width: 3.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.85rem;
   }
 
   .ticker-toggle {
@@ -751,8 +829,16 @@ a:focus-visible {
     color: var(--royal-deep);
   }
 
-  .score-card a {
-    width: 12.5rem;
-    padding: 0.55rem 0.8rem 0.5rem;
+  .tick a {
+    padding: 0 0.85rem;
+  }
+
+  .glance-table {
+    font-size: 0.82rem;
+  }
+
+  .glance-table tbody th,
+  .glance-table td {
+    padding-right: 0.5rem;
   }
 }
