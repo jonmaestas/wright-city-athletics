@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T18:58:06.010Z",
+  "updated": "2026-12-12T14:56:21.096Z",
   "stories": [
     {
       "id": "wcr:218699",
@@ -1094,7 +1094,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "7:00 PM"
+          "time": null
         },
         {
           "team": "JV Boys Basketball",
@@ -1105,7 +1105,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "5:30 PM"
+          "time": null
         },
         {
           "team": "Boys Basketball",
@@ -2353,7 +2353,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
           "tournament": false,
           "end": null,
-          "time": "6:15 PM"
+          "time": null
         },
         {
           "team": "8th Grade Boys Basketball",
@@ -2383,6 +2383,17 @@
       "first": "2026-11-05",
       "last": "2026-12-15",
       "results": [
+        {
+          "team": "8th Grade Girls Basketball",
+          "school": "MS",
+          "date": "2026-12-11",
+          "opponent": "Holt",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
+          "wc": 29,
+          "opp": 41,
+          "result": "L"
+        },
         {
           "team": "8th Grade Girls Basketball",
           "school": "MS",
@@ -2659,17 +2670,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "8th Grade Girls Basketball",
-          "school": "MS",
-          "date": "2026-12-11",
-          "opponent": "Holt",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
-          "tournament": false,
-          "end": null,
-          "time": "5:00 PM"
         },
         {
           "team": "7th Grade Girls Basketball",
@@ -6313,7 +6313,9 @@
     "wcr:218490",
     "wcr:218609",
     "wcr:218608",
-    "wcr:218803"
+    "wcr:218803",
+    "wcr:218491",
+    "wcr:218804"
   ],
   "health": {}
 }
