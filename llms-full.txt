@@ -2,13 +2,12 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 12, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 13, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Upcoming games (next 7 days)
 
 ### High School
 
-- Dec 12, 2026, Boys Wrestling: Orchard Farm Varsity Boys Tournament (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Dec 14, 2026 to Dec 18, 2026, Girls Basketball: Orchard Farm Varsity Tournament (3 Games) (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 14, 2026, Girls Basketball: Wright City vs Orchard Farm. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 15, 2026 5:00 PM, Freshman Boys Basketball: Wright City @ Montgomery County. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5

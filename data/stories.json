@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T14:56:21.096Z",
+  "updated": "2026-12-13T06:32:06.895Z",
   "stories": [
     {
       "id": "wcr:218699",
@@ -381,7 +381,7 @@
   "mshsaa": {
     "3": {
       "first": "2027-03-16",
-      "last": "2027-05-10",
+      "last": "2027-05-12",
       "results": [],
       "unplayed": [
         {
@@ -415,7 +415,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "4:15 PM"
+          "time": "4:30 PM"
         },
         {
           "team": "JV Baseball",
@@ -481,29 +481,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "10:00 AM"
-        },
-        {
-          "team": "JV Baseball",
-          "school": "HS",
-          "date": "2027-03-27",
-          "opponent": "Hannibal",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "Baseball",
-          "school": "HS",
-          "date": "2027-03-27",
-          "opponent": "Hannibal",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
-          "tournament": false,
-          "end": null,
-          "time": "3:00 PM"
+          "time": "2:00 PM"
         },
         {
           "team": "Baseball",
@@ -525,7 +503,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "4:15 PM"
+          "time": "4:30 PM"
         },
         {
           "team": "JV Baseball",
@@ -572,39 +550,28 @@
           "time": "4:30 PM"
         },
         {
+          "team": "Baseball",
+          "school": "HS",
+          "date": "2027-03-31",
+          "opponent": "Orchard Farm",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
+          "tournament": false,
+          "end": null,
+          "time": "4:15 PM"
+        },
+        {
           "team": "JV Baseball",
           "school": "HS",
           "date": "2027-03-31",
-          "opponent": "Troy Buchanan",
-          "site": "away",
+          "opponent": "Orchard Farm",
+          "site": "home",
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
           "time": "4:30 PM"
         },
         {
-          "team": "Baseball",
-          "school": "HS",
-          "date": "2027-03-31",
-          "opponent": "Orchard Farm",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
-          "tournament": false,
-          "end": null,
-          "time": "4:15 PM"
-        },
-        {
-          "team": "JV Baseball",
-          "school": "HS",
-          "date": "2027-03-31",
-          "opponent": "Orchard Farm",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
-          "tournament": false,
-          "end": null,
-          "time": "4:15 PM"
-        },
-        {
           "team": "JV Baseball",
           "school": "HS",
           "date": "2027-04-01",
@@ -613,7 +580,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": null
+          "time": "6:00 PM"
         },
         {
           "team": "Baseball",
@@ -624,7 +591,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "4:00 PM"
+          "time": "4:30 PM"
         },
         {
           "team": "Baseball",
@@ -691,17 +658,6 @@
           "tournament": false,
           "end": null,
           "time": "4:30 PM"
-        },
-        {
-          "team": "Baseball",
-          "school": "HS",
-          "date": "2027-04-10",
-          "opponent": "vs Warrenton",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
-          "tournament": false,
-          "end": null,
-          "time": "12:30 PM"
         },
         {
           "team": "Baseball",
@@ -756,7 +712,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": "4:30 PM"
         },
         {
           "team": "JV Baseball",
@@ -767,7 +723,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "7:00 PM"
+          "time": "6:30 PM"
         },
         {
           "team": "Baseball",
@@ -899,7 +855,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "4:30 PM"
+          "time": "5:00 PM"
         },
         {
           "team": "JV Baseball",
@@ -959,17 +915,6 @@
         {
           "team": "Baseball",
           "school": "HS",
-          "date": "2027-05-03",
-          "opponent": "Clopton",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
-          "tournament": false,
-          "end": null,
-          "time": "6:30 PM"
-        },
-        {
-          "team": "Baseball",
-          "school": "HS",
           "date": "2027-05-06",
           "opponent": "Southern Boone Classic",
           "site": "away",
@@ -987,7 +932,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": "4:30 PM"
         },
         {
           "team": "JV Baseball",
@@ -998,7 +943,18 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
           "tournament": false,
           "end": null,
-          "time": "7:00 PM"
+          "time": "6:30 PM"
+        },
+        {
+          "team": "Freshman Baseball",
+          "school": "HS",
+          "date": "2027-05-12",
+          "opponent": "St. Louis Lightning Sports HSA",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=3",
+          "tournament": false,
+          "end": null,
+          "time": "4:30 PM"
         }
       ]
     },
@@ -3614,17 +3570,6 @@
           "tournament": false,
           "end": null,
           "time": "4:30 PM"
-        },
-        {
-          "team": "Girls Soccer",
-          "school": "HS",
-          "date": "2027-04-13",
-          "opponent": "Elsberry",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=34",
-          "tournament": false,
-          "end": null,
-          "time": "5:45 PM"
         },
         {
           "team": "Girls Soccer",
