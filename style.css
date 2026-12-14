@@ -441,6 +441,24 @@ main {
   text-decoration: underline;
 }
 
+.glance-record {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .glance-line,
 .glance-opp,
 .glance-game {

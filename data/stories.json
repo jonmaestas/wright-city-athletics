@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T14:37:11.302Z",
+  "updated": "2026-12-14T21:31:43.058Z",
   "stories": [
     {
       "id": "fb:1661800962652786",
@@ -1559,7 +1559,11 @@
           "end": "2027-03-18",
           "time": null
         }
-      ]
+      ],
+      "records": {
+        "Boys Basketball": "1-1",
+        "JV Boys Basketball": "2-1"
+      }
     },
     "6": {
       "first": "2026-11-18",
@@ -2084,7 +2088,12 @@
           "end": "2027-03-20",
           "time": null
         }
-      ]
+      ],
+      "records": {
+        "Girls Basketball": "1-3",
+        "JV Girls Basketball": "0-1",
+        "Freshman Girls Basketball": "0-1"
+      }
     },
     "7": {
       "first": "2026-11-05",
@@ -2400,7 +2409,11 @@
           "end": null,
           "time": "7:00 PM"
         }
-      ]
+      ],
+      "records": {
+        "8th Grade Boys Basketball": "4-9",
+        "7th Grade Boys Basketball": "11-0"
+      }
     },
     "8": {
       "first": "2026-11-05",
@@ -2525,6 +2538,17 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
           "wc": 24,
           "opp": 44,
+          "result": "L"
+        },
+        {
+          "team": "7th Grade Girls Basketball",
+          "school": "MS",
+          "date": "2026-11-23",
+          "opponent": "Silex",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
+          "wc": 18,
+          "opp": 19,
           "result": "L"
         },
         {
@@ -2664,17 +2688,6 @@
         {
           "team": "7th Grade Girls Basketball",
           "school": "MS",
-          "date": "2026-11-23",
-          "opponent": "Silex",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "7th Grade Girls Basketball",
-          "school": "MS",
           "date": "2026-12-08",
           "opponent": "Louisiana",
           "site": "home",
@@ -2705,7 +2718,11 @@
           "end": null,
           "time": "6:00 PM"
         }
-      ]
+      ],
+      "records": {
+        "8th Grade Girls Basketball": "4-11",
+        "7th Grade Girls Basketball": "2-6"
+      }
     },
     "19": {
       "first": "2026-08-21",
@@ -2911,7 +2928,11 @@
           "end": "2026-12-05",
           "time": null
         }
-      ]
+      ],
+      "records": {
+        "Football": "3-7",
+        "JV Football": "2-1"
+      }
     },
     "20": {
       "first": "2026-09-08",
@@ -6021,7 +6042,10 @@
           "end": "2027-02-27",
           "time": null
         }
-      ]
+      ],
+      "records": {
+        "Boys Wrestling": "1-2"
+      }
     },
     "79": {
       "first": "2026-11-21",
@@ -6260,7 +6284,10 @@
           "end": "2027-02-20",
           "time": null
         }
-      ]
+      ],
+      "records": {
+        "Girls Wrestling": "3-0"
+      }
     }
   },
   "skipped": [

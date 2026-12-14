@@ -112,7 +112,8 @@ const MSHSAA_ACTIVITIES = [
 // Level names as MSHSAA shows them; any other level (Freshman, 8th Grade, ...) is used as is. "Junior High"
 // is a combined 7th/8th grade team, which the Middle School ticker already names.
 const LEVEL_PREFIX = { Varsity: "", "Junior Varsity": "JV", "Junior High": "" };
-// Team order within a sport: varsity (or the combined junior high team) first, then down the levels.
+// Team order within a sport, boys and girls together: varsity (or the combined junior high team) first, then
+// down the levels.
 const LEVEL_ORDER = ["", "JV", "Freshman", "8th Grade", "7th Grade"];
 
 const WRIGHT_CITY = /wright city/i;
@@ -341,8 +342,9 @@ async function collectGoogleNews() {
 const mshsaaUrl = (alg) => `${MSHSAA}/MySchool/Schedule.aspx?s=${MSHSAA_SCHOOL}&alg=${alg}`;
 const cellText = (html = "") => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 
-// One activity's season: results (Wright City's score first), games not played yet, and the first and
-// last game dates. A tournament is one row with a date range ("1/4-9", "1/30-2/3").
+// One activity's season: results (Wright City's score first), games not played yet, each team's season
+// record as MSHSAA counts it ("4-9"), and the first and last game dates. A tournament is one row with a
+// date range ("1/4-9", "1/30-2/3").
 function parseMshsaaSchedule(page, { alg, team, school }) {
   const html = page.replace(/\s+/g, " ");
   const season = Number(
@@ -352,6 +354,17 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
   const levels = new Map(
     [...html.matchAll(/<li data-level='(\d+)' class='level[^']*'> <a> <span class="d-none d-lg-inline noprint">([^<]+)</g)].map(
       (m) => [m[1], m[2].trim()],
+    ),
+  );
+  const teamOf = (level) => {
+    const name = levels.get(level);
+    if (!name) throw new Error(`MSHSAA ${alg}: unknown level ${level}`);
+    return [LEVEL_PREFIX[name] ?? name, team].filter(Boolean).join(" ");
+  };
+  // A level with no results yet has an empty record.
+  const records = Object.fromEntries(
+    [...html.matchAll(/data-level='(\d+)'><span class='d-none d-lg-inline'>Season Record: <\/span>\((\d+-\d+(?:-\d+)?)\)/g)].map(
+      ([, level, record]) => [teamOf(level), record],
     ),
   );
   const rows = [...html.matchAll(/<tr id="[^"]*_trItem" data-level="(\d+)" class="([^"]*)">(.*?)<\/tr>/g)];
@@ -373,8 +386,6 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
     const end = endDay ? day(endMonth, endDay) : null;
     dates.push(date, end ?? date);
 
-    const levelName = levels.get(level);
-    if (!levelName) throw new Error(`MSHSAA ${alg}: unknown level ${level}`);
     const tournament = /\btournament\b/.test(cls);
     // "at Hermann (3-0)", "⤷ Clinton (5-20)", "Winfield with Immaculate (Old Monroe)" -> the opponent's name.
     // A tournament row names the event instead.
@@ -386,7 +397,7 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
           .replace(/\s*\([\d-]+\)$/, "")
           .replace(/\s+with\s+.*$/, "");
     const game = {
-      team: [LEVEL_PREFIX[levelName] ?? levelName, team].filter(Boolean).join(" "),
+      team: teamOf(level),
       school,
       date,
       opponent,
@@ -395,7 +406,8 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
     };
 
     const result = cell("Outcome").match(/^[WLT]\b/)?.[0];
-    const score = cell("ScoreTime").match(/^(\d+) - (\d+)$/);
+    // "40 - 38", or "18 - 19 (1 OT)" after overtime.
+    const score = cell("ScoreTime").match(/^(\d+) - (\d+)(?: \(\d* ?OT\))?$/);
     if (result && score) {
       const [wc, opp] = [Number(score[1]), Number(score[2])];
       if (result !== (wc > opp ? "W" : wc < opp ? "L" : "T"))
@@ -421,6 +433,7 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
       .map(({ inTournament, ...g }) => g)
       .sort((a, b) => b.date.localeCompare(a.date)),
     unplayed: unplayed.sort((a, b) => a.date.localeCompare(b.date)),
+    records,
   };
 }
 
@@ -552,29 +565,35 @@ function futureGames(mshsaa) {
     .sort((a, b) => a.date.localeCompare(b.date) || clockMinutes(a.time) - clockMinutes(b.time) || a.team.localeCompare(b.team));
 }
 
-// Each team's latest result and next games, in MSHSAA_ACTIVITIES order, varsity first within a sport.
+// Each team's season record, latest result, and next games. Sports in MSHSAA_ACTIVITIES order, with boys and
+// girls of a sport together: varsity first, then down the levels, boys before girls within a level.
 function teamGlance(mshsaa, future, school) {
   const today = isoDate(new Date());
   const since = addDays(today, -MAX_SCORE_AGE_DAYS);
   const soon = addDays(today, GLANCE_NEXT_DAYS);
-  const rank = (team, sport) => {
-    const i = LEVEL_ORDER.indexOf(team.slice(0, -sport.length).trim());
+  const activities = MSHSAA_ACTIVITIES.filter((a) => a.school === school && mshsaa[a.alg]);
+  const sportOf = (activity) => activity.replace(/^(Boys|Girls) /, "");
+  const sports = [...new Set(activities.map((a) => sportOf(a.team)))];
+  const level = (team, activity) => {
+    const i = LEVEL_ORDER.indexOf(team.slice(0, -activity.length).trim());
     return i < 0 ? LEVEL_ORDER.length : i;
   };
-  return MSHSAA_ACTIVITIES.filter((a) => a.school === school && mshsaa[a.alg]).flatMap(({ alg, team: sport }) => {
-    const url = mshsaaUrl(alg);
-    const { results } = mshsaa[alg];
-    const next = future.filter((g) => g.url === url);
-    return [...new Set([...results, ...next].map((g) => g.team))]
-      .map((team) => ({
+  return activities
+    .flatMap(({ alg, team: activity }) => {
+      const url = mshsaaUrl(alg);
+      const { results, records = {} } = mshsaa[alg]; // seasons cached before records were collected have none
+      const next = future.filter((g) => g.url === url);
+      return [...new Set([...results, ...next].map((g) => g.team))].map((team) => ({
         team,
         url,
+        record: records[team] ?? null,
         last: results.find((g) => g.team === team) ?? null,
         next: next.filter((g) => g.team === team).slice(0, GLANCE_NEXT_GAMES),
-      }))
-      .filter((t) => (t.last && t.last.date >= since) || (t.next.length && t.next[0].date <= soon))
-      .sort((a, b) => rank(a.team, sport) - rank(b.team, sport));
-  });
+        order: [sports.indexOf(sportOf(activity)), level(team, activity)],
+      }));
+    })
+    .filter((t) => (t.last && t.last.date >= since) || (t.next.length && t.next[0].date <= soon))
+    .sort((a, b) => a.order[0] - b.order[0] || a.order[1] - b.order[1]);
 }
 
 function scoreboardFor(mshsaa) {
@@ -747,10 +766,13 @@ function renderScoreboard({ scoreboard }) {
   ${close}`;
 }
 
-// Team by team: a table per school, a row per team with its last result and next game. Each row carries up
-// to GLANCE_NEXT_GAMES next games; CSS shows the first one the page script kept.
+// Team by team: a table per school, a row per team with its season record, last result, and next game. Each
+// row carries up to GLANCE_NEXT_GAMES next games; CSS shows the first one the page script kept.
 function glanceTable({ name, teams }) {
   const rows = teams.map((t) => {
+    const record = t.record
+      ? `<span class="glance-record"><span class="visually-hidden">Season record </span>${t.record.replaceAll("-", "–")}</span>`
+      : "";
     const last = t.last
       ? `<span class="glance-line">${resultBadge(t.last)} <time datetime="${t.last.date}">${shortDay(t.last.date)}</time></span><span class="glance-opp">${escapeHtml(versus(t.last))}</span>`
       : `<span class="glance-none">No results yet</span>`;
@@ -760,7 +782,7 @@ function glanceTable({ name, teams }) {
       ),
       `<span class="glance-none">None scheduled</span>`,
     ].join("");
-    return `<tr><th scope="row"><a href="${escapeHtml(t.url)}" rel="noopener">${escapeHtml(t.team)}</a></th><td>${last}</td><td class="glance-next">${next}</td></tr>`;
+    return `<tr><th scope="row"><a href="${escapeHtml(t.url)}" rel="noopener">${escapeHtml(t.team)}</a>${record}</th><td>${last}</td><td class="glance-next">${next}</td></tr>`;
   });
   return `<table class="glance-table">
         <caption>${name}</caption>
