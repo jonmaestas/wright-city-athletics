@@ -3,14 +3,14 @@
 // site from them: the scoreboard and page body of index.html (between the <!-- scoreboard:start/end --> and
 // <!-- content:start/end --> markers), stories/*.html, llms.txt, llms-full.txt, and sitemap.xml. Sources: Warren County
 // Record sports section (rich: photo + summary), Google News RSS (other outlets), MSHSAA schedules (results
-// and upcoming games for every high school and junior high team), and data/social-stories.json (stories
-// written by hand from team, booster, and district social posts; see AGENTS.md). No dependencies; Node 20+.
+// and upcoming games for every high school and junior high team), and data/written-stories.json (stories
+// written for the site from posts, photos, and notes; see AGENTS.md). No dependencies; Node 20+.
 
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 
 const ROOT = new URL("..", import.meta.url);
 const DATA_FILE = new URL("data/stories.json", ROOT);
-const SOCIAL_FILE = new URL("data/social-stories.json", ROOT);
+const WRITTEN_FILE = new URL("data/written-stories.json", ROOT);
 const STORY_DIR = new URL("stories/", ROOT);
 const INDEX_FILE = new URL("index.html", ROOT);
 const LLMS_FILE = new URL("llms.txt", ROOT);
@@ -443,21 +443,75 @@ async function collectMshsaa(cache) {
   return next;
 }
 
+// ---------- written stories ----------
+
+// A story's sport: a name from SPORTS, with "Girls" or "Boys" before Basketball and Soccer (as detectSport gives).
+const SPORT_NAMES = SPORTS.flatMap(([name]) =>
+  name === "Basketball" || name === "Soccer" ? [name, `Girls ${name}`, `Boys ${name}`] : [name],
+);
+const WRITTEN_ID = /^(?!(wcr|gn):)[a-z]+:[A-Za-z0-9_-]+$/;
+const STORY_PHOTO = /^assets\/stories\/[A-Za-z0-9_-]+\.jpg$/;
+
+// Why a story photo cannot be published, or null. Phone photos record the GPS position where they were
+// taken, so a story photo may carry no metadata. Allowed before the image data: the segments a decoder
+// needs, the JFIF header (APP0), the color profile (APP2 "ICC_PROFILE"), and Adobe's color flag (APP14).
+function photoProblem(b) {
+  if (b[0] !== 0xff || b[1] !== 0xd8) return "is not a JPEG";
+  let i = 2;
+  while (i + 4 <= b.length && b[i] === 0xff) {
+    const marker = b[i + 1];
+    if (marker === 0xda) return null; // the image data starts
+    const icc = marker === 0xe2 && String.fromCharCode(...b.subarray(i + 4, i + 15)) === "ICC_PROFILE";
+    if (marker === 0xfe || (marker >= 0xe1 && marker <= 0xef && marker !== 0xee && !icc)) return "has metadata";
+    i += marker === 0xff ? 1 : 2 + ((b[i + 2] << 8) | b[i + 3]);
+  }
+  return "is damaged";
+}
+
+// Reads data/written-stories.json and checks every entry. A mistake stops the build before it writes
+// anything, so it can neither publish a broken page nor take a story down.
+async function readWrittenStories() {
+  const stories = JSON.parse(await readFile(WRITTEN_FILE, "utf8"));
+  const problems = [];
+  const ids = new Set();
+  const text = (v) => typeof v === "string" && v.trim() !== "";
+  for (const [n, s] of stories.entries()) {
+    const fail = (message) => problems.push(`entry ${n + 1} (${s.id ?? "no id"}): ${message}`);
+    if (!WRITTEN_ID.test(s.id ?? "")) fail('id must look like "fb:1560003436151084" or "sub:2026-12-14-short-name"');
+    else if (ids.has(s.id)) fail("id is already used by an earlier entry");
+    ids.add(s.id);
+    for (const key of ["title", "dek", "source"]) if (!text(s[key])) fail(`${key} is missing`);
+    if (s.body !== undefined && !(Array.isArray(s.body) && s.body.every(text))) fail("body must be a list of paragraphs");
+    if (s.url !== null && !/^https:\/\/\S+$/.test(s.url ?? "")) fail("url must be an https link, or null");
+    if (Number.isNaN(Date.parse(s.published))) fail("published must be a time like 2026-12-13T18:46:53.000Z");
+    if (s.sport !== null && !SPORT_NAMES.includes(s.sport)) fail(`sport must be null or one of: ${SPORT_NAMES.join(", ")}`);
+    if (s.image === null) continue;
+    if (!STORY_PHOTO.test(s.image ?? "")) {
+      fail("image must be assets/stories/<page name>.jpg, or null");
+      continue;
+    }
+    const photo = await readFile(new URL(s.image, ROOT)).catch(() => null);
+    const problem = photo ? photoProblem(photo) : "does not exist";
+    if (problem) fail(`${s.image} ${problem}; save it with the photo command in AGENTS.md`);
+  }
+  if (problems.length) throw new Error(`data/written-stories.json:\n  ${problems.join("\n  ")}`);
+  return stories;
+}
+
 // ---------- merge ----------
 
-// Stories written by hand (data/social-stories.json) are re-read every run and published as written: no
-// filters, and they win duplicate headlines. Their cached copies are dropped, so an edit or removal there
-// takes effect.
+// Written stories are re-read every run and published as written: no filters, and they win duplicate
+// headlines. Their cached copies are dropped, so an edit or removal in data/written-stories.json takes effect.
 const COLLECTED = /^(wcr|gn):/;
 
-function mergeStories(existing, incoming, social) {
+function mergeStories(existing, incoming, written) {
   const cutoff = Date.now() - MAX_STORY_AGE_DAYS * 864e5;
   const byKey = new Map();
   // Rich sources win on duplicate headlines: WCR first, then whatever else.
   const collected = [...existing.filter((s) => COLLECTED.test(s.id)), ...incoming].sort(
     (a, b) => Number(!!b.image) - Number(!!a.image),
   );
-  for (const s of [...social, ...collected]) {
+  for (const s of [...written, ...collected]) {
     const key = titleKey(s.title);
     if (!byKey.has(key)) byKey.set(key, s);
   }
@@ -548,7 +602,7 @@ function kicker(s) {
   return s.sport ? `<p class="kicker">${escapeHtml(s.sport)}</p>` : "";
 }
 
-// A hand-written story opens its own page, stories/<id>.html; a collected story opens at its publisher.
+// A written story opens its own page, stories/<page name>.html; a collected story opens at its publisher.
 const storyPage = (s) => `stories/${s.id.replace(":", "-")}.html`;
 const storyUrl = (s) => (COLLECTED.test(s.id) ? s.url : `${SITE_URL}${storyPage(s)}`);
 const storyLink = (s) => (COLLECTED.test(s.id) ? `href="${escapeHtml(s.url)}" rel="noopener"` : `href="${storyPage(s)}"`);
@@ -757,14 +811,13 @@ function pageShell(index) {
   };
 }
 
-// A hand-written story's page: headline, the photo shown whole, the dek and body, and the post it came from.
+// A written story's page: headline, the photo shown whole, the dek and body, and its source.
 function renderStoryPage(s, { fonts, stylesheet, footer }) {
   const url = `${SITE_URL}${storyPage(s)}`;
-  const src = s.image && (/^https?:/.test(s.image) ? s.image : `../${s.image}`);
   const size = s.imageWidth && s.imageHeight ? ` width="${s.imageWidth}" height="${s.imageHeight}"` : "";
   const paragraphs = [s.dek, ...(s.body ?? [])].filter(Boolean).map((p) => `<p>${escapeHtml(p)}</p>`);
   return `<!DOCTYPE html>
-<!-- Generated by scripts/build-stories.mjs from data/social-stories.json; do not edit by hand. -->
+<!-- Generated by scripts/build-stories.mjs from data/written-stories.json; do not edit by hand. -->
 <html lang="en">
 
 <head>
@@ -797,11 +850,11 @@ function renderStoryPage(s, { fonts, stylesheet, footer }) {
       ${kicker(s)}
       <h1 class="headline story-title">${escapeHtml(s.title)}</h1>
       <p class="byline"><span class="source">${escapeHtml(s.source)}</span> &middot; <time datetime="${s.published}">${fullDate(s.published)}</time></p>
-      ${src ? `<img class="story-photo" src="${escapeHtml(src)}"${size} alt="">` : ""}
+      ${s.image ? `<img class="story-photo" src="../${escapeHtml(s.image)}"${size} alt="">` : ""}
       <div class="story-body">
         ${paragraphs.join("\n        ")}
       </div>
-      <p class="story-source">This story is based on <a href="${escapeHtml(s.url)}" rel="noopener">a post</a> by ${escapeHtml(s.source)}.</p>
+      ${s.url ? `<p class="story-source">Source: <a href="${escapeHtml(s.url)}" rel="noopener">${escapeHtml(s.source)}</a></p>` : ""}
     </article>
     <p class="story-back"><a href="../">More Wildcats news, scores, and schedules</a></p>
   </main>
@@ -813,10 +866,10 @@ function renderStoryPage(s, { fonts, stylesheet, footer }) {
 `;
 }
 
-// Every story in data/social-stories.json keeps its page, even after it ages off the front page. A page
+// Every story in data/written-stories.json keeps its page, even after it ages off the front page. A page
 // whose story was taken out of the file is deleted.
-async function writeStoryPages(social, shell) {
-  const pages = new Map(social.map((s) => [storyPage(s).replace("stories/", ""), renderStoryPage(s, shell)]));
+async function writeStoryPages(written, shell) {
+  const pages = new Map(written.map((s) => [storyPage(s).replace("stories/", ""), renderStoryPage(s, shell)]));
   await mkdir(STORY_DIR, { recursive: true });
   for (const name of await readdir(STORY_DIR)) {
     if (name.endsWith(".html") && !pages.has(name)) await rm(new URL(name, STORY_DIR));
@@ -847,7 +900,7 @@ function llmsIntro(updated) {
     "",
     `> ${SITE_SUMMARY}`,
     "",
-    `A community-run news page, not the official district site. Updated ${fullDate(updated)}. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Headlines from news outlets link to the original publisher, who owns the story and its photos. Stories credited to a Facebook page are written by this site from that page's post; each has its own page here, which links to the post. Official schedules and announcements: ${DISTRICT_ATHLETICS}`,
+    `A community-run news page, not the official district site. Updated ${fullDate(updated)}. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Headlines from news outlets link to the original publisher, who owns the story and its photos. Stories with a link on this site (${SITE_URL}stories/) are written here, from team, school, and booster posts and from photos and notes sent to the site; each names its source. Official schedules and announcements: ${DISTRICT_ATHLETICS}`,
   ];
 }
 
@@ -896,7 +949,7 @@ function renderLlmsFull({ stories, scoreboard, updated }) {
     ...(s.sport ? [`- Sport: ${s.sport}`] : []),
     `- Published: ${fullDate(s.published)} by ${s.source}`,
     `- Link: ${storyUrl(s)}`,
-    ...(COLLECTED.test(s.id) ? [] : [`- Based on: ${s.url}`]),
+    ...(s.url && !COLLECTED.test(s.id) ? [`- Based on: ${s.url}`] : []),
     ...[s.dek, ...(s.body ?? [])].filter(Boolean).flatMap((p) => ["", p]),
     "",
   ]);
@@ -918,8 +971,8 @@ function renderLlmsFull({ stories, scoreboard, updated }) {
 }
 
 // The front page, then every story page (no lastmod: a story page changes only when its story is edited).
-function renderSitemap({ updated, social }) {
-  const pages = social.map((s) => `  <url>\n    <loc>${SITE_URL}${storyPage(s)}</loc>\n  </url>\n`).join("");
+function renderSitemap({ updated, written }) {
+  const pages = written.map((s) => `  <url>\n    <loc>${SITE_URL}${storyPage(s)}</loc>\n  </url>\n`).join("");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -1002,8 +1055,8 @@ async function addImageSizes(stories) {
 }
 
 async function main() {
+  const written = await readWrittenStories(); // first: a mistake there stops the build before any fetching
   const cache = JSON.parse(await readFile(DATA_FILE, "utf8").catch(() => '{"stories":[],"mshsaa":{},"skipped":[]}'));
-  const social = JSON.parse(await readFile(SOCIAL_FILE, "utf8"));
   // Snapshot before merging: merged stories are the cached objects, and measuring photos mutates them.
   const before = JSON.stringify([cache.stories, cache.mshsaa]);
 
@@ -1014,12 +1067,12 @@ async function main() {
   ]);
 
   const next = {
-    stories: mergeStories(cache.stories, [...wcr.stories, ...gn], social),
+    stories: mergeStories(cache.stories, [...wcr.stories, ...gn], written),
     mshsaa,
     skipped: [...new Set([...cache.skipped, ...wcr.skipped])].slice(-MAX_SKIPPED_IDS),
   };
   await addImageSizes(next.stories);
-  await addImageSizes(social); // story pages also show the stories no longer on the front page
+  await addImageSizes(written); // story pages also show the stories no longer on the front page
 
   const health = trackHealth(cache.health);
   const changed = JSON.stringify([next.stories, next.mshsaa]) !== before;
@@ -1032,12 +1085,12 @@ async function main() {
   }
 
   // Always regenerate so layout changes ship without waiting for a new story; files are written only on a diff.
-  const site = { ...next, social, scoreboard: scoreboardFor(next.mshsaa), updated };
+  const site = { ...next, written, scoreboard: scoreboardFor(next.mshsaa), updated };
   let index = await readFile(INDEX_FILE, "utf8");
   index = replaceBlock(index, "scoreboard", renderScoreboard(site));
   index = replaceBlock(index, "content", renderContent(site));
   await writeIfChanged(INDEX_FILE, index);
-  await writeStoryPages(social, pageShell(index));
+  await writeStoryPages(written, pageShell(index));
   await writeIfChanged(LLMS_FILE, renderLlms(site));
   await writeIfChanged(LLMS_FULL_FILE, renderLlmsFull(site));
   await writeIfChanged(SITEMAP_FILE, renderSitemap(site));

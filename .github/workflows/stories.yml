@@ -7,9 +7,9 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/build-stories.mjs
+      - scripts/**
       - .github/workflows/stories.yml
-      - data/social-stories.json
+      - data/written-stories.json
       - assets/stories/**
 
 permissions:
@@ -28,8 +28,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # Exits 1 only when a source has been failing for a day (see trackHealth in the script); the
-      # last step then fails the run after publishing whatever the other sources returned.
+      # Exits 1 when a source has been failing for a day (see trackHealth in the script), after publishing
+      # whatever the other sources returned, or when data/written-stories.json has an invalid entry, before
+      # writing anything. Either way the last step fails the run, which emails the repo owner.
       - id: build
         run: node scripts/build-stories.mjs
         continue-on-error: true
