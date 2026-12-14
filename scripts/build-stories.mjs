@@ -29,6 +29,7 @@ const ACCOUNTS = [
   { label: "@WCR2info", platform: "x", url: "https://x.com/WCR2info", about: "Wright City R-II School District news on X" },
   { label: "Wildcats Football", platform: "facebook", url: "https://www.facebook.com/WrightCityWildcatsFootball", about: "Wright City High School football on Facebook" },
   { label: "Athletic Boosters", platform: "facebook", url: "https://www.facebook.com/100064686939085", about: "Wright City Athletic Boosters on Facebook" },
+  { label: "R-II Schools", platform: "facebook", url: "https://www.facebook.com/wrightcityr2", about: "Wright City R-II School District news on Facebook" },
 ];
 const INFO_LINKS = [
   { label: "District Athletics Page", url: DISTRICT_ATHLETICS, about: "official schedules and athletics information" },
