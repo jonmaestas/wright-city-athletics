@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data index.html llms.txt llms-full.txt sitemap.xml
+          git add data index.html stories llms.txt llms-full.txt sitemap.xml
           if ! git diff --cached --quiet; then
             git commit -m "Update stories"
           elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 45 * 86400 )) ]; then

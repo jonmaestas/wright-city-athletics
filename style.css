@@ -749,6 +749,64 @@ a:focus-visible {
   margin-top: 0.75rem;
 }
 
+/* Story pages: a slim masthead over one readable column */
+.masthead-slim .masthead-inner {
+  padding: 1rem 1.25rem 0.9rem;
+}
+
+.masthead-slim .wordmark {
+  display: inline-block;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  margin: 0.15rem 0 0;
+  text-decoration: none;
+}
+
+.story-page {
+  max-width: 46rem;
+  padding-top: 2.25rem;
+}
+
+.story-title {
+  font-size: clamp(1.9rem, 4.6vw, 2.8rem);
+}
+
+/* The whole photo at its own shape; a tall flyer stops at most of the screen's height. */
+.story-photo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 85vh;
+  margin: 1.4rem auto 0;
+}
+
+.story-body {
+  margin-top: 1.4rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.story-body p + p {
+  margin-top: 1rem;
+}
+
+.story-source {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.story-back {
+  margin-top: 1.25rem;
+}
+
+.story-source a,
+.story-back a {
+  color: var(--royal);
+  font-weight: 600;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .front {

@@ -2,25 +2,25 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 14, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Stories credited to a Facebook page are summaries this site wrote of that page's post, which the headline links to. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 14, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Headlines from news outlets link to the original publisher, who owns the story and its photos. Stories credited to a Facebook page are written by this site from that page's post; each has its own page here, which links to the post. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Site
 
 - [Front page](https://wrightcityathletics.org/): latest stories, scores, team accounts, and schedule links
-- [Full content](https://wrightcityathletics.org/llms-full.txt): every current story with its summary, plus recent scores
+- [Full content](https://wrightcityathletics.org/llms-full.txt): every current story with its summary (the full text for stories written here), plus recent scores
 
 ## Latest stories
 
-- [Boosters host Chuck-a-Duck fundraiser for Steve “Bo” Bohanan at Dec. 18 basketball games](https://www.facebook.com/100064686939085/posts/1661800962652786/): Wright City Athletic Boosters on Facebook, Dec 13, 2026
-- [Morgan Nute, Avery Meier, and Carter Pierson sign to play college sports](https://www.facebook.com/wrightcityr2/posts/1567248015426626/): Wright City R-II Schools on Facebook, Dec 10, 2026
+- [Boosters host Chuck-a-Duck fundraiser for Steve “Bo” Bohanan at Dec. 18 basketball games](https://wrightcityathletics.org/stories/fb-1661800962652786.html): Wright City Athletic Boosters on Facebook, Dec 13, 2026
+- [Morgan Nute, Avery Meier, and Carter Pierson sign to play college sports](https://wrightcityathletics.org/stories/fb-1567248015426626.html): Wright City R-II Schools on Facebook, Dec 10, 2026
 - [Olivia Wilson’s offensive explosion leads Wright City to first win](https://www.warrencountyrecord.com/stories/olivia-wilsons-offensive-explosion-leads-wright-city-to-first-win,218699): Warren County Record, Dec 10, 2026
 - [Wright City girls struggle to find scoring touch](https://www.warrencountyrecord.com/stories/wright-city-girls-struggle-to-find-scoring-touch,218487): Girls Basketball, Warren County Record, Dec 10, 2026
 - [Wright City's Benji Rodriguez earns all-EMO spots on offense, defense](https://www.warrencountyrecord.com/stories/wright-citys-benji-rodriguez-earns-all-emo-spots-on-offense-defense,217820): Warren County Record, Dec 8, 2026
-- [Wright City names November athletes and coaches of the month](https://www.facebook.com/wrightcityr2/posts/1560003436151084/): Wright City R-II Schools on Facebook, Dec 4, 2026
+- [Wright City names November athletes and coaches of the month](https://wrightcityathletics.org/stories/fb-1560003436151084.html): Wright City R-II Schools on Facebook, Dec 4, 2026
 - [Performance gym project at Wright City High School heads into home stretch](https://www.warrencountyrecord.com/stories/performance-gym-project-at-wright-city-high-school-heads-into-home-stretch,218021): Warren County Record, Dec 4, 2026
 - [Wright City trio earns all-EMO honors](https://www.warrencountyrecord.com/stories/wright-city-trio-earns-all-emo-honors,217822): Volleyball, Warren County Record, Dec 3, 2026
 - [Missouri Military Academy turnovers, 41-22 loss to Wright City begins season](https://news.google.com/rss/articles/CBMitgFBVV95cUxQSk1nY29CZFhYUGhzaTE5aGFHemRKaDBuUE9sMmJzcnd6NTBmak9CRGN0WjJ2Z0JRM1o0cEFnOWMwTU1vTnlHQWI1Y2VTdWlJX05vRXRTNFhhR1ZiM3ExTzlMMjd0SG5HQXF5YmRPZmlmYkZ1Ump2WnM1NDJxUEY5cXFfRkF3NkItbFVaX3RtQUh3Y0QtUFh4bWhOSi1NTUxLejM4Z3BsY0RZRlplRkdTNDY5QjJMdw?oc=5): The Mexico Ledger, Dec 2, 2026
-- [Ty Swisher’s buzzer-beating 3 for Wright City JV makes ESPN’s Buzzer-Beaters](https://www.facebook.com/reel/1175381335439038/): Boys Basketball, Wright City R-II Schools on Facebook, Dec 1, 2026
+- [Ty Swisher’s buzzer-beating 3 for Wright City JV makes ESPN’s Buzzer-Beaters](https://wrightcityathletics.org/stories/fb-1175381335439038.html): Boys Basketball, Wright City R-II Schools on Facebook, Dec 1, 2026
 
 ## Team accounts
 
