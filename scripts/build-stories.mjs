@@ -3,12 +3,14 @@
 // site from them: the scoreboard and page body of index.html (between the <!-- scoreboard:start/end --> and
 // <!-- content:start/end --> markers), llms.txt, llms-full.txt, and sitemap.xml. Sources: Warren County
 // Record sports section (rich: photo + summary), Google News RSS (other outlets), MSHSAA schedules (results
-// and upcoming games for every high school and junior high team). No dependencies; Node 20+.
+// and upcoming games for every high school and junior high team), and data/social-stories.json (stories
+// written by hand from team, booster, and district social posts; see AGENTS.md). No dependencies; Node 20+.
 
 import { readFile, writeFile } from "node:fs/promises";
 
 const ROOT = new URL("..", import.meta.url);
 const DATA_FILE = new URL("data/stories.json", ROOT);
+const SOCIAL_FILE = new URL("data/social-stories.json", ROOT);
 const INDEX_FILE = new URL("index.html", ROOT);
 const LLMS_FILE = new URL("llms.txt", ROOT);
 const LLMS_FULL_FILE = new URL("llms-full.txt", ROOT);
@@ -201,11 +203,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const isoDate = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(date);
 const addDays = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
-// Reads pixel dimensions from the first 128 KB of a JPEG or PNG; null for other formats.
-async function imageSize(url) {
-  const res = await fetch(url, { headers: { "user-agent": UA, range: "bytes=0-131071" } });
-  if (!res.ok) throw new HttpError(res.status, url);
-  const b = new Uint8Array(await res.arrayBuffer());
+// Reads pixel dimensions from the first 128 KB of a JPEG or PNG (a URL, or a path in this repo); null for other formats.
+async function imageSize(src) {
+  let b;
+  if (/^https?:/.test(src)) {
+    const res = await fetch(src, { headers: { "user-agent": UA, range: "bytes=0-131071" } });
+    if (!res.ok) throw new HttpError(res.status, src);
+    b = new Uint8Array(await res.arrayBuffer());
+  } else {
+    b = new Uint8Array(await readFile(new URL(src, ROOT)));
+  }
   if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
     const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
     return { width: v.getUint32(16), height: v.getUint32(20) };
@@ -436,16 +443,26 @@ async function collectMshsaa(cache) {
 
 // ---------- merge ----------
 
-function mergeStories(existing, incoming) {
+// Stories written by hand (data/social-stories.json) are re-read every run and published as written: no
+// filters, and they win duplicate headlines. Their cached copies are dropped, so an edit or removal there
+// takes effect.
+const COLLECTED = /^(wcr|gn):/;
+
+function mergeStories(existing, incoming, social) {
   const cutoff = Date.now() - MAX_STORY_AGE_DAYS * 864e5;
   const byKey = new Map();
   // Rich sources win on duplicate headlines: WCR first, then whatever else.
-  for (const s of [...existing, ...incoming].sort((a, b) => Number(!!b.image) - Number(!!a.image))) {
+  const collected = [...existing.filter((s) => COLLECTED.test(s.id)), ...incoming].sort(
+    (a, b) => Number(!!b.image) - Number(!!a.image),
+  );
+  for (const s of [...social, ...collected]) {
     const key = titleKey(s.title);
     if (!byKey.has(key)) byKey.set(key, s);
   }
+  const keep = (s) =>
+    !COLLECTED.test(s.id) || (s.id.startsWith("gn:") ? isGoogleStory(s.title) : isRecordStory(s.title, s.dek));
   return [...byKey.values()]
-    .filter((s) => Date.parse(s.published) >= cutoff && (s.id.startsWith("gn:") ? isGoogleStory(s.title) : isRecordStory(s.title, s.dek)))
+    .filter((s) => Date.parse(s.published) >= cutoff && keep(s))
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
     .slice(0, MAX_STORIES);
 }
@@ -741,7 +758,7 @@ function llmsIntro(updated) {
     "",
     `> ${SITE_SUMMARY}`,
     "",
-    `A community-run news page, not the official district site. Updated ${fullDate(updated)}. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Official schedules and announcements: ${DISTRICT_ATHLETICS}`,
+    `A community-run news page, not the official district site. Updated ${fullDate(updated)}. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Each headline links to the original publisher, who owns the story and its photos. Stories credited to a Facebook page are summaries this site wrote of that page's post, which the headline links to. Official schedules and announcements: ${DISTRICT_ATHLETICS}`,
   ];
 }
 
@@ -894,6 +911,7 @@ async function addImageSizes(stories) {
 
 async function main() {
   const cache = JSON.parse(await readFile(DATA_FILE, "utf8").catch(() => '{"stories":[],"mshsaa":{},"skipped":[]}'));
+  const social = JSON.parse(await readFile(SOCIAL_FILE, "utf8"));
   // Snapshot before merging: merged stories are the cached objects, and measuring photos mutates them.
   const before = JSON.stringify([cache.stories, cache.mshsaa]);
 
@@ -904,7 +922,7 @@ async function main() {
   ]);
 
   const next = {
-    stories: mergeStories(cache.stories, [...wcr.stories, ...gn]),
+    stories: mergeStories(cache.stories, [...wcr.stories, ...gn], social),
     mshsaa,
     skipped: [...new Set([...cache.skipped, ...wcr.skipped])].slice(-MAX_SKIPPED_IDS),
   };

@@ -9,6 +9,8 @@ on:
     paths:
       - scripts/build-stories.mjs
       - .github/workflows/stories.yml
+      - data/social-stories.json
+      - assets/stories/**
 
 permissions:
   contents: write
