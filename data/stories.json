@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:04:21.717Z",
+  "updated": "2026-12-16T19:00:30.678Z",
   "stories": [
     {
       "id": "fb:1661800962652786",
@@ -1574,6 +1574,17 @@
         {
           "team": "Girls Basketball",
           "school": "HS",
+          "date": "2026-12-14",
+          "opponent": "Orchard Farm",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 13,
+          "opp": 63,
+          "result": "L"
+        },
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
           "date": "2026-12-09",
           "opponent": "Valley Park",
           "site": "home",
@@ -1659,17 +1670,6 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": true,
           "end": "2026-12-18",
-          "time": null
-        },
-        {
-          "team": "Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-14",
-          "opponent": "Orchard Farm",
-          "site": "neutral",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
           "time": null
         },
         {
@@ -2092,7 +2092,7 @@
         }
       ],
       "records": {
-        "Girls Basketball": "1-3",
+        "Girls Basketball": "1-4",
         "JV Girls Basketball": "0-1",
         "Freshman Girls Basketball": "0-1"
       }
@@ -2101,6 +2101,17 @@
       "first": "2026-11-05",
       "last": "2026-12-17",
       "results": [
+        {
+          "team": "7th Grade Boys Basketball",
+          "school": "MS",
+          "date": "2026-12-15",
+          "opponent": "Van-Far JH",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
+          "wc": 52,
+          "opp": 6,
+          "result": "W"
+        },
         {
           "team": "8th Grade Boys Basketball",
           "school": "MS",
@@ -2399,22 +2410,11 @@
           "tournament": true,
           "end": "2026-12-17",
           "time": null
-        },
-        {
-          "team": "7th Grade Boys Basketball",
-          "school": "MS",
-          "date": "2026-12-15",
-          "opponent": "Van-Far JH",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7",
-          "tournament": false,
-          "end": null,
-          "time": null
         }
       ],
       "records": {
         "8th Grade Boys Basketball": "6-9",
-        "7th Grade Boys Basketball": "11-0"
+        "7th Grade Boys Basketball": "12-0"
       }
     },
     "8": {
@@ -6400,7 +6400,9 @@
     "wcr:218610",
     "wcr:219176",
     "wcr:219155",
-    "wcr:218486"
+    "wcr:218486",
+    "wcr:219048",
+    "wcr:219174"
   ],
   "health": {}
 }

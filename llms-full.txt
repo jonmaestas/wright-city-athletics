@@ -28,6 +28,7 @@ A community-run news page, not the official district site. Updated Dec 16, 2026.
 - Dec 15, 2026, Boys Basketball: Wright City 36, Montgomery County 61 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 15, 2026, Freshman Boys Basketball: Wright City 28, Montgomery County 21 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 - Dec 15, 2026, JV Boys Basketball: Wright City 51, Montgomery County 47 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
+- Dec 14, 2026, Girls Basketball: Wright City 13, Orchard Farm 63 (L, neutral). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 9, 2026, Freshman Girls Basketball: Wright City 24, Troy Buchanan 40 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 9, 2026, Girls Basketball: Wright City 63, Valley Park 29 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
 - Dec 8, 2026, Girls Basketball: Wright City 26, Bowling Green 34 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6
@@ -47,6 +48,7 @@ A community-run news page, not the official district site. Updated Dec 16, 2026.
 
 ### Middle School
 
+- Dec 15, 2026, 7th Grade Boys Basketball: Wright City 52, Van-Far JH 6 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 11, 2026, 8th Grade Boys Basketball: Wright City 34, Holt 17 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 11, 2026, 8th Grade Girls Basketball: Wright City 29, Holt 41 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 10, 2026, 7th Grade Boys Basketball: Wright City 47, Elsberry 14 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
@@ -70,7 +72,6 @@ A community-run news page, not the official district site. Updated Dec 16, 2026.
 - Nov 24, 2026, 7th Grade Boys Basketball: Wright City 47, Winfield 20 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Nov 24, 2026, 7th Grade Girls Basketball: Wright City 13, Winfield 27 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Nov 24, 2026, 8th Grade Boys Basketball: Wright City 28, Winfield 46 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
-- Nov 24, 2026, 8th Grade Girls Basketball: Wright City 22, Winfield 46 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 
 
 ## Stories (35, newest first)
