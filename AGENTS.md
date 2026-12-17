@@ -20,7 +20,7 @@ Facebook post or reel:
   The final URL holds the post id (`story_fbid=…&id=<page id>`) or the reel id (`/reel/<id>/`). In `post.html`, `og:url` is the canonical URL, `og:image` the main photo, and `og:title` the page name (reels: the post text).
 - Read the full post in a browser tab. No login is needed: a login dialog covers the page, but the post is in the DOM. The first `[data-ad-preview="message"]` element holds the post text.
 - The post time is the first `"creation_time":<unix seconds>` in the page HTML (reels: `"publish_time"`). Compare it with the relative time on the post (`11h`, `3d`).
-- Albums show 5 tiles. Open `/photo/?fbid=<photo id>&set=pcb.<post id>` and click "Next photo" until the first photo comes back.
+- Albums show 5 tiles; `"all_subattachments":{"count":<n>` in the page HTML gives the real number of photos. Open `/photo/?fbid=<photo id>&set=pcb.<post id>` and click "Next photo" until the first photo comes back. A login dialog covers the viewer: click its "Close" button, or click "Next photo" from page JavaScript. The largest `img` on each photo page is the full-size photo. Save every photo in the album, not only the first.
 
 X post: `curl -s https://api.fxtwitter.com/i/status/<status id>` returns JSON with `tweet.text`, `tweet.created_timestamp` (unix seconds), `tweet.author.screen_name`, and `tweet.media` (photos and videos).
 
@@ -44,6 +44,8 @@ magick '<file>' -auto-orient -resize '1600x1600>' -profile '/System/Library/Colo
 
 The command reads JPEG, HEIC, PNG, and WebP. It turns the photo upright, shrinks it to at most 1600 px on a side, converts it to sRGB, and removes all metadata. Phone photos record the GPS position where they were taken, so the build refuses a story photo that still has metadata.
 
+Save the first photo as `<page name>.jpg`. Save the other photos of the story as `<page name>-2.jpg`, `<page name>-3.jpg`, and so on, in the order they appear on the story page.
+
 For a photo on the web, download it first: `curl -sL -A "facebookexternalhit/1.1" -o /tmp/photo '<URL>'` (Facebook `og:image` URLs need this user agent). Facebook CDN URLs expire in a few days, so always save the photo; never link it.
 
 ### 4. Add the entry
@@ -59,7 +61,8 @@ Add the entry to `data/written-stories.json`, newest first. Fields:
 - `dek`: 1 to 3 sentences: who, what, when, where. Dates as "Dec. 18". It shows on the card and opens the story page.
 - `body`: the rest of the story, as a list of paragraphs, shown below the dek on the story page. Give every checked detail: times, places, prices, results, quotes. Quote the material word for word, or paraphrase it. Do not repeat the dek. `[]` if the dek tells the whole story.
 - `url`: the post or page that the story comes from, for example `https://www.facebook.com/<page>/posts/<id>/`, `https://www.facebook.com/reel/<id>/`, or `https://x.com/<account>/status/<id>`. `null` for a photo or note from the user. The story page links to it.
-- `image`: `assets/stories/<page name>.jpg`, or `null`.
+- `image`: `assets/stories/<page name>.jpg`, or `null`. The front-page card and the top of the story page show it.
+- `photos` (optional): the other photos, for example `["assets/stories/<page name>-2.jpg", "assets/stories/<page name>-3.jpg"]`. The story page shows them below the text, in this order. Put them in the order that the story names the people. Leave `photos` out if the story has one photo. A story with `photos` must have an `image`.
 - `source`: the credit in the byline.
   - A post: `<page name> on Facebook`, `@<account> on X`.
   - A web page: the site's name.
