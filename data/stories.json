@@ -1,6 +1,25 @@
 {
-  "updated": "2026-12-17T16:43:57.166Z",
+  "updated": "2026-12-17T21:39:59.597Z",
   "stories": [
+    {
+      "id": "fb:1575093437975417",
+      "title": "Maestas, Nicholas, Speiser, Sherman, Shaw, and Thomas win Wright City’s December athletic awards",
+      "dek": "Wright City R-II announced its December athletic awards on Dec. 17. Mckenzie Maestas and Cameron Speiser are the middle school athletes of the month, and Scarlet Nicholas and Sam Sherman are the high school athletes of the month. Jesse Shaw and Abby Thomas are the coaches of the month.",
+      "body": [
+        "“A round of applause for our December athletic award recipients!” the district posted on Facebook, with a graphic of the six winners holding their certificates.",
+        "Maestas, the middle school female athlete of the month, and Speiser, the middle school male athlete of the month, are seventh graders on the junior high basketball rosters.",
+        "Nicholas, the high school female athlete of the month, is a junior on the Wildcats’ dance/pom team. Sherman, the high school male athlete of the month, is a sophomore wrestler.",
+        "Shaw, the middle school coach of the month, is head coach of the seventh grade boys basketball team. The team finished its season 12-0 with a 52–6 win at Van-Far on Dec. 15. He is also an assistant coach for the eighth grade boys.",
+        "Thomas, the high school coach of the month, is head coach of the Wildcats’ sideline cheerleading team."
+      ],
+      "url": "https://www.facebook.com/wrightcityr2/posts/1575093437975417/",
+      "image": "assets/stories/fb-1575093437975417.jpg",
+      "source": "Wright City R-II Schools on Facebook",
+      "published": "2026-12-17T19:32:02.000Z",
+      "sport": null,
+      "imageWidth": 900,
+      "imageHeight": 1600
+    },
     {
       "id": "wcr:219287",
       "title": "Wright City, Warrenton wrestlers show well at tournaments",
@@ -39,7 +58,9 @@
       "image": "https://epsilon.creativecirclecdn.com/warren/original/20261216-201058-9e3-WarrWC2%20%281%29.JPG",
       "source": "Warren County Record",
       "published": "2026-12-16T10:50:00.000Z",
-      "sport": "Boys Basketball"
+      "sport": "Boys Basketball",
+      "imageWidth": 862,
+      "imageHeight": 1500
     },
     {
       "id": "fb:1661800962652786",
@@ -2473,6 +2494,17 @@
       "last": "2026-12-15",
       "results": [
         {
+          "team": "7th Grade Girls Basketball",
+          "school": "MS",
+          "date": "2026-12-15",
+          "opponent": "Van-Far JH",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
+          "wc": 10,
+          "opp": 8,
+          "result": "W"
+        },
+        {
           "team": "8th Grade Girls Basketball",
           "school": "MS",
           "date": "2026-12-11",
@@ -2759,22 +2791,11 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "7th Grade Girls Basketball",
-          "school": "MS",
-          "date": "2026-12-15",
-          "opponent": "Van-Far JH",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8",
-          "tournament": false,
-          "end": null,
-          "time": null
         }
       ],
       "records": {
         "8th Grade Girls Basketball": "4-11",
-        "7th Grade Girls Basketball": "3-7"
+        "7th Grade Girls Basketball": "4-7"
       }
     },
     "19": {
