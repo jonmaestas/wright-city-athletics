@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-17T08:38:03.385Z",
+  "updated": "2026-12-17T16:43:57.166Z",
   "stories": [
+    {
+      "id": "wcr:219287",
+      "title": "Wright City, Warrenton wrestlers show well at tournaments",
+      "dek": "The Orchard Farm girls’ wrestling tournament was a big one for the Wright City wrestlers for a couple of reasons.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-warrenton-wrestlers-show-well-at-tournaments,219287",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261216-201059-41a-Carter2%20%281%29.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-17T10:45:00.000Z",
+      "sport": "Wrestling",
+      "imageWidth": 1500,
+      "imageHeight": 809
+    },
     {
       "id": "x:2133291846977880413",
       "title": "Wright City’s 7th grade boys basketball team finishes its season undefeated at 12-0",
@@ -1698,6 +1710,17 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": true,
           "end": "2026-12-18",
+          "time": null
+        },
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-17",
+          "opponent": "Jersey Community Jerseyville, IL",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "tournament": false,
+          "end": null,
           "time": null
         },
         {
@@ -6433,7 +6456,10 @@
     "wcr:219174",
     "wcr:219281",
     "wcr:219172",
-    "wcr:219260"
+    "wcr:219260",
+    "wcr:219383",
+    "wcr:219290",
+    "wcr:219289"
   ],
   "health": {
     "mshsaa": {
