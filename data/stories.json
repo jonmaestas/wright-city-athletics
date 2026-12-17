@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T22:32:53.414Z",
+  "updated": "2026-12-17T08:38:03.385Z",
   "stories": [
     {
       "id": "x:2133291846977880413",
@@ -18,6 +18,16 @@
       "sport": "Boys Basketball",
       "imageWidth": 1600,
       "imageHeight": 900
+    },
+    {
+      "id": "wcr:219288",
+      "title": "Wright City, Warrenton ready to renew rivalry on Friday",
+      "dek": "The two biggest boys’ basketball programs in Warren County will renew their friendly rivalry Friday night.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-warrenton-ready-to-renew-rivalry-on-friday,219288",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261216-201058-9e3-WarrWC2%20%281%29.JPG",
+      "source": "Warren County Record",
+      "published": "2026-12-16T10:50:00.000Z",
+      "sport": "Boys Basketball"
     },
     {
       "id": "fb:1661800962652786",
@@ -6422,7 +6432,12 @@
     "wcr:219048",
     "wcr:219174",
     "wcr:219281",
-    "wcr:219172"
+    "wcr:219172",
+    "wcr:219260"
   ],
-  "health": {}
+  "health": {
+    "mshsaa": {
+      "failingSince": "2026-12-17T08:38:03.384Z"
+    }
+  }
 }
