@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T08:29:59.232Z",
+  "updated": "2026-12-18T16:28:22.291Z",
   "stories": [
     {
       "id": "fb:1575093437975417",
@@ -1246,28 +1246,6 @@
         {
           "team": "Boys Basketball",
           "school": "HS",
-          "date": "2026-12-11",
-          "opponent": "New Haven",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "JV Boys Basketball",
-          "school": "HS",
-          "date": "2026-12-11",
-          "opponent": "New Haven",
-          "site": "away",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
-          "tournament": false,
-          "end": null,
-          "time": null
-        },
-        {
-          "team": "Boys Basketball",
-          "school": "HS",
           "date": "2026-12-18",
           "opponent": "Warrenton",
           "site": "home",
@@ -1488,6 +1466,17 @@
         {
           "team": "JV Boys Basketball",
           "school": "HS",
+          "date": "2027-02-03",
+          "opponent": "New Haven",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "tournament": false,
+          "end": null,
+          "time": "5:30 PM"
+        },
+        {
+          "team": "JV Boys Basketball",
+          "school": "HS",
           "date": "2027-02-04",
           "opponent": "Silex",
           "site": "away",
@@ -1609,6 +1598,17 @@
         {
           "team": "Boys Basketball",
           "school": "HS",
+          "date": "2027-02-22",
+          "opponent": "Pacific",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "tournament": false,
+          "end": null,
+          "time": "7:00 PM"
+        },
+        {
+          "team": "Boys Basketball",
+          "school": "HS",
           "date": "2027-02-24",
           "opponent": "Bowling Green",
           "site": "home",
@@ -1639,6 +1639,17 @@
       "first": "2026-11-18",
       "last": "2027-03-20",
       "results": [
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-17",
+          "opponent": "Jersey Community Jerseyville, IL",
+          "site": "neutral",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 37,
+          "opp": 62,
+          "result": "L"
+        },
         {
           "team": "Girls Basketball",
           "school": "HS",
@@ -1738,17 +1749,6 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": true,
           "end": "2026-12-18",
-          "time": null
-        },
-        {
-          "team": "Girls Basketball",
-          "school": "HS",
-          "date": "2026-12-17",
-          "opponent": "Jersey Community Jerseyville, IL",
-          "site": "neutral",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
-          "tournament": false,
-          "end": null,
           "time": null
         },
         {
@@ -2123,7 +2123,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": false,
           "end": null,
-          "time": "6:30 PM"
+          "time": "5:30 PM"
         },
         {
           "team": "JV Girls Basketball",
@@ -2134,7 +2134,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": "4:00 PM"
         },
         {
           "team": "Girls Basketball",
@@ -2171,7 +2171,7 @@
         }
       ],
       "records": {
-        "Girls Basketball": "1-4",
+        "Girls Basketball": "1-5",
         "JV Girls Basketball": "0-1",
         "Freshman Girls Basketball": "0-1"
       }
@@ -6487,11 +6487,15 @@
     "wcr:219260",
     "wcr:219383",
     "wcr:219290",
-    "wcr:219289"
+    "wcr:219289",
+    "wcr:219291",
+    "wcr:219294",
+    "wcr:219293"
   ],
   "health": {
     "mshsaa": {
-      "failingSince": "2026-12-17T08:38:03.384Z"
+      "failingSince": "2026-12-17T08:38:03.384Z",
+      "alertedAt": "2026-12-18T16:28:22.290Z"
     }
   }
 }
