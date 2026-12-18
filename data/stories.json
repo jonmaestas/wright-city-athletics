@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T23:21:46.252Z",
+  "updated": "2026-12-18T01:34:33.165Z",
   "stories": [
     {
       "id": "fb:1575093437975417",
@@ -1099,6 +1099,28 @@
       "last": "2027-03-18",
       "results": [
         {
+          "team": "JV Boys Basketball",
+          "school": "HS",
+          "date": "2026-12-17",
+          "opponent": "North Point",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "wc": 21,
+          "opp": 55,
+          "result": "L"
+        },
+        {
+          "team": "Freshman Boys Basketball",
+          "school": "HS",
+          "date": "2026-12-17",
+          "opponent": "North Point",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "wc": 29,
+          "opp": 40,
+          "result": "L"
+        },
+        {
           "team": "Boys Basketball",
           "school": "HS",
           "date": "2026-12-15",
@@ -1242,28 +1264,6 @@
           "tournament": false,
           "end": null,
           "time": "6:30 PM"
-        },
-        {
-          "team": "JV Boys Basketball",
-          "school": "HS",
-          "date": "2026-12-17",
-          "opponent": "North Point",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
-          "tournament": false,
-          "end": null,
-          "time": "5:00 PM"
-        },
-        {
-          "team": "Freshman Boys Basketball",
-          "school": "HS",
-          "date": "2026-12-17",
-          "opponent": "North Point",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
-          "tournament": false,
-          "end": null,
-          "time": "4:00 PM"
         },
         {
           "team": "Boys Basketball",
@@ -1631,8 +1631,8 @@
       ],
       "records": {
         "Boys Basketball": "1-2",
-        "JV Boys Basketball": "3-1",
-        "Freshman Boys Basketball": "1-0"
+        "JV Boys Basketball": "3-2",
+        "Freshman Boys Basketball": "1-1"
       }
     },
     "6": {
