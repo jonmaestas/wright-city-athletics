@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T20:01:45.891Z",
+  "updated": "2026-12-18T20:10:10.329Z",
   "stories": [
     {
       "id": "fb:1575994297885331",
@@ -11,8 +11,8 @@
         "The Wildcats finished the 2026 season 3-7. They won three straight home games, over Mark Twain (40–6), South Shelby (31–20), and Van-Far (48–18). Their season ended with a 49–20 loss to Fulton in a Class 3 District 4 quarterfinal on Oct. 30."
       ],
       "url": "https://www.facebook.com/wrightcityr2/posts/1575994297885331/",
-      "image": "assets/stories/fb-1575994297885331.jpg",
-      "photos": [
+      "image": [
+        "assets/stories/fb-1575994297885331.jpg",
         "assets/stories/fb-1575994297885331-2.jpg",
         "assets/stories/fb-1575994297885331-3.jpg",
         "assets/stories/fb-1575994297885331-4.jpg",
@@ -24,8 +24,40 @@
       "source": "Wright City R-II Schools on Facebook",
       "published": "2026-12-18T16:00:17.000Z",
       "sport": "Football",
-      "imageWidth": 1600,
-      "imageHeight": 900
+      "imageSizes": [
+        {
+          "height": 900,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "width": 1600
+        },
+        {
+          "height": 1600,
+          "width": 1237
+        },
+        {
+          "height": 1600,
+          "width": 1237
+        },
+        {
+          "height": 1600,
+          "width": 1237
+        },
+        {
+          "height": 1600,
+          "width": 1237
+        }
+      ]
     },
     {
       "id": "fb:1575093437975417",
@@ -116,10 +148,12 @@
         "Pierson wrote that Moberly was the right place to continue his baseball career and take the next step toward his goals. “I’ve had a few setbacks, and I wanted to find a program where I could continue improving as a player and a person,” he wrote. “After getting to know Coach Fletcher and the rest of the staff and learning more about the program, I felt like Moberly was a place where I could grow both on and off the field.”"
       ],
       "url": "https://www.facebook.com/wrightcityr2/posts/1567248015426626/",
-      "image": "assets/stories/fb-1567248015426626.jpg",
-      "photos": [
+      "image": [
+        "assets/stories/fb-1567248015426626.jpg",
         "assets/stories/fb-1567248015426626-2.jpg",
-        "assets/stories/fb-1567248015426626-3.jpg",
+        "assets/stories/fb-1567248015426626-3.jpg"
+      ],
+      "photos": [
         "assets/stories/fb-1567248015426626-4.jpg",
         "assets/stories/fb-1567248015426626-5.jpg",
         "assets/stories/fb-1567248015426626-6.jpg"
@@ -127,8 +161,20 @@
       "source": "Wright City R-II Schools on Facebook",
       "published": "2026-12-10T19:55:18.000Z",
       "sport": null,
-      "imageWidth": 1409,
-      "imageHeight": 1600
+      "imageSizes": [
+        {
+          "height": 1600,
+          "width": 1409
+        },
+        {
+          "height": 1600,
+          "width": 1546
+        },
+        {
+          "height": 1600,
+          "width": 1438
+        }
+      ]
     },
     {
       "id": "wcr:218699",

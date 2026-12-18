@@ -503,10 +503,16 @@ async function readWrittenStories() {
     }
     const photos = Array.isArray(s.photos) ? s.photos : [];
     if (s.image === null && photos.length) fail("photos needs an image: the image is the first photo");
-    const paths = [...(s.image === null ? [] : [["image", s.image]]), ...photos.map((p, i) => [`photos[${i}]`, p])];
+    const group = Array.isArray(s.image);
+    if (group && (s.image.length < 2 || s.image.length > MAX_GROUP_PHOTOS)) {
+      fail(`image must be one path, or a list of 2 to ${MAX_GROUP_PHOTOS} paths`);
+    }
+    const heroes = group ? s.image.map((p, i) => [`image[${i}]`, p]) : s.image === null ? [] : [["image", s.image]];
+    const paths = [...heroes, ...photos.map((p, i) => [`photos[${i}]`, p])];
+    if (new Set(paths.map(([, p]) => p)).size < paths.length) fail("a photo is listed twice");
     for (const [field, path] of paths) {
       if (!STORY_PHOTO.test(path ?? "")) {
-        fail(field === "image" ? "image must be assets/stories/<page name>.jpg, or null" : `${field} must be assets/stories/<page name>-<n>.jpg`);
+        fail(field === "image" ? "image must be assets/stories/<page name>.jpg, a list of photo paths, or null" : `${field} must be assets/stories/<page name>-<n>.jpg`);
         continue;
       }
       const photo = await readFile(new URL(path, ROOT)).catch(() => null);
@@ -633,7 +639,69 @@ const storyPage = (s) => `stories/${s.id.replace(":", "-")}.html`;
 const storyUrl = (s) => (COLLECTED.test(s.id) ? s.url : `${SITE_URL}${storyPage(s)}`);
 const storyLink = (s) => (COLLECTED.test(s.id) ? `href="${escapeHtml(s.url)}" rel="noopener"` : `href="${storyPage(s)}"`);
 
+// ---------- photo groups ----------
+
+// A story whose `image` is a list shows all of those photos together, at equal standing: on its front-page
+// card and at the top of its page. Every photo is shown whole, in the listed order, in rows of equal height.
+// Of all the ways to break the list into rows, the layout takes the one that fills the frame best while
+// keeping the photos close in size (fill x evenness^GROUP_EVENNESS).
+const MAX_GROUP_PHOTOS = 12;
+const GROUP_GAP = 0.006; // the gap between photos, as a fraction of the frame width
+const GROUP_EVENNESS = 0.5;
+const STORY_GROUP_RATIO = 1; // a story page's group may be as tall as it is wide
+
+const heroPhotos = (s) => (Array.isArray(s.image) ? s.image : s.image ? [s.image] : []);
+const firstPhoto = (s) => heroPhotos(s)[0] ?? null;
+
+// Tile boxes in percent of the frame (or, with `trim`, of the group itself, for a frame that takes its shape).
+function groupLayout(sizes, frameRatio, trim = false) {
+  const ratios = sizes.map((z) => (z?.width && z?.height ? z.width / z.height : 1));
+  const n = ratios.length;
+  const frameHeight = 1 / frameRatio;
+  let best = null;
+  for (let mask = 0; mask < 1 << (n - 1); mask++) {
+    const rows = [[0]];
+    for (let i = 1; i < n; i++) (mask >> (i - 1)) & 1 ? rows.push([i]) : rows.at(-1).push(i);
+    // A row of k photos at width w is (w - (k - 1) gap) / (sum of their ratios) tall; the group's height
+    // grows in step with its width, so the widest group that fits follows directly.
+    const sums = rows.map((r) => r.reduce((t, i) => t + ratios[i], 0));
+    const perWidth = sums.reduce((t, x) => t + 1 / x, 0);
+    const fixed = rows.reduce((t, r, j) => t + ((r.length - 1) * GROUP_GAP) / sums[j], 0) - (rows.length - 1) * GROUP_GAP;
+    const width = Math.min(1, (frameHeight + fixed) / perWidth);
+    const heights = rows.map((r, j) => (width - (r.length - 1) * GROUP_GAP) / sums[j]);
+    const areas = rows.flatMap((r, j) => r.map((i) => ratios[i] * heights[j] ** 2));
+    const fill = areas.reduce((a, b) => a + b, 0) / frameHeight;
+    const score = fill * (Math.min(...areas) / Math.max(...areas)) ** GROUP_EVENNESS;
+    if (!best || score > best.score + 1e-9) best = { score, rows, heights, width };
+  }
+  const { rows, heights, width } = best;
+  const height = heights.reduce((a, b) => a + b, 0) + (rows.length - 1) * GROUP_GAP;
+  const [boxWidth, boxHeight] = trim ? [width, height] : [1, frameHeight];
+  const pct = (v, of) => `${+((v / of) * 100).toFixed(3)}%`;
+  const tiles = [];
+  let y = (boxHeight - height) / 2;
+  rows.forEach((r, j) => {
+    let x = (boxWidth - width) / 2;
+    for (const i of r) {
+      const w = ratios[i] * heights[j];
+      tiles[i] = `left:${pct(x, boxWidth)};top:${pct(y, boxHeight)};width:${pct(w, boxWidth)};height:${pct(heights[j], boxHeight)}`;
+      x += w + GROUP_GAP;
+    }
+    y += heights[j] + GROUP_GAP;
+  });
+  return { tiles, ratio: `${+width.toFixed(4)} / ${+height.toFixed(4)}` };
+}
+
+const cssUrl = (path) => `url(&quot;${escapeHtml(path.replace(/["\\\n]/g, encodeURIComponent))}&quot;)`;
+
 function img(s, cls) {
+  if (Array.isArray(s.image)) {
+    const { tiles } = groupLayout(s.imageSizes ?? [], FRAME_RATIO);
+    const photos = s.image.map(
+      (p, i) => `<img src="${escapeHtml(p)}" style="${tiles[i]}" alt="" loading="lazy" decoding="async">`,
+    );
+    return `<a class="photo photo-group ${cls}" ${storyLink(s)} tabindex="-1" aria-hidden="true" style="--photo: ${cssUrl(s.image[0])}">${photos.join("")}</a>`;
+  }
   if (!s.image) return "";
   // Close to the frame: fill it, trimming a little (biased to the top, where faces are).
   // Otherwise (portraits, panoramas, unknown size): show the whole photo over a blurred copy of itself.
@@ -642,7 +710,7 @@ function img(s, cls) {
   const size = ratio ? ` width="${s.imageWidth}" height="${s.imageHeight}"` : "";
   const backdrop = fill
     ? ""
-    : ` style="--photo: url(&quot;${escapeHtml(s.image.replace(/["\\\n]/g, encodeURIComponent))}&quot;)"`;
+    : ` style="--photo: ${cssUrl(s.image)}"`;
   return `<a class="photo ${fill ? "photo-fill" : "photo-fit"} ${cls}" ${storyLink(s)} tabindex="-1" aria-hidden="true"${backdrop}><img src="${escapeHtml(s.image)}"${size} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`;
 }
 
@@ -840,11 +908,25 @@ function pageShell(index) {
   };
 }
 
-// A written story's page: headline, the photo shown whole, the dek and body, the rest of the photos, and
-// its source. `sizes` holds the pixel size of each extra photo, so the page does not jump as they load.
+// A written story's page: headline, the photo shown whole (or the photo group, each photo opening at full
+// size), the dek and body, the rest of the photos, and its source. `sizes` holds the pixel size of each
+// extra photo, so the page does not jump as they load.
+function storyHero(s) {
+  if (Array.isArray(s.image)) {
+    const { tiles, ratio } = groupLayout(s.imageSizes ?? [], STORY_GROUP_RATIO, true);
+    const photos = s.image.map(
+      (p, i) => `<a href="../${escapeHtml(p)}" style="${tiles[i]}"><img src="../${escapeHtml(p)}" alt="Photo ${i + 1} of ${s.image.length}" decoding="async"></a>`,
+    );
+    return `<div class="story-group" style="aspect-ratio: ${ratio}">
+        ${photos.join("\n        ")}
+      </div>`;
+  }
+  const size = s.imageWidth && s.imageHeight ? ` width="${s.imageWidth}" height="${s.imageHeight}"` : "";
+  return s.image ? `<img class="story-photo" src="../${escapeHtml(s.image)}"${size} alt="">` : "";
+}
+
 function renderStoryPage(s, { fonts, stylesheet, footer }, sizes) {
   const url = `${SITE_URL}${storyPage(s)}`;
-  const size = s.imageWidth && s.imageHeight ? ` width="${s.imageWidth}" height="${s.imageHeight}"` : "";
   const paragraphs = [s.dek, ...(s.body ?? [])].filter(Boolean).map((p) => `<p>${escapeHtml(p)}</p>`);
   const photos = (s.photos ?? []).map((p) => {
     const z = sizes.get(p);
@@ -863,7 +945,7 @@ function renderStoryPage(s, { fonts, stylesheet, footer }, sizes) {
   <meta property="og:title" content="${escapeHtml(s.title)}">
   <meta property="og:description" content="${escapeHtml(s.dek ?? "")}">
   <meta property="og:url" content="${url}">
-  <meta property="og:type" content="article">${s.image ? `\n  <meta property="og:image" content="${escapeHtml(new URL(s.image, SITE_URL).href)}">` : ""}
+  <meta property="og:type" content="article">${firstPhoto(s) ? `\n  <meta property="og:image" content="${escapeHtml(new URL(firstPhoto(s), SITE_URL).href)}">` : ""}
   <meta name="theme-color" content="#00348F">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -884,7 +966,7 @@ function renderStoryPage(s, { fonts, stylesheet, footer }, sizes) {
       ${kicker(s)}
       <h1 class="headline story-title">${escapeHtml(s.title)}</h1>
       <p class="byline"><span class="source">${escapeHtml(s.source)}</span> &middot; <time datetime="${s.published}">${fullDate(s.published)}</time></p>
-      ${s.image ? `<img class="story-photo" src="../${escapeHtml(s.image)}"${size} alt="">` : ""}
+      ${storyHero(s)}
       <div class="story-body">
         ${paragraphs.join("\n        ")}
       </div>${photos.length ? `\n      <div class="story-photos">\n        ${photos.join("\n        ")}\n      </div>` : ""}
@@ -1078,9 +1160,13 @@ async function writeIfChanged(file, content) {
 
 async function addImageSizes(stories) {
   // Measure each photo once. A null size (unreadable format) is final; a fetch error retries next run.
-  const pending = stories.filter((s) => s.image && s.imageWidth === undefined);
+  const pending = stories.filter((s) => s.image && s.imageWidth === undefined && s.imageSizes === undefined);
   await mapLimit(pending, IMAGE_CONCURRENCY, async (s) => {
     try {
+      if (Array.isArray(s.image)) {
+        s.imageSizes = await Promise.all(s.image.map(imageSize)); // a photo group: written, so local files
+        return;
+      }
       const size = await imageSize(s.image);
       s.imageWidth = size?.width ?? null;
       s.imageHeight = size?.height ?? null;

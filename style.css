@@ -72,6 +72,24 @@ img {
   object-fit: contain;
 }
 
+/* A photo group: every photo whole, placed by scripts/build-stories.mjs, over a blur of the first one. */
+.photo-group {
+  background: #1d2433;
+}
+
+.photo-group::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  background: var(--photo) center / cover;
+  filter: blur(22px) brightness(0.55);
+}
+
+.photo-group img {
+  position: absolute;
+  object-fit: cover;
+}
+
 /* Masthead (hero) */
 .masthead {
   background:
@@ -795,6 +813,27 @@ a:focus-visible {
   max-width: 100%;
   max-height: 85vh;
   margin: 1.4rem auto 0;
+}
+
+/* A photo group at the top of a story page: every photo whole, each opening at full size. */
+.story-group {
+  position: relative;
+  margin-top: 1.4rem;
+}
+
+.story-group a {
+  position: absolute;
+  display: block;
+  background: #e8e5de;
+}
+
+.story-group img {
+  object-fit: cover;
+}
+
+.story-group a:focus-visible {
+  outline: 3px solid var(--gold, #ffad0d);
+  outline-offset: 2px;
 }
 
 .story-body {

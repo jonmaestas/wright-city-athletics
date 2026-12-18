@@ -44,7 +44,7 @@ magick '<file>' -auto-orient -resize '1600x1600>' -profile '/System/Library/Colo
 
 The command reads JPEG, HEIC, PNG, and WebP. It turns the photo upright, shrinks it to at most 1600 px on a side, converts it to sRGB, and removes all metadata. Phone photos record the GPS position where they were taken, so the build refuses a story photo that still has metadata.
 
-Save the first photo as `<page name>.jpg`. Save the other photos of the story as `<page name>-2.jpg`, `<page name>-3.jpg`, and so on, in the order they appear on the story page.
+Save the first photo as `<page name>.jpg`. Save the other photos of the story as `<page name>-2.jpg`, `<page name>-3.jpg`, and so on, in the order they appear on the story page: the `image` group first, then `photos`.
 
 For a photo on the web, download it first: `curl -sL -A "facebookexternalhit/1.1" -o /tmp/photo '<URL>'` (Facebook `og:image` URLs need this user agent). Facebook CDN URLs expire in a few days, so always save the photo; never link it.
 
@@ -61,8 +61,11 @@ Add the entry to `data/written-stories.json`, newest first. Fields:
 - `dek`: 1 to 3 sentences: who, what, when, where. Dates as "Dec. 18". It shows on the card and opens the story page.
 - `body`: the rest of the story, as a list of paragraphs, shown below the dek on the story page. Give every checked detail: times, places, prices, results, quotes. Quote the material word for word, or paraphrase it. Do not repeat the dek. `[]` if the dek tells the whole story.
 - `url`: the post or page that the story comes from, for example `https://www.facebook.com/<page>/posts/<id>/`, `https://www.facebook.com/reel/<id>/`, or `https://x.com/<account>/status/<id>`. `null` for a photo or note from the user. The story page links to it.
-- `image`: `assets/stories/<page name>.jpg`, or `null`. The front-page card and the top of the story page show it.
-- `photos` (optional): the other photos, for example `["assets/stories/<page name>-2.jpg", "assets/stories/<page name>-3.jpg"]`. The story page shows them below the text, in this order. Put them in the order that the story names the people. Leave `photos` out if the story has one photo. A story with `photos` must have an `image`.
+- `image`: the photo at the top of the story page and on the front-page card.
+  - One photo: `"assets/stories/<page name>.jpg"`.
+  - A group of 2 to 12 photos: a list, for example `["assets/stories/<page name>.jpg", "assets/stories/<page name>-2.jpg", …]`. Use a group when the story honors several people and each has their own photo or graphic (awards, all-district teams, signing day). The build shows the whole group in the top spot of the page and on the card. Every photo shows whole, in rows, at close to the same size. On the story page, each photo opens at full size. Put the photos in the order that the story names the people. Photos of the same shape pack better when they are next to each other.
+  - `null` if the story has no photo.
+- `photos` (optional): more photos, shown below the text, in this order. For example, a signing-day story puts each athlete's signing photo in the `image` group and each athlete's signing graphic in `photos`. Leave `photos` out if there are none. A story with `photos` must have an `image`.
 - `source`: the credit in the byline.
   - A post: `<page name> on Facebook`, `@<account> on X`.
   - A web page: the site's name.
