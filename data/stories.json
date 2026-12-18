@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:34:33.165Z",
+  "updated": "2026-12-18T08:29:59.232Z",
   "stories": [
     {
       "id": "fb:1575093437975417",
@@ -1099,6 +1099,17 @@
       "last": "2027-03-18",
       "results": [
         {
+          "team": "Boys Basketball",
+          "school": "HS",
+          "date": "2026-12-17",
+          "opponent": "North Point",
+          "site": "home",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
+          "wc": 53,
+          "opp": 58,
+          "result": "L"
+        },
+        {
           "team": "JV Boys Basketball",
           "school": "HS",
           "date": "2026-12-17",
@@ -1253,17 +1264,6 @@
           "tournament": false,
           "end": null,
           "time": null
-        },
-        {
-          "team": "Boys Basketball",
-          "school": "HS",
-          "date": "2026-12-17",
-          "opponent": "North Point",
-          "site": "home",
-          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
-          "tournament": false,
-          "end": null,
-          "time": "6:30 PM"
         },
         {
           "team": "Boys Basketball",
@@ -1630,7 +1630,7 @@
         }
       ],
       "records": {
-        "Boys Basketball": "1-2",
+        "Boys Basketball": "1-3",
         "JV Boys Basketball": "3-2",
         "Freshman Boys Basketball": "1-1"
       }
