@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-19T19:51:12.806Z",
+  "updated": "2026-12-20T12:45:07.990Z",
   "stories": [
+    {
+      "id": "wcr:219292",
+      "title": "Wright City trio finalize college destinations",
+      "dek": "A trio of Wright City student-athletes signed their National Letters of Intent (NLI) on December 9 in a recognition ceremony at the high school.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-trio-finalize-college-destinations,219292",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261216-202255-049-Meier%20%281%29.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-20T11:05:00.000Z",
+      "sport": null,
+      "imageWidth": 1500,
+      "imageHeight": 1248
+    },
+    {
+      "id": "wcr:219596",
+      "title": "Video: Wright City vs. Warrenton postgame interviews",
+      "dek": "Hear from Wright City Head Coach Ken Brown, players Kaveon Schulte and Dylan Lenoir, and Warrenton Head Coach Kevin Carr following the game.",
+      "url": "https://www.warrencountyrecord.com/stories/video-wright-city-vs-warrenton-postgame-interviews,219596",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20260905-082201-639-Studio%20Westplex%20Logo.png.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-20T11:00:00.000Z",
+      "sport": null,
+      "imageWidth": 999,
+      "imageHeight": 487
+    },
     {
       "id": "x:2134363222979362838",
       "title": "Dylan Lenoir’s late three lifts Wright City past Warrenton 43–40, the Wildcats’ first win in the rivalry since 2015",
@@ -1341,7 +1365,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "6:30 PM"
+          "time": null
         },
         {
           "team": "JV Boys Basketball",
@@ -1352,7 +1376,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "5:00 PM"
+          "time": null
         },
         {
           "team": "Boys Basketball",
@@ -1849,7 +1873,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
           "tournament": false,
           "end": null,
-          "time": "4:00 PM"
+          "time": null
         },
         {
           "team": "Girls Basketball",
@@ -6583,7 +6607,8 @@
     "wcr:219506",
     "wcr:219507",
     "wcr:219508",
-    "wcr:219510"
+    "wcr:219510",
+    "wcr:219173"
   ],
   "health": {
     "mshsaa": {
