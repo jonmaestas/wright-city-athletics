@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-21T04:15:56.473Z",
+  "updated": "2026-12-21T23:13:04.680Z",
   "stories": [
+    {
+      "id": "wcr:219380",
+      "title": "Wright City R-II board approves emergency change order for high school performance gym",
+      "dek": "At a special session of the Wright City R-II school board on Dec. 1, the board approved a special change order for the new performance gymnasium at the high school.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-r-ii-board-approves-emergency-change-order-for-high-school-performance-gym,219380",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261203-084608-8a2-r2%20gym%20outside%20sign%20120326.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-21T10:55:00.000Z",
+      "sport": null,
+      "imageWidth": 1281,
+      "imageHeight": 1500
+    },
     {
       "id": "wcr:219292",
       "title": "Wright City trio finalize college destinations",
@@ -6621,12 +6633,11 @@
     "wcr:219507",
     "wcr:219508",
     "wcr:219510",
-    "wcr:219173"
+    "wcr:219173",
+    "wcr:219741",
+    "wcr:219379"
   ],
   "health": {
-    "wcr": {
-      "failingSince": "2026-12-21T15:55:12.667Z"
-    },
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
       "alertedAt": "2026-12-20T23:48:05.741Z"
