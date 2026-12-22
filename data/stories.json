@@ -6640,6 +6640,9 @@
     "wcr:219175"
   ],
   "health": {
+    "wcr": {
+      "failingSince": "2026-12-22T21:40:11.226Z"
+    },
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
       "alertedAt": "2026-12-22T06:56:35.458Z"
