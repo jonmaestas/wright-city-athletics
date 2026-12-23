@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-21T23:13:04.680Z",
+  "updated": "2026-12-23T11:45:18.048Z",
   "stories": [
+    {
+      "id": "wcr:219859",
+      "title": "Wright City silences the noise in snapping futility streak vs. rival Warrenton",
+      "dek": "The host Wildcats beat rival Warrenton 43-40 at home last Friday to end an eight-game win streak in the series.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-silences-the-noise-in-snapping-futility-streak-vs-rival-warrenton,219859",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261222-102207-b3f-WCWARBBB14.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-23T10:57:00.000Z",
+      "sport": null,
+      "imageWidth": 1000,
+      "imageHeight": 1500
+    },
+    {
+      "id": "wcr:219858",
+      "title": "Anatomy of a shot: Lenoir’s dagger lifts Wright City",
+      "dek": "Wright City's Dylan Lenoir did was drain four second-half three-pointers, including the game-winning trey with 12 seconds left as the hosts beat Warrenton 43-40 last Friday.",
+      "url": "https://www.warrencountyrecord.com/stories/anatomy-of-a-shot-lenoirs-dagger-lifts-wright-city,219858",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20261222-102212-834-Lenoir1%20%281%29.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-23T10:55:00.000Z",
+      "sport": null,
+      "imageWidth": 960,
+      "imageHeight": 1500
+    },
     {
       "id": "wcr:219380",
       "title": "Wright City R-II board approves emergency change order for high school performance gym",
@@ -6639,12 +6663,14 @@
     "wcr:219382",
     "wcr:219175",
     "wcr:219874",
-    "wcr:219873"
+    "wcr:219873",
+    "wcr:219878",
+    "wcr:219381"
   ],
   "health": {
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
-      "alertedAt": "2026-12-22T06:56:35.458Z"
+      "alertedAt": "2026-12-23T11:45:18.046Z"
     }
   }
 }
