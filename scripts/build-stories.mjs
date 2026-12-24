@@ -456,8 +456,10 @@ async function getMshsaa(url) {
   } catch (err) {
     throw new UnreachableError(err.message);
   }
+  const silent = [];
   while (mshsaaServers.length) {
     const { address } = mshsaaServers[0];
+    let connected = false;
     const options = {
       host: address,
       servername: hostname, // the certificate is checked against the name, not the address
@@ -475,15 +477,18 @@ async function getMshsaa(url) {
             // A schedule that MSHSAA cannot show redirects to its error page.
             reject(new HttpError(res.statusCode, [url, res.headers.location].filter(Boolean).join(" -> ")));
           })
+          .on("socket", (socket) => socket.once("secureConnect", () => (connected = true)))
           .on("error", reject);
       });
     } catch (err) {
       if (err instanceof HttpError) throw err; // this server answered; the others would say the same
       mshsaaServers.shift();
-      console.warn(`mshsaa: no answer from ${address} (${err.name === "AbortError" ? "timed out" : err.message})`);
+      const why = err.name !== "AbortError" ? err.message : connected ? "connected, then no answer" : "no connection";
+      silent.push(`${address}: ${why}`);
+      console.warn(`mshsaa: no answer from ${silent.at(-1)}`);
     }
   }
-  throw new UnreachableError("no MSHSAA server answered");
+  throw new UnreachableError(`no MSHSAA server answered (${silent.join("; ")})`);
 }
 
 async function collectMshsaa(cache) {
