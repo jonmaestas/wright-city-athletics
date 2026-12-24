@@ -6666,12 +6666,10 @@
     "wcr:219873",
     "wcr:219878",
     "wcr:219381",
-    "wcr:219857"
+    "wcr:219857",
+    "wcr:219875"
   ],
   "health": {
-    "google news": {
-      "failingSince": "2026-12-24T00:36:12.246Z"
-    },
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
       "alertedAt": "2026-12-23T11:45:18.046Z"
