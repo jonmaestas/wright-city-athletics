@@ -6,7 +6,10 @@
 // and upcoming games for every high school and junior high team), and data/written-stories.json (stories
 // written for the site from posts, photos, and notes; see AGENTS.md). No dependencies; Node 20+.
 
+import { lookup } from "node:dns/promises";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import https from "node:https";
+import { text } from "node:stream/consumers";
 
 const ROOT = new URL("..", import.meta.url);
 const DATA_FILE = new URL("data/stories.json", ROOT);
@@ -91,6 +94,7 @@ const MSHSAA = "https://www.mshsaa.org";
 const MSHSAA_SCHOOL = 506; // Wright City High School
 const MSHSAA_UA = "WrightCityAthleticsBot/1.0 (+https://wrightcityathletics.org)";
 const MSHSAA_DELAY_MS = 3000; // robots.txt Crawl-delay
+const MSHSAA_TIMEOUT_MS = 20_000; // for each server; a schedule page normally arrives within a second
 const MSHSAA_SWEEP_UTC_HOURS = [6, 7];
 const MSHSAA_ACTIVITIES = [
   { alg: 3, team: "Baseball", school: "HS" },
@@ -195,8 +199,11 @@ class HttpError extends Error {
   }
 }
 
-async function get(url, userAgent = UA) {
-  const res = await fetch(url, { headers: { "user-agent": userAgent, accept: "*/*" }, redirect: "follow" });
+// No server answered at all; fetch reports the same as "fetch failed".
+class UnreachableError extends Error {}
+
+async function get(url) {
+  const res = await fetch(url, { headers: { "user-agent": UA, accept: "*/*" }, redirect: "follow" });
   if (!res.ok) throw new HttpError(res.status, url);
   return res.text();
 }
@@ -437,6 +444,48 @@ function parseMshsaaSchedule(page, { alg, team, school }) {
   };
 }
 
+// www.mshsaa.org names several servers, and for days at a time some of them accept a request and never
+// answer it. fetch() picks one server and waits five minutes for it. So ask the servers one at a time,
+// MSHSAA_TIMEOUT_MS each, and leave out a server that did not answer for the rest of the run.
+let mshsaaServers; // the addresses not yet found silent this run
+
+async function getMshsaa(url) {
+  const { hostname, pathname, search } = new URL(url);
+  try {
+    mshsaaServers ??= await lookup(hostname, { all: true });
+  } catch (err) {
+    throw new UnreachableError(err.message);
+  }
+  while (mshsaaServers.length) {
+    const { address } = mshsaaServers[0];
+    const options = {
+      host: address,
+      servername: hostname, // the certificate is checked against the name, not the address
+      path: pathname + search,
+      headers: { host: hostname, "user-agent": MSHSAA_UA, accept: "*/*" },
+      agent: false,
+      signal: AbortSignal.timeout(MSHSAA_TIMEOUT_MS),
+    };
+    try {
+      return await new Promise((resolve, reject) => {
+        https
+          .get(options, (res) => {
+            if (res.statusCode === 200) return text(res).then(resolve, reject);
+            res.resume();
+            // A schedule that MSHSAA cannot show redirects to its error page.
+            reject(new HttpError(res.statusCode, [url, res.headers.location].filter(Boolean).join(" -> ")));
+          })
+          .on("error", reject);
+      });
+    } catch (err) {
+      if (err instanceof HttpError) throw err; // this server answered; the others would say the same
+      mshsaaServers.shift();
+      console.warn(`mshsaa: no answer from ${address} (${err.name === "AbortError" ? "timed out" : err.message})`);
+    }
+  }
+  throw new UnreachableError("no MSHSAA server answered");
+}
+
 async function collectMshsaa(cache) {
   const today = isoDate(new Date());
   const sweep = MSHSAA_SWEEP_UTC_HOURS.includes(new Date().getUTCHours());
@@ -448,7 +497,7 @@ async function collectMshsaa(cache) {
     if (season && !inSeason && !sweep) continue;
     try {
       if (fetched++) await sleep(MSHSAA_DELAY_MS);
-      next[activity.alg] = parseMshsaaSchedule(await get(mshsaaUrl(activity.alg), MSHSAA_UA), activity);
+      next[activity.alg] = parseMshsaaSchedule(await getMshsaa(mshsaaUrl(activity.alg)), activity);
     } catch (err) {
       if (report("mshsaa", err, `${activity.school} ${activity.team}`)) break; // refused or down: the rest wait for the next run
     }
@@ -1115,7 +1164,7 @@ function report(source, err, detail) {
   console.log(`::warning::${detail ? `${source} ${detail}` : source}: ${err.message}`);
   if (!failures.has(source)) failures.set(source, err.message);
   const status = err instanceof HttpError ? err.status : 0;
-  return status === 403 || status === 429 || status >= 500 || err.message === "fetch failed";
+  return status === 403 || status === 429 || status >= 500 || err.message === "fetch failed" || err instanceof UnreachableError;
 }
 
 async function settle(source, promise, fallback) {
