@@ -2,7 +2,7 @@
 
 > News, scores, and team accounts for Wright City R-II middle and high school athletics (the Wildcats) in Wright City, Missouri.
 
-A community-run news page, not the official district site. Updated Dec 23, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Headlines from news outlets link to the original publisher, who owns the story and its photos. Stories with a link on this site (https://wrightcityathletics.org/stories/) are written here, from team, school, and booster posts and from photos and notes sent to the site; each names its source. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
+A community-run news page, not the official district site. Updated Dec 26, 2026. Every two hours it collects Wright City sports stories from the Warren County Record and Google News, and game results and upcoming games for every high school and middle school team from MSHSAA. Headlines from news outlets link to the original publisher, who owns the story and its photos. Stories with a link on this site (https://wrightcityathletics.org/stories/) are written here, from team, school, and booster posts and from photos and notes sent to the site; each names its source. Official schedules and announcements: https://www.wrightcity.k12.mo.us/athletics
 
 ## Upcoming games (next 7 days)
 
@@ -67,7 +67,13 @@ A community-run news page, not the official district site. Updated Dec 23, 2026.
 - Dec 1, 2026, 8th Grade Girls Basketball: Wright City 26, North Callaway 21 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 
 
-## Stories (47, newest first)
+## Stories (48, newest first)
+
+### Wright City High School (MO) Basketball
+
+- Sport: Basketball
+- Published: Dec 23, 2026 by MaxPreps
+- Link: https://news.google.com/rss/articles/CBMifEFVX3lxTE9RTmI3bkYzMmJ4Y3pLc3ZscFdBY2NuMFYwWUlvN2FPcXZSX2tObG9QT3BwRTB2azNDVWRDWHdPSmtxQVZ2TlAyTzhsQmN2emFvNi1jMWJzYWdPWGwtRVBpQjlSQVE1Q2VYb1NsbFFERnA5RDIwRnRjLTFLeHQ?oc=5
 
 ### Wright City silences the noise in snapping futility streak vs. rival Warrenton
 

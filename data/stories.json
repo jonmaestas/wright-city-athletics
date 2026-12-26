@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-23T11:45:18.048Z",
+  "updated": "2026-12-26T17:46:21.570Z",
   "stories": [
+    {
+      "id": "gn:wright city high school mo basketball",
+      "title": "Wright City High School (MO) Basketball",
+      "dek": null,
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9RTmI3bkYzMmJ4Y3pLc3ZscFdBY2NuMFYwWUlvN2FPcXZSX2tObG9QT3BwRTB2azNDVWRDWHdPSmtxQVZ2TlAyTzhsQmN2emFvNi1jMWJzYWdPWGwtRVBpQjlSQVE1Q2VYb1NsbFFERnA5RDIwRnRjLTFLeHQ?oc=5",
+      "image": null,
+      "source": "MaxPreps",
+      "published": "2026-12-23T23:37:20.000Z",
+      "sport": "Basketball"
+    },
     {
       "id": "wcr:219859",
       "title": "Wright City silences the noise in snapping futility streak vs. rival Warrenton",
@@ -6673,6 +6683,9 @@
     "wcr:219856"
   ],
   "health": {
+    "wcr": {
+      "failingSince": "2026-12-26T17:46:21.569Z"
+    },
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
       "alertedAt": "2026-12-25T21:24:01.473Z"
