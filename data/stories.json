@@ -6684,9 +6684,12 @@
     "wcr:219881"
   ],
   "health": {
+    "google news": {
+      "failingSince": "2026-12-27T22:29:34.396Z"
+    },
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
-      "alertedAt": "2026-12-26T22:07:16.458Z"
+      "alertedAt": "2026-12-27T22:29:34.396Z"
     }
   }
 }
