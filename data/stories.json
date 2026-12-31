@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T21:23:37.293Z",
+  "updated": "2026-12-31T01:09:52.446Z",
   "stories": [
     {
       "id": "gn:wright city high school mo basketball",
@@ -1446,7 +1446,7 @@
           "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5",
           "tournament": false,
           "end": null,
-          "time": "6:00 PM"
+          "time": null
         },
         {
           "team": "Boys Basketball",
@@ -1811,6 +1811,17 @@
       "first": "2026-11-18",
       "last": "2027-03-20",
       "results": [
+        {
+          "team": "Girls Basketball",
+          "school": "HS",
+          "date": "2026-12-29",
+          "opponent": "Community",
+          "site": "away",
+          "url": "https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=6",
+          "wc": 33,
+          "opp": 42,
+          "result": "L"
+        },
         {
           "team": "Girls Basketball",
           "school": "HS",
@@ -2343,7 +2354,7 @@
         }
       ],
       "records": {
-        "Girls Basketball": "1-5",
+        "Girls Basketball": "1-6",
         "JV Girls Basketball": "0-1",
         "Freshman Girls Basketball": "0-1"
       }
@@ -6686,7 +6697,9 @@
     "wcr:220328",
     "wcr:219883",
     "wcr:220515",
-    "wcr:220514"
+    "wcr:220514",
+    "wcr:220516",
+    "wcr:220346"
   ],
   "health": {
     "mshsaa": {
