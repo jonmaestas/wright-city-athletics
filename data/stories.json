@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-31T01:09:52.446Z",
+  "updated": "2026-12-31T17:58:32.557Z",
   "stories": [
+    {
+      "id": "wcr:220518",
+      "title": "Wright City R-II relishes in positives of DESE APR results",
+      "dek": "Though it took some time, the Wright City R-II School District had plenty of good news to share from the Missouri Department of Elementary and Secondary Education (DESE) release of the composite Annual Performance Report (APR) for standardized testing results.",
+      "url": "https://www.warrencountyrecord.com/stories/wright-city-r-ii-relishes-in-positives-of-dese-apr-results,220518",
+      "image": "https://epsilon.creativecirclecdn.com/warren/original/20260129-082142-028-latest%20news.jpg",
+      "source": "Warren County Record",
+      "published": "2026-12-31T11:00:00.000Z",
+      "sport": null,
+      "imageWidth": 1140,
+      "imageHeight": 641
+    },
     {
       "id": "gn:wright city high school mo basketball",
       "title": "Wright City High School (MO) Basketball",
@@ -6700,12 +6712,14 @@
     "wcr:220514",
     "wcr:220516",
     "wcr:220346",
-    "wcr:220530"
+    "wcr:220530",
+    "wcr:220621",
+    "wcr:220521"
   ],
   "health": {
     "mshsaa": {
       "failingSince": "2026-12-17T08:38:03.384Z",
-      "alertedAt": "2026-12-30T12:00:24.852Z"
+      "alertedAt": "2026-12-31T17:58:32.556Z"
     }
   }
 }
