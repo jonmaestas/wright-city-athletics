@@ -19,6 +19,8 @@ A community-run news page, not the official district site. Updated Dec 31, 2026.
 - Jan 7, 2027, Boys Wrestling: Wright City vs Winfield. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Jan 7, 2027, Boys Wrestling: Wright City vs Orchard Farm. https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Jan 7, 2027, Girls Wrestling: Orchard Farm Boys and Girls Tri (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79
+- Jan 9, 2027, Boys Wrestling: Vianney Varsity Wrestling Tournament (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
+- Jan 9, 2027, Girls Wrestling: Lafayette "Fred Ross" Invitational (tournament). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79
 
 ### Middle School
 
@@ -48,8 +50,6 @@ A community-run news page, not the official district site. Updated Dec 31, 2026.
 - Dec 3, 2026, Boys Wrestling: Wright City 30, Winfield 45 (L, neutral). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=64
 - Dec 3, 2026, Girls Wrestling: Wright City 42, South Callaway 18 (W, neutral). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79
 - Dec 3, 2026, Girls Wrestling: Wright City 36, Winfield 24 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=79
-- Dec 2, 2026, Boys Basketball: Wright City 47, Missouri Military Academy 22 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
-- Dec 2, 2026, JV Boys Basketball: Wright City 43, Missouri Military Academy 35 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=5
 
 ### Middle School
 
@@ -67,10 +67,6 @@ A community-run news page, not the official district site. Updated Dec 31, 2026.
 - Dec 8, 2026, 8th Grade Girls Basketball: Wright City 23, Louisiana 25 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 - Dec 7, 2026, 8th Grade Boys Basketball: Wright City 46, Wellsville-Middletown 6 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
 - Dec 7, 2026, 8th Grade Girls Basketball: Wright City 16, Wellsville-Middletown 12 (W, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
-- Dec 2, 2026, 7th Grade Boys Basketball: Wright City 34, Orchard Farm 22 (W, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
-- Dec 2, 2026, 7th Grade Girls Basketball: Wright City 6, Orchard Farm 39 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
-- Dec 2, 2026, 8th Grade Boys Basketball: Wright City 18, Orchard Farm 54 (L, home). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=7
-- Dec 2, 2026, 8th Grade Girls Basketball: Wright City 14, Orchard Farm 34 (L, away). https://www.mshsaa.org/MySchool/Schedule.aspx?s=506&alg=8
 
 
 ## Stories (49, newest first)
